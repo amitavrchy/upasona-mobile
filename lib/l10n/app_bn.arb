@@ -619,5 +619,60 @@
         "type": "int"
       }
     }
-  }
+  },
+  "namesTitle": "শিশুর নাম",
+  "namesLetter": "প্রথম অক্ষর",
+  "namesGender": "লিঙ্গ",
+  "namesGenderBoy": "ছেলে",
+  "namesGenderGirl": "মেয়ে",
+  "namesGenderUnisex": "উভয়",
+  "namesNakshatra": "নক্ষত্র",
+  "namesRashi": "রাশি",
+  "namesOrigin": "উৎপত্তি",
+  "namesMeaning": "অর্থ",
+  "namesShareList": "প্রিয় নামগুলো শেয়ার করুন",
+  "namesShared": "শেয়ার করা তালিকা",
+  "namesSubtitle": "অক্ষর, নক্ষত্র ও উৎস অনুযায়ী অর্থবহ নাম",
+  "namesSearch": "নাম বা অর্থ খুঁজুন",
+  "namesScript": "লিপি",
+  "namesClear": "ফিল্টার মুছুন ({n})",
+  "@namesClear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "namesEmpty": "এই ফিল্টারে কোনো নাম নেই।",
+  "namesSyllables": "প্রচলিত শুরুর ধ্বনি: {list}",
+  "@namesSyllables": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "namesNoFavorites": "এখনও কোনো প্রিয় নাম নেই। নামের হৃদয় চিহ্নে চাপুন।",
+  "namesListTitle": "তালিকার শিরোনাম",
+  "namesSharedCount": "{n}টি নাম · শেয়ার {date}",
+  "@namesSharedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "namesSignInToSave": "পছন্দের নাম রাখতে সাইন ইন করুন।",
+  "namesOriginSanskrit": "সংস্কৃত",
+  "namesOriginBengali": "বাংলা",
+  "namesOriginHindi": "হিন্দি",
+  "namesOriginTamil": "তামিল",
+  "namesOriginTelugu": "তেলুগু",
+  "namesOriginMarathi": "মারাঠি",
+  "namesOriginGujarati": "গুজরাটি",
+  "namesOriginOther": "অন্যান্য",
+  "linkCopied": "লিংক কপি হয়েছে"
 }

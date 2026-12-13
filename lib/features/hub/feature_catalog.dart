@@ -32,7 +32,7 @@ abstract final class FeatureCatalog {
   ];
   static final more = [
     FeatureEntry(Icons.calendar_month, (l) => l.featPanjika, route: '/panjika'),
-    FeatureEntry(Icons.badge_outlined, (l) => l.featNames),
+    FeatureEntry(Icons.badge_outlined, (l) => l.featNames, route: '/names'),
   ];
   static final community = [
     FeatureEntry(Icons.temple_hindu, (l) => l.featTemples),

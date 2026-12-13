@@ -1186,4 +1186,104 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get tradVishishtadvaita => 'বিশিষ্টাদ্বৈত';
+
+  @override
+  String get namesTitle => 'শিশুর নাম';
+
+  @override
+  String get namesLetter => 'প্রথম অক্ষর';
+
+  @override
+  String get namesGender => 'লিঙ্গ';
+
+  @override
+  String get namesGenderBoy => 'ছেলে';
+
+  @override
+  String get namesGenderGirl => 'মেয়ে';
+
+  @override
+  String get namesGenderUnisex => 'উভয়';
+
+  @override
+  String get namesNakshatra => 'নক্ষত্র';
+
+  @override
+  String get namesRashi => 'রাশি';
+
+  @override
+  String get namesOrigin => 'উৎপত্তি';
+
+  @override
+  String get namesMeaning => 'অর্থ';
+
+  @override
+  String get namesShareList => 'প্রিয় নামগুলো শেয়ার করুন';
+
+  @override
+  String get namesShared => 'শেয়ার করা তালিকা';
+
+  @override
+  String get namesSubtitle => 'অক্ষর, নক্ষত্র ও উৎস অনুযায়ী অর্থবহ নাম';
+
+  @override
+  String get namesSearch => 'নাম বা অর্থ খুঁজুন';
+
+  @override
+  String get namesScript => 'লিপি';
+
+  @override
+  String namesClear(int n) {
+    return 'ফিল্টার মুছুন ($n)';
+  }
+
+  @override
+  String get namesEmpty => 'এই ফিল্টারে কোনো নাম নেই।';
+
+  @override
+  String namesSyllables(String list) {
+    return 'প্রচলিত শুরুর ধ্বনি: $list';
+  }
+
+  @override
+  String get namesNoFavorites =>
+      'এখনও কোনো প্রিয় নাম নেই। নামের হৃদয় চিহ্নে চাপুন।';
+
+  @override
+  String get namesListTitle => 'তালিকার শিরোনাম';
+
+  @override
+  String namesSharedCount(int n, String date) {
+    return '$nটি নাম · শেয়ার $date';
+  }
+
+  @override
+  String get namesSignInToSave => 'পছন্দের নাম রাখতে সাইন ইন করুন।';
+
+  @override
+  String get namesOriginSanskrit => 'সংস্কৃত';
+
+  @override
+  String get namesOriginBengali => 'বাংলা';
+
+  @override
+  String get namesOriginHindi => 'হিন্দি';
+
+  @override
+  String get namesOriginTamil => 'তামিল';
+
+  @override
+  String get namesOriginTelugu => 'তেলুগু';
+
+  @override
+  String get namesOriginMarathi => 'মারাঠি';
+
+  @override
+  String get namesOriginGujarati => 'গুজরাটি';
+
+  @override
+  String get namesOriginOther => 'অন্যান্য';
+
+  @override
+  String get linkCopied => 'লিংক কপি হয়েছে';
 }

@@ -1187,4 +1187,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tradVishishtadvaita => 'Vishishtadvaita';
+
+  @override
+  String get namesTitle => 'Baby names';
+
+  @override
+  String get namesLetter => 'First letter';
+
+  @override
+  String get namesGender => 'Gender';
+
+  @override
+  String get namesGenderBoy => 'Boy';
+
+  @override
+  String get namesGenderGirl => 'Girl';
+
+  @override
+  String get namesGenderUnisex => 'Unisex';
+
+  @override
+  String get namesNakshatra => 'Nakshatra';
+
+  @override
+  String get namesRashi => 'Rashi';
+
+  @override
+  String get namesOrigin => 'Origin';
+
+  @override
+  String get namesMeaning => 'Meaning';
+
+  @override
+  String get namesShareList => 'Share my favorites';
+
+  @override
+  String get namesShared => 'Shared list';
+
+  @override
+  String get namesSubtitle =>
+      'Meaningful names by letter, nakshatra and origin';
+
+  @override
+  String get namesSearch => 'Search names or meanings';
+
+  @override
+  String get namesScript => 'Script';
+
+  @override
+  String namesClear(int n) {
+    return 'Clear filters ($n)';
+  }
+
+  @override
+  String get namesEmpty => 'No names match these filters.';
+
+  @override
+  String namesSyllables(String list) {
+    return 'Traditional starting sounds: $list';
+  }
+
+  @override
+  String get namesNoFavorites =>
+      'No favorite names yet. Tap the heart on a name.';
+
+  @override
+  String get namesListTitle => 'List title';
+
+  @override
+  String namesSharedCount(int n, String date) {
+    return '$n names · shared $date';
+  }
+
+  @override
+  String get namesSignInToSave => 'Sign in to save names you like.';
+
+  @override
+  String get namesOriginSanskrit => 'Sanskrit';
+
+  @override
+  String get namesOriginBengali => 'Bengali';
+
+  @override
+  String get namesOriginHindi => 'Hindi';
+
+  @override
+  String get namesOriginTamil => 'Tamil';
+
+  @override
+  String get namesOriginTelugu => 'Telugu';
+
+  @override
+  String get namesOriginMarathi => 'Marathi';
+
+  @override
+  String get namesOriginGujarati => 'Gujarati';
+
+  @override
+  String get namesOriginOther => 'Other';
+
+  @override
+  String get linkCopied => 'Link copied';
 }

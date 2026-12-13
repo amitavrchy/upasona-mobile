@@ -2274,6 +2274,192 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'বিশিষ্টাদ্বৈত'**
   String get tradVishishtadvaita;
+
+  /// No description provided for @namesTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশুর নাম'**
+  String get namesTitle;
+
+  /// No description provided for @namesLetter.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রথম অক্ষর'**
+  String get namesLetter;
+
+  /// No description provided for @namesGender.
+  ///
+  /// In bn, this message translates to:
+  /// **'লিঙ্গ'**
+  String get namesGender;
+
+  /// No description provided for @namesGenderBoy.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছেলে'**
+  String get namesGenderBoy;
+
+  /// No description provided for @namesGenderGirl.
+  ///
+  /// In bn, this message translates to:
+  /// **'মেয়ে'**
+  String get namesGenderGirl;
+
+  /// No description provided for @namesGenderUnisex.
+  ///
+  /// In bn, this message translates to:
+  /// **'উভয়'**
+  String get namesGenderUnisex;
+
+  /// No description provided for @namesNakshatra.
+  ///
+  /// In bn, this message translates to:
+  /// **'নক্ষত্র'**
+  String get namesNakshatra;
+
+  /// No description provided for @namesRashi.
+  ///
+  /// In bn, this message translates to:
+  /// **'রাশি'**
+  String get namesRashi;
+
+  /// No description provided for @namesOrigin.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎপত্তি'**
+  String get namesOrigin;
+
+  /// No description provided for @namesMeaning.
+  ///
+  /// In bn, this message translates to:
+  /// **'অর্থ'**
+  String get namesMeaning;
+
+  /// No description provided for @namesShareList.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিয় নামগুলো শেয়ার করুন'**
+  String get namesShareList;
+
+  /// No description provided for @namesShared.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেয়ার করা তালিকা'**
+  String get namesShared;
+
+  /// No description provided for @namesSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অক্ষর, নক্ষত্র ও উৎস অনুযায়ী অর্থবহ নাম'**
+  String get namesSubtitle;
+
+  /// No description provided for @namesSearch.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম বা অর্থ খুঁজুন'**
+  String get namesSearch;
+
+  /// No description provided for @namesScript.
+  ///
+  /// In bn, this message translates to:
+  /// **'লিপি'**
+  String get namesScript;
+
+  /// No description provided for @namesClear.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিল্টার মুছুন ({n})'**
+  String namesClear(int n);
+
+  /// No description provided for @namesEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ফিল্টারে কোনো নাম নেই।'**
+  String get namesEmpty;
+
+  /// No description provided for @namesSyllables.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রচলিত শুরুর ধ্বনি: {list}'**
+  String namesSyllables(String list);
+
+  /// No description provided for @namesNoFavorites.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও কোনো প্রিয় নাম নেই। নামের হৃদয় চিহ্নে চাপুন।'**
+  String get namesNoFavorites;
+
+  /// No description provided for @namesListTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'তালিকার শিরোনাম'**
+  String get namesListTitle;
+
+  /// No description provided for @namesSharedCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি নাম · শেয়ার {date}'**
+  String namesSharedCount(int n, String date);
+
+  /// No description provided for @namesSignInToSave.
+  ///
+  /// In bn, this message translates to:
+  /// **'পছন্দের নাম রাখতে সাইন ইন করুন।'**
+  String get namesSignInToSave;
+
+  /// No description provided for @namesOriginSanskrit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংস্কৃত'**
+  String get namesOriginSanskrit;
+
+  /// No description provided for @namesOriginBengali.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাংলা'**
+  String get namesOriginBengali;
+
+  /// No description provided for @namesOriginHindi.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিন্দি'**
+  String get namesOriginHindi;
+
+  /// No description provided for @namesOriginTamil.
+  ///
+  /// In bn, this message translates to:
+  /// **'তামিল'**
+  String get namesOriginTamil;
+
+  /// No description provided for @namesOriginTelugu.
+  ///
+  /// In bn, this message translates to:
+  /// **'তেলুগু'**
+  String get namesOriginTelugu;
+
+  /// No description provided for @namesOriginMarathi.
+  ///
+  /// In bn, this message translates to:
+  /// **'মারাঠি'**
+  String get namesOriginMarathi;
+
+  /// No description provided for @namesOriginGujarati.
+  ///
+  /// In bn, this message translates to:
+  /// **'গুজরাটি'**
+  String get namesOriginGujarati;
+
+  /// No description provided for @namesOriginOther.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্যান্য'**
+  String get namesOriginOther;
+
+  /// No description provided for @linkCopied.
+  ///
+  /// In bn, this message translates to:
+  /// **'লিংক কপি হয়েছে'**
+  String get linkCopied;
 }
 
 class _AppLocalizationsDelegate
