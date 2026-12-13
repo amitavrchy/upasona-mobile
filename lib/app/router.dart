@@ -14,6 +14,7 @@ import '../features/hub/feature_catalog.dart';
 import '../features/library/library_screens.dart';
 import '../features/names/names_screens.dart';
 import '../features/panjika/panjika_screens.dart';
+import '../features/quiz/quiz_screens.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -123,6 +124,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/quiz', builder: (_, _) => const QuizHomeScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/quiz/play/:id', builder: (_, s) => QuizPlayScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/quiz/history', builder: (_, _) => const QuizHistoryScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/quiz/badges', builder: (_, _) => const BadgesScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/quiz/leaderboards', builder: (_, _) => const LeaderboardScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names', builder: (_, _) => const NamesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/favorites', builder: (_, _) => const NameFavoritesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/shared/:token', builder: (_, s) => SharedNamesScreen(token: s.pathParameters['token']!)),

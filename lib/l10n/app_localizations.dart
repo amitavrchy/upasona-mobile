@@ -2460,6 +2460,348 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'লিংক কপি হয়েছে'**
   String get linkCopied;
+
+  /// No description provided for @quizTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কুইজ'**
+  String get quizTitle;
+
+  /// No description provided for @quizDaily.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের কুইজ'**
+  String get quizDaily;
+
+  /// No description provided for @quizTopics.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিষয়'**
+  String get quizTopics;
+
+  /// No description provided for @quizQuestions.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি প্রশ্ন'**
+  String quizQuestions(int n);
+
+  /// No description provided for @quizStart.
+  ///
+  /// In bn, this message translates to:
+  /// **'কুইজ শুরু'**
+  String get quizStart;
+
+  /// No description provided for @quizQuestion.
+  ///
+  /// In bn, this message translates to:
+  /// **'{total}টির মধ্যে {n} নম্বর প্রশ্ন'**
+  String quizQuestion(int n, int total);
+
+  /// No description provided for @quizFinish.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফলাফল দেখুন'**
+  String get quizFinish;
+
+  /// No description provided for @quizResult.
+  ///
+  /// In bn, this message translates to:
+  /// **'{total}টির মধ্যে {correct}টি সঠিক'**
+  String quizResult(int correct, int total);
+
+  /// No description provided for @quizXpEarned.
+  ///
+  /// In bn, this message translates to:
+  /// **'+{n} XP'**
+  String quizXpEarned(int n);
+
+  /// No description provided for @quizHistory.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইতিহাস'**
+  String get quizHistory;
+
+  /// No description provided for @quizLeaderboards.
+  ///
+  /// In bn, this message translates to:
+  /// **'লিডারবোর্ড'**
+  String get quizLeaderboards;
+
+  /// No description provided for @quizBadges.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাজ'**
+  String get quizBadges;
+
+  /// No description provided for @quizTimeLeft.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} সেকেন্ড বাকি'**
+  String quizTimeLeft(int n);
+
+  /// No description provided for @quizSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'যা শিখেছেন যাচাই করুন, XP অর্জন করুন'**
+  String get quizSubtitle;
+
+  /// No description provided for @quizSignIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'কুইজ দিতে, XP ও ব্যাজ পেতে সাইন ইন করুন।'**
+  String get quizSignIn;
+
+  /// No description provided for @quizNoDaily.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ কোনো দৈনিক কুইজ নেই।'**
+  String get quizNoDaily;
+
+  /// No description provided for @quizDoneToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ সম্পন্ন'**
+  String get quizDoneToday;
+
+  /// No description provided for @quizCategories.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিভাগ'**
+  String get quizCategories;
+
+  /// No description provided for @quizNoTopics.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই বিভাগে এখনও কুইজ নেই।'**
+  String get quizNoTopics;
+
+  /// No description provided for @quizBest.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেরা {n}%'**
+  String quizBest(int n);
+
+  /// No description provided for @quizDifficultyEasy.
+  ///
+  /// In bn, this message translates to:
+  /// **'সহজ'**
+  String get quizDifficultyEasy;
+
+  /// No description provided for @quizDifficultyMedium.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাঝারি'**
+  String get quizDifficultyMedium;
+
+  /// No description provided for @quizDifficultyHard.
+  ///
+  /// In bn, this message translates to:
+  /// **'কঠিন'**
+  String get quizDifficultyHard;
+
+  /// No description provided for @quizLevel.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্তর {n}'**
+  String quizLevel(int n);
+
+  /// No description provided for @quizXpTotal.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} XP'**
+  String quizXpTotal(int n);
+
+  /// No description provided for @quizToNext.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরের স্তরে যেতে {n} XP'**
+  String quizToNext(int n);
+
+  /// No description provided for @quizStreak.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} দিনের ধারা'**
+  String quizStreak(int n);
+
+  /// No description provided for @quizLongest.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেরা: {n} দিন'**
+  String quizLongest(int n);
+
+  /// No description provided for @quizBadgeCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}/{total} ব্যাজ'**
+  String quizBadgeCount(int n, int total);
+
+  /// No description provided for @quizTimed.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট সময়'**
+  String quizTimed(int n);
+
+  /// No description provided for @quizRules.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিটি প্রশ্নে একটি উত্তর বাছুন। শেষ করার আগে পিছনে যেতে পারবেন। প্রতিটি কুইজের প্রথম চেষ্টায় XP মেলে।'**
+  String get quizRules;
+
+  /// No description provided for @quizAnswered.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}/{total} উত্তর দেওয়া'**
+  String quizAnswered(int n, int total);
+
+  /// No description provided for @quizLate.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময় শেষ হয়েছিল: XP নেই'**
+  String get quizLate;
+
+  /// No description provided for @quizNoXp.
+  ///
+  /// In bn, this message translates to:
+  /// **'এবার XP নেই'**
+  String get quizNoXp;
+
+  /// No description provided for @quizNewBadges.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন ব্যাজ!'**
+  String get quizNewBadges;
+
+  /// No description provided for @quizRetry.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার চেষ্টা'**
+  String get quizRetry;
+
+  /// No description provided for @quizMore.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও কুইজ'**
+  String get quizMore;
+
+  /// No description provided for @quizReview.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর দেখুন'**
+  String get quizReview;
+
+  /// No description provided for @quizYourAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার উত্তর: {a}'**
+  String quizYourAnswer(String a);
+
+  /// No description provided for @quizCorrectAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক উত্তর: {a}'**
+  String quizCorrectAnswer(String a);
+
+  /// No description provided for @quizSkipped.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর দেওয়া হয়নি'**
+  String get quizSkipped;
+
+  /// No description provided for @quizNoHistory.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও কোনো কুইজ দেওয়া হয়নি।'**
+  String get quizNoHistory;
+
+  /// No description provided for @quizNoBadges.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও কোনো ব্যাজ নেই।'**
+  String get quizNoBadges;
+
+  /// No description provided for @quizEarnedOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'{date}-এ অর্জিত'**
+  String quizEarnedOn(String date);
+
+  /// No description provided for @quizLocked.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও অর্জিত হয়নি'**
+  String get quizLocked;
+
+  /// No description provided for @quizBoardNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'লিডারবোর্ড শুধু কুইজ ও সংস্কৃত শেখার জন্য, দৈনিক সাধনার জন্য নয়।'**
+  String get quizBoardNote;
+
+  /// No description provided for @quizBoardSource.
+  ///
+  /// In bn, this message translates to:
+  /// **'বোর্ড'**
+  String get quizBoardSource;
+
+  /// No description provided for @quizBoardPeriod.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময়কাল'**
+  String get quizBoardPeriod;
+
+  /// No description provided for @quizYourRank.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার স্থান: #{rank} · {xp} XP'**
+  String quizYourRank(int rank, int xp);
+
+  /// No description provided for @quizNotRanked.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই বোর্ডে আসতে XP অর্জন করুন।'**
+  String get quizNotRanked;
+
+  /// No description provided for @quizEmptyBoard.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই বোর্ডে এখনও কেউ নেই।'**
+  String get quizEmptyBoard;
+
+  /// No description provided for @quizPlayer.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম'**
+  String get quizPlayer;
+
+  /// No description provided for @leaderboardQuiz.
+  ///
+  /// In bn, this message translates to:
+  /// **'কুইজ'**
+  String get leaderboardQuiz;
+
+  /// No description provided for @leaderboardSanskrit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংস্কৃত'**
+  String get leaderboardSanskrit;
+
+  /// No description provided for @leaderboardWeek.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই সপ্তাহ'**
+  String get leaderboardWeek;
+
+  /// No description provided for @leaderboardAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সর্বকালের'**
+  String get leaderboardAll;
+
+  /// No description provided for @leaderboardYou.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি'**
+  String get leaderboardYou;
 }
 
 class _AppLocalizationsDelegate

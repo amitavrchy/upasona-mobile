@@ -1286,4 +1286,213 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get linkCopied => 'লিংক কপি হয়েছে';
+
+  @override
+  String get quizTitle => 'কুইজ';
+
+  @override
+  String get quizDaily => 'আজকের কুইজ';
+
+  @override
+  String get quizTopics => 'বিষয়';
+
+  @override
+  String quizQuestions(int n) {
+    return '$nটি প্রশ্ন';
+  }
+
+  @override
+  String get quizStart => 'কুইজ শুরু';
+
+  @override
+  String quizQuestion(int n, int total) {
+    return '$totalটির মধ্যে $n নম্বর প্রশ্ন';
+  }
+
+  @override
+  String get quizFinish => 'ফলাফল দেখুন';
+
+  @override
+  String quizResult(int correct, int total) {
+    return '$totalটির মধ্যে $correctটি সঠিক';
+  }
+
+  @override
+  String quizXpEarned(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get quizHistory => 'ইতিহাস';
+
+  @override
+  String get quizLeaderboards => 'লিডারবোর্ড';
+
+  @override
+  String get quizBadges => 'ব্যাজ';
+
+  @override
+  String quizTimeLeft(int n) {
+    return '$n সেকেন্ড বাকি';
+  }
+
+  @override
+  String get quizSubtitle => 'যা শিখেছেন যাচাই করুন, XP অর্জন করুন';
+
+  @override
+  String get quizSignIn => 'কুইজ দিতে, XP ও ব্যাজ পেতে সাইন ইন করুন।';
+
+  @override
+  String get quizNoDaily => 'আজ কোনো দৈনিক কুইজ নেই।';
+
+  @override
+  String get quizDoneToday => 'আজ সম্পন্ন';
+
+  @override
+  String get quizCategories => 'বিভাগ';
+
+  @override
+  String get quizNoTopics => 'এই বিভাগে এখনও কুইজ নেই।';
+
+  @override
+  String quizBest(int n) {
+    return 'সেরা $n%';
+  }
+
+  @override
+  String get quizDifficultyEasy => 'সহজ';
+
+  @override
+  String get quizDifficultyMedium => 'মাঝারি';
+
+  @override
+  String get quizDifficultyHard => 'কঠিন';
+
+  @override
+  String quizLevel(int n) {
+    return 'স্তর $n';
+  }
+
+  @override
+  String quizXpTotal(int n) {
+    return '$n XP';
+  }
+
+  @override
+  String quizToNext(int n) {
+    return 'পরের স্তরে যেতে $n XP';
+  }
+
+  @override
+  String quizStreak(int n) {
+    return '$n দিনের ধারা';
+  }
+
+  @override
+  String quizLongest(int n) {
+    return 'সেরা: $n দিন';
+  }
+
+  @override
+  String quizBadgeCount(int n, int total) {
+    return '$n/$total ব্যাজ';
+  }
+
+  @override
+  String quizTimed(int n) {
+    return '$n মিনিট সময়';
+  }
+
+  @override
+  String get quizRules =>
+      'প্রতিটি প্রশ্নে একটি উত্তর বাছুন। শেষ করার আগে পিছনে যেতে পারবেন। প্রতিটি কুইজের প্রথম চেষ্টায় XP মেলে।';
+
+  @override
+  String quizAnswered(int n, int total) {
+    return '$n/$total উত্তর দেওয়া';
+  }
+
+  @override
+  String get quizLate => 'সময় শেষ হয়েছিল: XP নেই';
+
+  @override
+  String get quizNoXp => 'এবার XP নেই';
+
+  @override
+  String get quizNewBadges => 'নতুন ব্যাজ!';
+
+  @override
+  String get quizRetry => 'আবার চেষ্টা';
+
+  @override
+  String get quizMore => 'আরও কুইজ';
+
+  @override
+  String get quizReview => 'উত্তর দেখুন';
+
+  @override
+  String quizYourAnswer(String a) {
+    return 'আপনার উত্তর: $a';
+  }
+
+  @override
+  String quizCorrectAnswer(String a) {
+    return 'সঠিক উত্তর: $a';
+  }
+
+  @override
+  String get quizSkipped => 'উত্তর দেওয়া হয়নি';
+
+  @override
+  String get quizNoHistory => 'এখনও কোনো কুইজ দেওয়া হয়নি।';
+
+  @override
+  String get quizNoBadges => 'এখনও কোনো ব্যাজ নেই।';
+
+  @override
+  String quizEarnedOn(String date) {
+    return '$date-এ অর্জিত';
+  }
+
+  @override
+  String get quizLocked => 'এখনও অর্জিত হয়নি';
+
+  @override
+  String get quizBoardNote =>
+      'লিডারবোর্ড শুধু কুইজ ও সংস্কৃত শেখার জন্য, দৈনিক সাধনার জন্য নয়।';
+
+  @override
+  String get quizBoardSource => 'বোর্ড';
+
+  @override
+  String get quizBoardPeriod => 'সময়কাল';
+
+  @override
+  String quizYourRank(int rank, int xp) {
+    return 'আপনার স্থান: #$rank · $xp XP';
+  }
+
+  @override
+  String get quizNotRanked => 'এই বোর্ডে আসতে XP অর্জন করুন।';
+
+  @override
+  String get quizEmptyBoard => 'এই বোর্ডে এখনও কেউ নেই।';
+
+  @override
+  String get quizPlayer => 'নাম';
+
+  @override
+  String get leaderboardQuiz => 'কুইজ';
+
+  @override
+  String get leaderboardSanskrit => 'সংস্কৃত';
+
+  @override
+  String get leaderboardWeek => 'এই সপ্তাহ';
+
+  @override
+  String get leaderboardAll => 'সর্বকালের';
+
+  @override
+  String get leaderboardYou => 'আপনি';
 }

@@ -674,5 +674,203 @@
   "namesOriginMarathi": "মারাঠি",
   "namesOriginGujarati": "গুজরাটি",
   "namesOriginOther": "অন্যান্য",
-  "linkCopied": "লিংক কপি হয়েছে"
+  "linkCopied": "লিংক কপি হয়েছে",
+  "quizTitle": "কুইজ",
+  "quizDaily": "আজকের কুইজ",
+  "quizTopics": "বিষয়",
+  "quizQuestions": "{n}টি প্রশ্ন",
+  "@quizQuestions": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizStart": "কুইজ শুরু",
+  "quizQuestion": "{total}টির মধ্যে {n} নম্বর প্রশ্ন",
+  "@quizQuestion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizFinish": "ফলাফল দেখুন",
+  "quizResult": "{total}টির মধ্যে {correct}টি সঠিক",
+  "@quizResult": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizXpEarned": "+{n} XP",
+  "@quizXpEarned": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizHistory": "ইতিহাস",
+  "quizLeaderboards": "লিডারবোর্ড",
+  "quizBadges": "ব্যাজ",
+  "quizTimeLeft": "{n} সেকেন্ড বাকি",
+  "@quizTimeLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizSubtitle": "যা শিখেছেন যাচাই করুন, XP অর্জন করুন",
+  "quizSignIn": "কুইজ দিতে, XP ও ব্যাজ পেতে সাইন ইন করুন।",
+  "quizNoDaily": "আজ কোনো দৈনিক কুইজ নেই।",
+  "quizDoneToday": "আজ সম্পন্ন",
+  "quizCategories": "বিভাগ",
+  "quizNoTopics": "এই বিভাগে এখনও কুইজ নেই।",
+  "quizBest": "সেরা {n}%",
+  "@quizBest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizDifficultyEasy": "সহজ",
+  "quizDifficultyMedium": "মাঝারি",
+  "quizDifficultyHard": "কঠিন",
+  "quizLevel": "স্তর {n}",
+  "@quizLevel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizXpTotal": "{n} XP",
+  "@quizXpTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizToNext": "পরের স্তরে যেতে {n} XP",
+  "@quizToNext": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizStreak": "{n} দিনের ধারা",
+  "@quizStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizLongest": "সেরা: {n} দিন",
+  "@quizLongest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizBadgeCount": "{n}/{total} ব্যাজ",
+  "@quizBadgeCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizTimed": "{n} মিনিট সময়",
+  "@quizTimed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizRules": "প্রতিটি প্রশ্নে একটি উত্তর বাছুন। শেষ করার আগে পিছনে যেতে পারবেন। প্রতিটি কুইজের প্রথম চেষ্টায় XP মেলে।",
+  "quizAnswered": "{n}/{total} উত্তর দেওয়া",
+  "@quizAnswered": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quizLate": "সময় শেষ হয়েছিল: XP নেই",
+  "quizNoXp": "এবার XP নেই",
+  "quizNewBadges": "নতুন ব্যাজ!",
+  "quizRetry": "আবার চেষ্টা",
+  "quizMore": "আরও কুইজ",
+  "quizReview": "উত্তর দেখুন",
+  "quizYourAnswer": "আপনার উত্তর: {a}",
+  "@quizYourAnswer": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "quizCorrectAnswer": "সঠিক উত্তর: {a}",
+  "@quizCorrectAnswer": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "quizSkipped": "উত্তর দেওয়া হয়নি",
+  "quizNoHistory": "এখনও কোনো কুইজ দেওয়া হয়নি।",
+  "quizNoBadges": "এখনও কোনো ব্যাজ নেই।",
+  "quizEarnedOn": "{date}-এ অর্জিত",
+  "@quizEarnedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "quizLocked": "এখনও অর্জিত হয়নি",
+  "quizBoardNote": "লিডারবোর্ড শুধু কুইজ ও সংস্কৃত শেখার জন্য, দৈনিক সাধনার জন্য নয়।",
+  "quizBoardSource": "বোর্ড",
+  "quizBoardPeriod": "সময়কাল",
+  "quizYourRank": "আপনার স্থান: #{rank} · {xp} XP",
+  "@quizYourRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "quizNotRanked": "এই বোর্ডে আসতে XP অর্জন করুন।",
+  "quizEmptyBoard": "এই বোর্ডে এখনও কেউ নেই।",
+  "quizPlayer": "নাম",
+  "leaderboardQuiz": "কুইজ",
+  "leaderboardSanskrit": "সংস্কৃত",
+  "leaderboardWeek": "এই সপ্তাহ",
+  "leaderboardAll": "সর্বকালের",
+  "leaderboardYou": "আপনি"
 }
