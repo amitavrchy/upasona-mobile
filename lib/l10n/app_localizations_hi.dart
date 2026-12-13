@@ -2269,4 +2269,61 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get forumSignInToAnswer => 'उत्तर देने के लिए साइन इन करें।';
+
+  @override
+  String get videosTitle => 'वीडियो';
+
+  @override
+  String get videosSubtitle => 'प्रवचन, अभ्यास और भजन वीडियो';
+
+  @override
+  String get videosSearch => 'वीडियो खोजें';
+
+  @override
+  String get videosCategory => 'श्रेणी';
+
+  @override
+  String get videosEmpty => 'कोई वीडियो नहीं मिला।';
+
+  @override
+  String get videosRelated => 'संबंधित वीडियो';
+
+  @override
+  String get videosWatchExternal => 'वीडियो देखें';
+
+  @override
+  String get videosUnavailable => 'यह वीडियो अभी नहीं चल सकता।';
+
+  @override
+  String get videosNoFavorites => 'अभी कोई पसंदीदा वीडियो नहीं।';
+
+  @override
+  String get videosCatDiscourse => 'प्रवचन';
+
+  @override
+  String get videosCatGuidedPractice => 'निर्देशित अभ्यास';
+
+  @override
+  String get videosCatPranayam => 'प्राणायाम';
+
+  @override
+  String get videosCatYoga => 'योग';
+
+  @override
+  String get videosCatScripture => 'शास्त्र';
+
+  @override
+  String get videosCatSanskrit => 'संस्कृत';
+
+  @override
+  String get videosCatBhajan => 'भजन';
+
+  @override
+  String get videosCatFestival => 'उत्सव';
+
+  @override
+  String get videosCatKids => 'बच्चे';
+
+  @override
+  String get videosCatOther => 'अन्य';
 }

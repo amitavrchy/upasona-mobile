@@ -2274,4 +2274,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forumSignInToAnswer => 'Sign in to answer.';
+
+  @override
+  String get videosTitle => 'Videos';
+
+  @override
+  String get videosSubtitle => 'Discourses, guided practice and bhajans';
+
+  @override
+  String get videosSearch => 'Search videos';
+
+  @override
+  String get videosCategory => 'Category';
+
+  @override
+  String get videosEmpty => 'No videos found.';
+
+  @override
+  String get videosRelated => 'Related videos';
+
+  @override
+  String get videosWatchExternal => 'Watch the video';
+
+  @override
+  String get videosUnavailable => 'This video cannot be played right now.';
+
+  @override
+  String get videosNoFavorites => 'No favorite videos yet.';
+
+  @override
+  String get videosCatDiscourse => 'Discourse';
+
+  @override
+  String get videosCatGuidedPractice => 'Guided practice';
+
+  @override
+  String get videosCatPranayam => 'Pranayam';
+
+  @override
+  String get videosCatYoga => 'Yoga';
+
+  @override
+  String get videosCatScripture => 'Scripture';
+
+  @override
+  String get videosCatSanskrit => 'Sanskrit';
+
+  @override
+  String get videosCatBhajan => 'Bhajan';
+
+  @override
+  String get videosCatFestival => 'Festival';
+
+  @override
+  String get videosCatKids => 'Kids';
+
+  @override
+  String get videosCatOther => 'Other';
 }

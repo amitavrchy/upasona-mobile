@@ -34,6 +34,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/upasona/upasona_models.dart';
 import '../features/upasona/upasona_screens.dart';
+import '../features/videos/videos.dart';
 import 'app.dart';
 import 'shell.dart';
 
@@ -136,6 +137,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
       GoRoute(parentNavigatorKey: _rootKey, path: '/forum', builder: (_, _) => const ForumScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/forum/new', builder: (_, _) => const NewForumPostScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/videos', builder: (_, _) => const VideosScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/videos/favorites', builder: (_, _) => const VideoFavoritesScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/videos/:id', builder: (_, s) => VideoScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/forum/:id', builder: (_, s) => ForumPostScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events', builder: (_, _) => const EventsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events/mine', builder: (_, _) => const MyEventsScreen()),

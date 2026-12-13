@@ -28,7 +28,7 @@ abstract final class FeatureCatalog {
   ];
   static final listen = [
     FeatureEntry(Icons.music_note, (l) => l.featBhajan, route: '/bhajan'),
-    FeatureEntry(Icons.smart_display, (l) => l.featVideos),
+    FeatureEntry(Icons.smart_display, (l) => l.featVideos, route: '/videos'),
   ];
   static final more = [
     FeatureEntry(Icons.calendar_month, (l) => l.featPanjika, route: '/panjika'),

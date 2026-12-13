@@ -2268,4 +2268,61 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get forumSignInToAnswer => 'উত্তর দিতে সাইন ইন করুন।';
+
+  @override
+  String get videosTitle => 'ভিডিও';
+
+  @override
+  String get videosSubtitle => 'প্রবচন, অনুশীলন ও ভজনের ভিডিও';
+
+  @override
+  String get videosSearch => 'ভিডিও খুঁজুন';
+
+  @override
+  String get videosCategory => 'বিভাগ';
+
+  @override
+  String get videosEmpty => 'কোনো ভিডিও পাওয়া যায়নি।';
+
+  @override
+  String get videosRelated => 'সম্পর্কিত ভিডিও';
+
+  @override
+  String get videosWatchExternal => 'ভিডিওটি দেখুন';
+
+  @override
+  String get videosUnavailable => 'এই ভিডিও এখন চালানো যাচ্ছে না।';
+
+  @override
+  String get videosNoFavorites => 'কোনো প্রিয় ভিডিও নেই।';
+
+  @override
+  String get videosCatDiscourse => 'প্রবচন';
+
+  @override
+  String get videosCatGuidedPractice => 'নির্দেশিত অনুশীলন';
+
+  @override
+  String get videosCatPranayam => 'প্রাণায়াম';
+
+  @override
+  String get videosCatYoga => 'যোগ';
+
+  @override
+  String get videosCatScripture => 'শাস্ত্র';
+
+  @override
+  String get videosCatSanskrit => 'সংস্কৃত';
+
+  @override
+  String get videosCatBhajan => 'ভজন';
+
+  @override
+  String get videosCatFestival => 'উৎসব';
+
+  @override
+  String get videosCatKids => 'শিশু';
+
+  @override
+  String get videosCatOther => 'অন্যান্য';
 }

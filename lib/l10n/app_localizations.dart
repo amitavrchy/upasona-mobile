@@ -4242,6 +4242,120 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'উত্তর দিতে সাইন ইন করুন।'**
   String get forumSignInToAnswer;
+
+  /// No description provided for @videosTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভিডিও'**
+  String get videosTitle;
+
+  /// No description provided for @videosSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রবচন, অনুশীলন ও ভজনের ভিডিও'**
+  String get videosSubtitle;
+
+  /// No description provided for @videosSearch.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভিডিও খুঁজুন'**
+  String get videosSearch;
+
+  /// No description provided for @videosCategory.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিভাগ'**
+  String get videosCategory;
+
+  /// No description provided for @videosEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো ভিডিও পাওয়া যায়নি।'**
+  String get videosEmpty;
+
+  /// No description provided for @videosRelated.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পর্কিত ভিডিও'**
+  String get videosRelated;
+
+  /// No description provided for @videosWatchExternal.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভিডিওটি দেখুন'**
+  String get videosWatchExternal;
+
+  /// No description provided for @videosUnavailable.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ভিডিও এখন চালানো যাচ্ছে না।'**
+  String get videosUnavailable;
+
+  /// No description provided for @videosNoFavorites.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো প্রিয় ভিডিও নেই।'**
+  String get videosNoFavorites;
+
+  /// No description provided for @videosCatDiscourse.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রবচন'**
+  String get videosCatDiscourse;
+
+  /// No description provided for @videosCatGuidedPractice.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্দেশিত অনুশীলন'**
+  String get videosCatGuidedPractice;
+
+  /// No description provided for @videosCatPranayam.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাণায়াম'**
+  String get videosCatPranayam;
+
+  /// No description provided for @videosCatYoga.
+  ///
+  /// In bn, this message translates to:
+  /// **'যোগ'**
+  String get videosCatYoga;
+
+  /// No description provided for @videosCatScripture.
+  ///
+  /// In bn, this message translates to:
+  /// **'শাস্ত্র'**
+  String get videosCatScripture;
+
+  /// No description provided for @videosCatSanskrit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংস্কৃত'**
+  String get videosCatSanskrit;
+
+  /// No description provided for @videosCatBhajan.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভজন'**
+  String get videosCatBhajan;
+
+  /// No description provided for @videosCatFestival.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসব'**
+  String get videosCatFestival;
+
+  /// No description provided for @videosCatKids.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশু'**
+  String get videosCatKids;
+
+  /// No description provided for @videosCatOther.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্যান্য'**
+  String get videosCatOther;
 }
 
 class _AppLocalizationsDelegate
