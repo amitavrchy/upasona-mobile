@@ -8,6 +8,7 @@ import '../features/ashtanga/ashtanga_screens.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
 import '../features/bhajan/bhajan_screens.dart';
+import '../features/chat/chat_screens.dart';
 import '../features/daily/daily.dart';
 import '../features/hub/feature_catalog.dart';
 import '../features/library/library_screens.dart';
@@ -121,6 +122,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/chat', builder: (_, _) => const ChatScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/chat/history', builder: (_, _) => const ChatHistoryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan', builder: (_, _) => const BhajanScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan/album/:id', builder: (_, s) => AlbumScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan/playlist/:id', builder: (_, s) => PlaylistScreen(id: s.pathParameters['id']!)),

@@ -581,5 +581,43 @@
   },
   "signInForPlaylists": "প্রিয় ও প্লেলিস্টের জন্য সাইন ইন করুন",
   "downloadsUnsupported": "এই ডিভাইসে অফলাইন ডাউনলোড নেই",
-  "moreActions": "আরও"
+  "moreActions": "আরও",
+  "chatTitle": "শাস্ত্র নিয়ে প্রশ্ন করুন",
+  "chatIntro": "উত্তর শুধু অনুমোদিত উৎস থেকে, উদ্ধৃতিসহ। উৎসে না থাকলে উত্তরে তা-ই বলা হয়।",
+  "chatPlaceholder": "প্রশ্ন লিখুন",
+  "chatSend": "জিজ্ঞাসা",
+  "chatTraditions": "সম্প্রদায়",
+  "chatSources": "উৎস",
+  "chatHelpful": "সহায়ক",
+  "chatNotHelpful": "সহায়ক নয়",
+  "chatFlag": "উত্তর রিপোর্ট করুন",
+  "chatFlagReason": "উত্তরে কী ভুল?",
+  "chatFlagged": "রিপোর্ট হয়েছে। একজন পর্যালোচক দেখবেন।",
+  "chatConversations": "আগের কথোপকথন",
+  "chatNew": "নতুন কথোপকথন",
+  "chatThinking": "উৎসে খোঁজা হচ্ছে…",
+  "chatRateLimited": "অল্প সময়ে অনেক প্রশ্ন করেছেন। কিছুক্ষণ পরে আবার চেষ্টা করুন।",
+  "chatStop": "থামান",
+  "chatStopped": "থামানো হয়েছে।",
+  "chatScope": "গীতা, উপনিষদ ও লাইব্রেরির অন্যান্য গ্রন্থ নিয়ে প্রশ্ন করুন। জ্যোতিষ, পূজাবিধি বা ব্রতকথার মতো বিষয় এই সহায়কের আওতার বাইরে।",
+  "chatCitation": "উৎস {n}",
+  "chatNotFoundHelp": "অন্যভাবে লিখে দেখুন, বা নির্দিষ্ট গ্রন্থ বা শ্লোক নিয়ে জিজ্ঞাসা করুন।",
+  "chatPage": "পৃ.",
+  "chatNoConversations": "এখনও কোনো কথোপকথন নেই।",
+  "chatUntitled": "শিরোনামহীন",
+  "tradGeneral": "সাধারণ",
+  "tradVaishnava": "বৈষ্ণব",
+  "tradShaiva": "শৈব",
+  "tradShakta": "শাক্ত",
+  "tradSmarta": "স্মার্ত",
+  "tradAdvaita": "অদ্বৈত",
+  "tradDvaita": "দ্বৈত",
+  "tradVishishtadvaita": "বিশিষ্টাদ্বৈত",
+  "@chatCitation": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

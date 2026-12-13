@@ -2088,6 +2088,192 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আরও'**
   String get moreActions;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'শাস্ত্র নিয়ে প্রশ্ন করুন'**
+  String get chatTitle;
+
+  /// No description provided for @chatIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর শুধু অনুমোদিত উৎস থেকে, উদ্ধৃতিসহ। উৎসে না থাকলে উত্তরে তা-ই বলা হয়।'**
+  String get chatIntro;
+
+  /// No description provided for @chatPlaceholder.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রশ্ন লিখুন'**
+  String get chatPlaceholder;
+
+  /// No description provided for @chatSend.
+  ///
+  /// In bn, this message translates to:
+  /// **'জিজ্ঞাসা'**
+  String get chatSend;
+
+  /// No description provided for @chatTraditions.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্প্রদায়'**
+  String get chatTraditions;
+
+  /// No description provided for @chatSources.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎস'**
+  String get chatSources;
+
+  /// No description provided for @chatHelpful.
+  ///
+  /// In bn, this message translates to:
+  /// **'সহায়ক'**
+  String get chatHelpful;
+
+  /// No description provided for @chatNotHelpful.
+  ///
+  /// In bn, this message translates to:
+  /// **'সহায়ক নয়'**
+  String get chatNotHelpful;
+
+  /// No description provided for @chatFlag.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর রিপোর্ট করুন'**
+  String get chatFlag;
+
+  /// No description provided for @chatFlagReason.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তরে কী ভুল?'**
+  String get chatFlagReason;
+
+  /// No description provided for @chatFlagged.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিপোর্ট হয়েছে। একজন পর্যালোচক দেখবেন।'**
+  String get chatFlagged;
+
+  /// No description provided for @chatConversations.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগের কথোপকথন'**
+  String get chatConversations;
+
+  /// No description provided for @chatNew.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন কথোপকথন'**
+  String get chatNew;
+
+  /// No description provided for @chatThinking.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসে খোঁজা হচ্ছে…'**
+  String get chatThinking;
+
+  /// No description provided for @chatRateLimited.
+  ///
+  /// In bn, this message translates to:
+  /// **'অল্প সময়ে অনেক প্রশ্ন করেছেন। কিছুক্ষণ পরে আবার চেষ্টা করুন।'**
+  String get chatRateLimited;
+
+  /// No description provided for @chatStop.
+  ///
+  /// In bn, this message translates to:
+  /// **'থামান'**
+  String get chatStop;
+
+  /// No description provided for @chatStopped.
+  ///
+  /// In bn, this message translates to:
+  /// **'থামানো হয়েছে।'**
+  String get chatStopped;
+
+  /// No description provided for @chatScope.
+  ///
+  /// In bn, this message translates to:
+  /// **'গীতা, উপনিষদ ও লাইব্রেরির অন্যান্য গ্রন্থ নিয়ে প্রশ্ন করুন। জ্যোতিষ, পূজাবিধি বা ব্রতকথার মতো বিষয় এই সহায়কের আওতার বাইরে।'**
+  String get chatScope;
+
+  /// No description provided for @chatCitation.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎস {n}'**
+  String chatCitation(int n);
+
+  /// No description provided for @chatNotFoundHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্যভাবে লিখে দেখুন, বা নির্দিষ্ট গ্রন্থ বা শ্লোক নিয়ে জিজ্ঞাসা করুন।'**
+  String get chatNotFoundHelp;
+
+  /// No description provided for @chatPage.
+  ///
+  /// In bn, this message translates to:
+  /// **'পৃ.'**
+  String get chatPage;
+
+  /// No description provided for @chatNoConversations.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও কোনো কথোপকথন নেই।'**
+  String get chatNoConversations;
+
+  /// No description provided for @chatUntitled.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিরোনামহীন'**
+  String get chatUntitled;
+
+  /// No description provided for @tradGeneral.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধারণ'**
+  String get tradGeneral;
+
+  /// No description provided for @tradVaishnava.
+  ///
+  /// In bn, this message translates to:
+  /// **'বৈষ্ণব'**
+  String get tradVaishnava;
+
+  /// No description provided for @tradShaiva.
+  ///
+  /// In bn, this message translates to:
+  /// **'শৈব'**
+  String get tradShaiva;
+
+  /// No description provided for @tradShakta.
+  ///
+  /// In bn, this message translates to:
+  /// **'শাক্ত'**
+  String get tradShakta;
+
+  /// No description provided for @tradSmarta.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্মার্ত'**
+  String get tradSmarta;
+
+  /// No description provided for @tradAdvaita.
+  ///
+  /// In bn, this message translates to:
+  /// **'অদ্বৈত'**
+  String get tradAdvaita;
+
+  /// No description provided for @tradDvaita.
+  ///
+  /// In bn, this message translates to:
+  /// **'দ্বৈত'**
+  String get tradDvaita;
+
+  /// No description provided for @tradVishishtadvaita.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিশিষ্টাদ্বৈত'**
+  String get tradVishishtadvaita;
 }
 
 class _AppLocalizationsDelegate

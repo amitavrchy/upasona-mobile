@@ -1087,4 +1087,103 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get moreActions => 'আরও';
+
+  @override
+  String get chatTitle => 'শাস্ত্র নিয়ে প্রশ্ন করুন';
+
+  @override
+  String get chatIntro =>
+      'উত্তর শুধু অনুমোদিত উৎস থেকে, উদ্ধৃতিসহ। উৎসে না থাকলে উত্তরে তা-ই বলা হয়।';
+
+  @override
+  String get chatPlaceholder => 'প্রশ্ন লিখুন';
+
+  @override
+  String get chatSend => 'জিজ্ঞাসা';
+
+  @override
+  String get chatTraditions => 'সম্প্রদায়';
+
+  @override
+  String get chatSources => 'উৎস';
+
+  @override
+  String get chatHelpful => 'সহায়ক';
+
+  @override
+  String get chatNotHelpful => 'সহায়ক নয়';
+
+  @override
+  String get chatFlag => 'উত্তর রিপোর্ট করুন';
+
+  @override
+  String get chatFlagReason => 'উত্তরে কী ভুল?';
+
+  @override
+  String get chatFlagged => 'রিপোর্ট হয়েছে। একজন পর্যালোচক দেখবেন।';
+
+  @override
+  String get chatConversations => 'আগের কথোপকথন';
+
+  @override
+  String get chatNew => 'নতুন কথোপকথন';
+
+  @override
+  String get chatThinking => 'উৎসে খোঁজা হচ্ছে…';
+
+  @override
+  String get chatRateLimited =>
+      'অল্প সময়ে অনেক প্রশ্ন করেছেন। কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+
+  @override
+  String get chatStop => 'থামান';
+
+  @override
+  String get chatStopped => 'থামানো হয়েছে।';
+
+  @override
+  String get chatScope =>
+      'গীতা, উপনিষদ ও লাইব্রেরির অন্যান্য গ্রন্থ নিয়ে প্রশ্ন করুন। জ্যোতিষ, পূজাবিধি বা ব্রতকথার মতো বিষয় এই সহায়কের আওতার বাইরে।';
+
+  @override
+  String chatCitation(int n) {
+    return 'উৎস $n';
+  }
+
+  @override
+  String get chatNotFoundHelp =>
+      'অন্যভাবে লিখে দেখুন, বা নির্দিষ্ট গ্রন্থ বা শ্লোক নিয়ে জিজ্ঞাসা করুন।';
+
+  @override
+  String get chatPage => 'পৃ.';
+
+  @override
+  String get chatNoConversations => 'এখনও কোনো কথোপকথন নেই।';
+
+  @override
+  String get chatUntitled => 'শিরোনামহীন';
+
+  @override
+  String get tradGeneral => 'সাধারণ';
+
+  @override
+  String get tradVaishnava => 'বৈষ্ণব';
+
+  @override
+  String get tradShaiva => 'শৈব';
+
+  @override
+  String get tradShakta => 'শাক্ত';
+
+  @override
+  String get tradSmarta => 'স্মার্ত';
+
+  @override
+  String get tradAdvaita => 'অদ্বৈত';
+
+  @override
+  String get tradDvaita => 'দ্বৈত';
+
+  @override
+  String get tradVishishtadvaita => 'বিশিষ্টাদ্বৈত';
 }

@@ -1088,4 +1088,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreActions => 'More';
+
+  @override
+  String get chatTitle => 'Ask about the scriptures';
+
+  @override
+  String get chatIntro =>
+      'Answers come only from approved sources, with citations. If the sources do not cover a question, the answer says so.';
+
+  @override
+  String get chatPlaceholder => 'Ask a question';
+
+  @override
+  String get chatSend => 'Ask';
+
+  @override
+  String get chatTraditions => 'Traditions';
+
+  @override
+  String get chatSources => 'Sources';
+
+  @override
+  String get chatHelpful => 'Helpful';
+
+  @override
+  String get chatNotHelpful => 'Not helpful';
+
+  @override
+  String get chatFlag => 'Report answer';
+
+  @override
+  String get chatFlagReason => 'What is wrong with this answer?';
+
+  @override
+  String get chatFlagged => 'Reported. A reviewer will look at it.';
+
+  @override
+  String get chatConversations => 'Past conversations';
+
+  @override
+  String get chatNew => 'New conversation';
+
+  @override
+  String get chatThinking => 'Searching the sources…';
+
+  @override
+  String get chatRateLimited =>
+      'You have asked many questions in a short time. Try again in a little while.';
+
+  @override
+  String get chatStop => 'Stop';
+
+  @override
+  String get chatStopped => 'Stopped.';
+
+  @override
+  String get chatScope =>
+      'Ask about the Gita, Upanishads and other texts in the library. Topics such as astrology, puja procedures or vrata katha are outside this assistant.';
+
+  @override
+  String chatCitation(int n) {
+    return 'Source $n';
+  }
+
+  @override
+  String get chatNotFoundHelp =>
+      'Try rephrasing, or ask about a specific text or verse.';
+
+  @override
+  String get chatPage => 'p.';
+
+  @override
+  String get chatNoConversations => 'No conversations yet.';
+
+  @override
+  String get chatUntitled => 'Untitled';
+
+  @override
+  String get tradGeneral => 'General';
+
+  @override
+  String get tradVaishnava => 'Vaishnava';
+
+  @override
+  String get tradShaiva => 'Shaiva';
+
+  @override
+  String get tradShakta => 'Shakta';
+
+  @override
+  String get tradSmarta => 'Smarta';
+
+  @override
+  String get tradAdvaita => 'Advaita';
+
+  @override
+  String get tradDvaita => 'Dvaita';
+
+  @override
+  String get tradVishishtadvaita => 'Vishishtadvaita';
 }
