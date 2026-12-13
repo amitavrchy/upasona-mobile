@@ -328,4 +328,25 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get exactRemindersOn => 'উপাসনার স্মরণ ঠিক সময়ে আসবে';
+
+  @override
+  String get play => 'চালান';
+
+  @override
+  String get pause => 'থামান';
+
+  @override
+  String get previous => 'পূর্ববর্তী';
+
+  @override
+  String get nowPlaying => 'এখন বাজছে';
+
+  @override
+  String get speed => 'গতি';
+
+  @override
+  String get stop => 'বন্ধ করুন';
+
+  @override
+  String get trackNext => 'পরবর্তী';
 }

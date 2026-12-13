@@ -127,5 +127,12 @@
   },
   "exactReminders": "নির্ধারিত সময়ে স্মরণ",
   "exactRemindersOff": "নির্দিষ্ট মিনিটে স্মরণের জন্য অনুমতি দিন",
-  "exactRemindersOn": "উপাসনার স্মরণ ঠিক সময়ে আসবে"
+  "exactRemindersOn": "উপাসনার স্মরণ ঠিক সময়ে আসবে",
+  "play": "চালান",
+  "pause": "থামান",
+  "previous": "পূর্ববর্তী",
+  "nowPlaying": "এখন বাজছে",
+  "speed": "গতি",
+  "stop": "বন্ধ করুন",
+  "trackNext": "পরবর্তী"
 }

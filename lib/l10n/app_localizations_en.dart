@@ -329,4 +329,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exactRemindersOn => 'Upasona reminders arrive on time';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get nowPlaying => 'Now playing';
+
+  @override
+  String get speed => 'Speed';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get trackNext => 'Next';
 }

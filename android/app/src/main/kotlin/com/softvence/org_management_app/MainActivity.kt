@@ -1,5 +1,6 @@
 package com.softvence.org_management_app
 
-import io.flutter.embedding.android.FlutterActivity
+import com.ryanheise.audioservice.AudioServiceActivity
 
-class MainActivity : FlutterActivity()
+// AudioServiceActivity keeps one Flutter engine for the UI and the background audio service.
+class MainActivity : AudioServiceActivity()

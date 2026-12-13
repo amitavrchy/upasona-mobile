@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/audio/player_widgets.dart';
 import '../core/settings/settings.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
@@ -27,6 +28,7 @@ abstract final class Routes {
   static const inbox = '/inbox';
   static const profile = '/profile';
   static const settings = '/settings';
+  static const player = '/player';
 }
 
 /// Pure redirect rules (unit-tested).
@@ -71,6 +73,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.inbox, builder: (_, _) => const InboxScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.profile, builder: (_, _) => const ProfileScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
     ],
   );
   ref.onDispose(() {

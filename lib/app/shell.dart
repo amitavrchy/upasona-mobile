@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/audio/player_widgets.dart';
 import '../core/theme/app_theme.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/inbox/inbox.dart';
@@ -27,11 +28,14 @@ class AppShell extends StatelessWidget {
     if (context.windowSize == WindowSize.compact) {
       return Scaffold(
         body: shell,
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: _go,
-          destinations: [for (final (o, s, l) in items) NavigationDestination(icon: Icon(o), selectedIcon: Icon(s), label: l)],
-        ),
+        bottomNavigationBar: Column(mainAxisSize: .min, children: [
+          const MiniPlayer(),
+          NavigationBar(
+            selectedIndex: shell.currentIndex,
+            onDestinationSelected: _go,
+            destinations: [for (final (o, s, l) in items) NavigationDestination(icon: Icon(o), selectedIcon: Icon(s), label: l)],
+          ),
+        ]),
       );
     }
     return Scaffold(
@@ -45,7 +49,7 @@ class AppShell extends StatelessWidget {
           ),
         ),
         const VerticalDivider(width: 1),
-        Expanded(child: shell),
+        Expanded(child: Column(children: [Expanded(child: shell), const MiniPlayer()])),
       ]),
     );
   }

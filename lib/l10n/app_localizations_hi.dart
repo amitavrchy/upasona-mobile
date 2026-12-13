@@ -329,4 +329,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get exactRemindersOn => 'उपासना रिमाइंडर समय पर आएँगे';
+
+  @override
+  String get play => 'चलाएँ';
+
+  @override
+  String get pause => 'रोकें';
+
+  @override
+  String get previous => 'पिछला';
+
+  @override
+  String get nowPlaying => 'अभी चल रहा है';
+
+  @override
+  String get speed => 'गति';
+
+  @override
+  String get stop => 'बंद करें';
+
+  @override
+  String get trackNext => 'अगला';
 }

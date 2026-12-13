@@ -99,5 +99,12 @@
   "region": "क्षेत्र",
   "exactReminders": "समय पर रिमाइंडर",
   "exactRemindersOff": "रिमाइंडर ठीक समय पर आएँ, इसके लिए अनुमति दें",
-  "exactRemindersOn": "उपासना रिमाइंडर समय पर आएँगे"
+  "exactRemindersOn": "उपासना रिमाइंडर समय पर आएँगे",
+  "play": "चलाएँ",
+  "pause": "रोकें",
+  "previous": "पिछला",
+  "nowPlaying": "अभी चल रहा है",
+  "speed": "गति",
+  "stop": "बंद करें",
+  "trackNext": "अगला"
 }

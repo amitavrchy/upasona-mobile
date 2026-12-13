@@ -696,6 +696,48 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'উপাসনার স্মরণ ঠিক সময়ে আসবে'**
   String get exactRemindersOn;
+
+  /// No description provided for @play.
+  ///
+  /// In bn, this message translates to:
+  /// **'চালান'**
+  String get play;
+
+  /// No description provided for @pause.
+  ///
+  /// In bn, this message translates to:
+  /// **'থামান'**
+  String get pause;
+
+  /// No description provided for @previous.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূর্ববর্তী'**
+  String get previous;
+
+  /// No description provided for @nowPlaying.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন বাজছে'**
+  String get nowPlaying;
+
+  /// No description provided for @speed.
+  ///
+  /// In bn, this message translates to:
+  /// **'গতি'**
+  String get speed;
+
+  /// No description provided for @stop.
+  ///
+  /// In bn, this message translates to:
+  /// **'বন্ধ করুন'**
+  String get stop;
+
+  /// No description provided for @trackNext.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরবর্তী'**
+  String get trackNext;
 }
 
 class _AppLocalizationsDelegate

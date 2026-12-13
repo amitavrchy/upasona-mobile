@@ -99,5 +99,12 @@
   "region": "Region",
   "exactReminders": "On-time reminders",
   "exactRemindersOff": "Allow exact alarms so reminders arrive on the minute",
-  "exactRemindersOn": "Upasona reminders arrive on time"
+  "exactRemindersOn": "Upasona reminders arrive on time",
+  "play": "Play",
+  "pause": "Pause",
+  "previous": "Previous",
+  "nowPlaying": "Now playing",
+  "speed": "Speed",
+  "stop": "Stop",
+  "trackNext": "Next"
 }
