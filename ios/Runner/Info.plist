@@ -66,6 +66,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Find temples, pandits and events near you.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record your Sanskrit pronunciation for practice.</string>
 	<key>UIBackgroundModes</key>
