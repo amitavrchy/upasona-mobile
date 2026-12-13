@@ -14,7 +14,7 @@ class FeatureEntry {
 abstract final class FeatureCatalog {
   static final practice = [
     FeatureEntry(Icons.wb_twilight, (l) => l.featUpasona, route: '/upasona'),
-    FeatureEntry(Icons.air, (l) => l.featPranayam),
+    FeatureEntry(Icons.air, (l) => l.featPranayam, route: '/pranayam'),
     FeatureEntry(Icons.self_improvement, (l) => l.featAshtanga),
     FeatureEntry(Icons.auto_awesome, (l) => l.featMantra),
   ];

@@ -10,6 +10,8 @@ import '../features/hub/feature_catalog.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/pranayam/pranayam_models.dart' show Level;
+import '../features/pranayam/pranayam_screens.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
@@ -82,6 +84,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         path: '/upasona/session/:slot',
         builder: (_, state) => UpasonaSessionScreen(slot: slotOf(state.pathParameters['slot']) ?? Slot.morning),
+      ),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pranayam', builder: (_, _) => const PranayamListScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pranayam/history', builder: (_, _) => const PranayamHistoryScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pranayam/:slug', builder: (_, s) => PranayamDetailScreen(slug: s.pathParameters['slug']!)),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/pranayam/:slug/session',
+        builder: (_, s) => BreathingScreen(
+          slug: s.pathParameters['slug']!,
+          level: Level.values.where((l) => l.name == s.uri.queryParameters['level']).firstOrNull ?? Level.beginner,
+          rounds: (int.tryParse(s.uri.queryParameters['rounds'] ?? '') ?? 5).clamp(1, 60),
+        ),
       ),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
     ],

@@ -1002,6 +1002,162 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'বাদ দেওয়া'**
   String get legendSkipped;
+
+  /// No description provided for @safetyFirst.
+  ///
+  /// In bn, this message translates to:
+  /// **'নিরাপত্তা আগে'**
+  String get safetyFirst;
+
+  /// No description provided for @acceptSafety.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমি পড়েছি এবং নিজের সামর্থ্যের মধ্যে অনুশীলন করব'**
+  String get acceptSafety;
+
+  /// No description provided for @strongWarning.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্রাণায়াম শক্তিশালী। গর্ভাবস্থা, উচ্চ রক্তচাপ, হৃদরোগ বা সাম্প্রতিক অস্ত্রোপচারে করবেন না।'**
+  String get strongWarning;
+
+  /// No description provided for @levelBeginner.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রারম্ভিক'**
+  String get levelBeginner;
+
+  /// No description provided for @levelIntermediate.
+  ///
+  /// In bn, this message translates to:
+  /// **'মধ্যম'**
+  String get levelIntermediate;
+
+  /// No description provided for @levelAdvanced.
+  ///
+  /// In bn, this message translates to:
+  /// **'উন্নত'**
+  String get levelAdvanced;
+
+  /// No description provided for @roundsCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} রাউন্ড'**
+  String roundsCount(int n);
+
+  /// No description provided for @phaseInhale.
+  ///
+  /// In bn, this message translates to:
+  /// **'শ্বাস নিন'**
+  String get phaseInhale;
+
+  /// No description provided for @phaseHoldIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধরে রাখুন'**
+  String get phaseHoldIn;
+
+  /// No description provided for @phaseExhale.
+  ///
+  /// In bn, this message translates to:
+  /// **'শ্বাস ছাড়ুন'**
+  String get phaseExhale;
+
+  /// No description provided for @phaseHoldOut.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাইরে ধরে রাখুন'**
+  String get phaseHoldOut;
+
+  /// No description provided for @phaseStroke.
+  ///
+  /// In bn, this message translates to:
+  /// **'জোরে শ্বাস ছাড়ুন'**
+  String get phaseStroke;
+
+  /// No description provided for @phaseRest.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিশ্রাম'**
+  String get phaseRest;
+
+  /// No description provided for @roundOf.
+  ///
+  /// In bn, this message translates to:
+  /// **'রাউন্ড {r}/{total}'**
+  String roundOf(int r, int total);
+
+  /// No description provided for @startSession.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু করুন'**
+  String get startSession;
+
+  /// No description provided for @resume.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার চালু'**
+  String get resume;
+
+  /// No description provided for @finish.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ করুন'**
+  String get finish;
+
+  /// No description provided for @sessionDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুশীলন সম্পন্ন'**
+  String get sessionDone;
+
+  /// No description provided for @sessionSaved.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংরক্ষিত হয়েছে — সিঙ্ক হবে'**
+  String get sessionSaved;
+
+  /// No description provided for @instructions.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্দেশনা'**
+  String get instructions;
+
+  /// No description provided for @benefits.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপকারিতা'**
+  String get benefits;
+
+  /// No description provided for @safetyNotes.
+  ///
+  /// In bn, this message translates to:
+  /// **'সতর্কতা'**
+  String get safetyNotes;
+
+  /// No description provided for @contraindications.
+  ///
+  /// In bn, this message translates to:
+  /// **'কারা করবেন না'**
+  String get contraindications;
+
+  /// No description provided for @sessionsCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি অনুশীলন'**
+  String sessionsCount(int n);
+
+  /// No description provided for @signInToSave.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংরক্ষণ করতে সাইন ইন করুন'**
+  String get signInToSave;
+
+  /// No description provided for @stopIfDiscomfort.
+  ///
+  /// In bn, this message translates to:
+  /// **'অস্বস্তি হলে সঙ্গে সঙ্গে থামুন ও স্বাভাবিক শ্বাস নিন।'**
+  String get stopIfDiscomfort;
 }
 
 class _AppLocalizationsDelegate

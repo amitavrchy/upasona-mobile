@@ -216,5 +216,55 @@
         "type": "int"
       }
     }
+  },
+  "safetyFirst": "নিরাপত্তা আগে",
+  "acceptSafety": "আমি পড়েছি এবং নিজের সামর্থ্যের মধ্যে অনুশীলন করব",
+  "strongWarning": "এই প্রাণায়াম শক্তিশালী। গর্ভাবস্থা, উচ্চ রক্তচাপ, হৃদরোগ বা সাম্প্রতিক অস্ত্রোপচারে করবেন না।",
+  "levelBeginner": "প্রারম্ভিক",
+  "levelIntermediate": "মধ্যম",
+  "levelAdvanced": "উন্নত",
+  "roundsCount": "{n} রাউন্ড",
+  "phaseInhale": "শ্বাস নিন",
+  "phaseHoldIn": "ধরে রাখুন",
+  "phaseExhale": "শ্বাস ছাড়ুন",
+  "phaseHoldOut": "বাইরে ধরে রাখুন",
+  "phaseStroke": "জোরে শ্বাস ছাড়ুন",
+  "phaseRest": "বিশ্রাম",
+  "roundOf": "রাউন্ড {r}/{total}",
+  "startSession": "শুরু করুন",
+  "resume": "আবার চালু",
+  "finish": "শেষ করুন",
+  "sessionDone": "অনুশীলন সম্পন্ন",
+  "sessionSaved": "সংরক্ষিত হয়েছে — সিঙ্ক হবে",
+  "instructions": "নির্দেশনা",
+  "benefits": "উপকারিতা",
+  "safetyNotes": "সতর্কতা",
+  "contraindications": "কারা করবেন না",
+  "sessionsCount": "{n}টি অনুশীলন",
+  "signInToSave": "সংরক্ষণ করতে সাইন ইন করুন",
+  "stopIfDiscomfort": "অস্বস্তি হলে সঙ্গে সঙ্গে থামুন ও স্বাভাবিক শ্বাস নিন।",
+  "@roundsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@roundOf": {
+    "placeholders": {
+      "r": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@sessionsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

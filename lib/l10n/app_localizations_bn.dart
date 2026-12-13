@@ -491,4 +491,91 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get legendSkipped => 'বাদ দেওয়া';
+
+  @override
+  String get safetyFirst => 'নিরাপত্তা আগে';
+
+  @override
+  String get acceptSafety =>
+      'আমি পড়েছি এবং নিজের সামর্থ্যের মধ্যে অনুশীলন করব';
+
+  @override
+  String get strongWarning =>
+      'এই প্রাণায়াম শক্তিশালী। গর্ভাবস্থা, উচ্চ রক্তচাপ, হৃদরোগ বা সাম্প্রতিক অস্ত্রোপচারে করবেন না।';
+
+  @override
+  String get levelBeginner => 'প্রারম্ভিক';
+
+  @override
+  String get levelIntermediate => 'মধ্যম';
+
+  @override
+  String get levelAdvanced => 'উন্নত';
+
+  @override
+  String roundsCount(int n) {
+    return '$n রাউন্ড';
+  }
+
+  @override
+  String get phaseInhale => 'শ্বাস নিন';
+
+  @override
+  String get phaseHoldIn => 'ধরে রাখুন';
+
+  @override
+  String get phaseExhale => 'শ্বাস ছাড়ুন';
+
+  @override
+  String get phaseHoldOut => 'বাইরে ধরে রাখুন';
+
+  @override
+  String get phaseStroke => 'জোরে শ্বাস ছাড়ুন';
+
+  @override
+  String get phaseRest => 'বিশ্রাম';
+
+  @override
+  String roundOf(int r, int total) {
+    return 'রাউন্ড $r/$total';
+  }
+
+  @override
+  String get startSession => 'শুরু করুন';
+
+  @override
+  String get resume => 'আবার চালু';
+
+  @override
+  String get finish => 'শেষ করুন';
+
+  @override
+  String get sessionDone => 'অনুশীলন সম্পন্ন';
+
+  @override
+  String get sessionSaved => 'সংরক্ষিত হয়েছে — সিঙ্ক হবে';
+
+  @override
+  String get instructions => 'নির্দেশনা';
+
+  @override
+  String get benefits => 'উপকারিতা';
+
+  @override
+  String get safetyNotes => 'সতর্কতা';
+
+  @override
+  String get contraindications => 'কারা করবেন না';
+
+  @override
+  String sessionsCount(int n) {
+    return '$nটি অনুশীলন';
+  }
+
+  @override
+  String get signInToSave => 'সংরক্ষণ করতে সাইন ইন করুন';
+
+  @override
+  String get stopIfDiscomfort =>
+      'অস্বস্তি হলে সঙ্গে সঙ্গে থামুন ও স্বাভাবিক শ্বাস নিন।';
 }

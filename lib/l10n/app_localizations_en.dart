@@ -492,4 +492,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legendSkipped => 'Skipped';
+
+  @override
+  String get safetyFirst => 'Safety first';
+
+  @override
+  String get acceptSafety =>
+      'I have read this and will practise within my limits';
+
+  @override
+  String get strongWarning =>
+      'This is a strong practice. Avoid it in pregnancy, high blood pressure, heart disease or after recent surgery.';
+
+  @override
+  String get levelBeginner => 'Beginner';
+
+  @override
+  String get levelIntermediate => 'Intermediate';
+
+  @override
+  String get levelAdvanced => 'Advanced';
+
+  @override
+  String roundsCount(int n) {
+    return '$n rounds';
+  }
+
+  @override
+  String get phaseInhale => 'Breathe in';
+
+  @override
+  String get phaseHoldIn => 'Hold';
+
+  @override
+  String get phaseExhale => 'Breathe out';
+
+  @override
+  String get phaseHoldOut => 'Hold out';
+
+  @override
+  String get phaseStroke => 'Exhale sharply';
+
+  @override
+  String get phaseRest => 'Rest';
+
+  @override
+  String roundOf(int r, int total) {
+    return 'Round $r of $total';
+  }
+
+  @override
+  String get startSession => 'Start';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get sessionDone => 'Practice complete';
+
+  @override
+  String get sessionSaved => 'Saved — it will sync';
+
+  @override
+  String get instructions => 'Instructions';
+
+  @override
+  String get benefits => 'Benefits';
+
+  @override
+  String get safetyNotes => 'Safety notes';
+
+  @override
+  String get contraindications => 'Who should avoid it';
+
+  @override
+  String sessionsCount(int n) {
+    return '$n sessions';
+  }
+
+  @override
+  String get signInToSave => 'Sign in to save your practice';
+
+  @override
+  String get stopIfDiscomfort =>
+      'Stop at once and breathe normally if you feel discomfort.';
 }
