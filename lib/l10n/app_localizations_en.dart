@@ -319,4 +319,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get region => 'Region';
+
+  @override
+  String get exactReminders => 'On-time reminders';
+
+  @override
+  String get exactRemindersOff =>
+      'Allow exact alarms so reminders arrive on the minute';
+
+  @override
+  String get exactRemindersOn => 'Upasona reminders arrive on time';
 }

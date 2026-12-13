@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/providers.dart';
+import '../../core/notifications/notification_service.dart';
 import '../../core/settings/settings.dart';
 import '../../data/api_exception.dart';
 import '../../data/models/user.dart';
@@ -133,6 +134,7 @@ class AuthController extends Notifier<AuthState> {
   Future<void> signOut() async {
     final t = await _tokens.read();
     if (t != null) {
+      await ref.read(notificationServiceProvider).unregisterDevice();
       try {
         await ref.read(apiClientProvider).postPublic<Object?>('/auth/logout', body: {'refreshToken': t.refreshToken});
       } on ApiException {

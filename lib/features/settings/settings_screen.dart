@@ -3,13 +3,16 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../core/notifications/notification_service.dart';
 import '../../core/permissions/notification_permission.dart';
+import 'package:flutter/foundation.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/sync/sync_providers.dart';
 import '../auth/auth_controller.dart';
 import '../onboarding/onboarding_screen.dart' show languageNames;
 
+final exactAlarmProvider = FutureProvider.autoDispose<bool>((ref) => ref.watch(localNotificationsProvider).canScheduleExact());
 final notifStatusProvider = FutureProvider.autoDispose<NotifPermission>((ref) => ref.watch(notificationPermissionsProvider).status());
 
 class SettingsScreen extends ConsumerWidget {
@@ -66,6 +69,25 @@ class SettingsScreen extends ConsumerWidget {
                       child: Text(perm == NotifPermission.permanentlyDenied ? l10n.openSettings : l10n.allowNotifications),
                     ),
             ),
+            if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+              Builder(builder: (context) {
+                final exact = ref.watch(exactAlarmProvider).value;
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.alarm),
+                  title: Text(l10n.exactReminders),
+                  subtitle: Text(exact == true ? l10n.exactRemindersOn : l10n.exactRemindersOff),
+                  trailing: exact == false
+                      ? TextButton(
+                          onPressed: () async {
+                            await ref.read(localNotificationsProvider).requestExact();
+                            ref.invalidate(exactAlarmProvider);
+                          },
+                          child: Text(l10n.allowNotifications),
+                        )
+                      : null,
+                );
+              }),
             if (signedIn && sync != null) ...[
               header(l10n.syncNow),
               ListTile(

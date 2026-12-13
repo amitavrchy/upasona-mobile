@@ -678,6 +678,24 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'অঞ্চল'**
   String get region;
+
+  /// No description provided for @exactReminders.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্ধারিত সময়ে স্মরণ'**
+  String get exactReminders;
+
+  /// No description provided for @exactRemindersOff.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্দিষ্ট মিনিটে স্মরণের জন্য অনুমতি দিন'**
+  String get exactRemindersOff;
+
+  /// No description provided for @exactRemindersOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনার স্মরণ ঠিক সময়ে আসবে'**
+  String get exactRemindersOn;
 }
 
 class _AppLocalizationsDelegate

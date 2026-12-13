@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/notifications/notification_binder.dart';
 import '../core/settings/settings.dart';
 import '../core/theme/app_theme.dart';
 import '../data/sync/sync_providers.dart';
@@ -25,7 +26,7 @@ class UpasonaApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => SyncScheduler(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => NotificationBinder(child: SyncScheduler(child: child ?? const SizedBox.shrink())),
     );
   }
 }

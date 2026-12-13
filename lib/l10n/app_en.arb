@@ -96,5 +96,8 @@
   "featDonations": "Donate",
   "featForum": "Forum",
   "unread": "Unread",
-  "region": "Region"
+  "region": "Region",
+  "exactReminders": "On-time reminders",
+  "exactRemindersOff": "Allow exact alarms so reminders arrive on the minute",
+  "exactRemindersOn": "Upasona reminders arrive on time"
 }

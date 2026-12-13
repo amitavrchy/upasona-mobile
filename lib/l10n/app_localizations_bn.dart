@@ -319,4 +319,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get region => 'অঞ্চল';
+
+  @override
+  String get exactReminders => 'নির্ধারিত সময়ে স্মরণ';
+
+  @override
+  String get exactRemindersOff => 'নির্দিষ্ট মিনিটে স্মরণের জন্য অনুমতি দিন';
+
+  @override
+  String get exactRemindersOn => 'উপাসনার স্মরণ ঠিক সময়ে আসবে';
 }

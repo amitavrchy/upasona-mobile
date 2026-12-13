@@ -319,4 +319,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get region => 'क्षेत्र';
+
+  @override
+  String get exactReminders => 'समय पर रिमाइंडर';
+
+  @override
+  String get exactRemindersOff =>
+      'रिमाइंडर ठीक समय पर आएँ, इसके लिए अनुमति दें';
+
+  @override
+  String get exactRemindersOn => 'उपासना रिमाइंडर समय पर आएँगे';
 }
