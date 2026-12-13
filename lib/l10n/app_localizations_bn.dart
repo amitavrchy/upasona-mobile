@@ -850,4 +850,10 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get howDidItSound => 'কেমন শোনাল?';
+
+  @override
+  String get previousDay => 'আগের দিন';
+
+  @override
+  String get nextDay => 'পরের দিন';
 }

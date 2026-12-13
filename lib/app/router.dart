@@ -7,6 +7,7 @@ import '../core/settings/settings.dart';
 import '../features/ashtanga/ashtanga_screens.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
+import '../features/daily/daily.dart';
 import '../features/hub/feature_catalog.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
@@ -112,6 +113,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/scripture/:slug/:chapter',
         builder: (_, s) => ChapterScreen(slug: s.pathParameters['slug']!, number: int.tryParse(s.pathParameters['chapter']!) ?? 1),
       ),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit', builder: (_, _) => const SanskritHomeScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/course/:slug', builder: (_, s) => CourseScreen(slug: s.pathParameters['slug']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/lesson/:id', builder: (_, s) => LessonScreen(id: s.pathParameters['id']!)),

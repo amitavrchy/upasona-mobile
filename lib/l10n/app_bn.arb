@@ -442,5 +442,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "previousDay": "আগের দিন",
+  "nextDay": "পরের দিন"
 }

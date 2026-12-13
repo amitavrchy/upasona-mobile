@@ -258,5 +258,7 @@
   "micDenied": "Microphone permission is needed to record",
   "matchHint": "Tap an item on the left, then its match",
   "startLesson": "Start lesson",
-  "howDidItSound": "How did it sound?"
+  "howDidItSound": "How did it sound?",
+  "previousDay": "Previous day",
+  "nextDay": "Next day"
 }

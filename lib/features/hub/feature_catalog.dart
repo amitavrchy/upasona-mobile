@@ -16,7 +16,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.wb_twilight, (l) => l.featUpasona, route: '/upasona'),
     FeatureEntry(Icons.air, (l) => l.featPranayam, route: '/pranayam'),
     FeatureEntry(Icons.self_improvement, (l) => l.featAshtanga, route: '/ashtanga'),
-    FeatureEntry(Icons.auto_awesome, (l) => l.featMantra),
+    FeatureEntry(Icons.auto_awesome, (l) => l.featMantra, route: '/daily'),
   ];
   static final learn = [
     FeatureEntry(Icons.menu_book, (l) => l.featScripture, route: '/scripture'),

@@ -851,4 +851,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howDidItSound => 'How did it sound?';
+
+  @override
+  String get previousDay => 'Previous day';
+
+  @override
+  String get nextDay => 'Next day';
 }

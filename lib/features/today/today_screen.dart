@@ -8,6 +8,7 @@ import '../../core/config/providers.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../auth/auth_controller.dart';
+import '../daily/daily.dart';
 import '../hub/feature_catalog.dart';
 import '../hub/hub_screen.dart';
 import '../upasona/upasona_widgets.dart';
@@ -35,6 +36,8 @@ class TodayScreen extends ConsumerWidget {
             if (name != null && name.isNotEmpty) Text(name, style: t.headlineSmall),
             if (!config.isProd) Text(config.apiBaseUrl, style: t.bodySmall),
             const SizedBox(height: 16),
+            const DailyMantraCard(),
+            const SizedBox(height: 8),
             const TodaySlots(),
             const SizedBox(height: 16),
             GridView.count(

@@ -1650,6 +1650,18 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'কেমন শোনাল?'**
   String get howDidItSound;
+
+  /// No description provided for @previousDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগের দিন'**
+  String get previousDay;
+
+  /// No description provided for @nextDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরের দিন'**
+  String get nextDay;
 }
 
 class _AppLocalizationsDelegate

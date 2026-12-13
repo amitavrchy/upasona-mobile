@@ -852,4 +852,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get howDidItSound => 'कैसा लगा?';
+
+  @override
+  String get previousDay => 'पिछला दिन';
+
+  @override
+  String get nextDay => 'अगला दिन';
 }
