@@ -228,6 +228,216 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'বন্ধ'**
   String get close;
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাইন ইন'**
+  String get signInTitle;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সাধনা সব ডিভাইসে সংরক্ষিত রাখতে সাইন ইন করুন'**
+  String get signInSubtitle;
+
+  /// No description provided for @email.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইমেইল'**
+  String get email;
+
+  /// No description provided for @phone.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোন'**
+  String get phone;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'you@example.com'**
+  String get emailHint;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'01XXXXXXXXX বা +8801…'**
+  String get phoneHint;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোড পাঠান'**
+  String get sendCode;
+
+  /// No description provided for @codeSentTo.
+  ///
+  /// In bn, this message translates to:
+  /// **'{destination}-এ ৬ অঙ্কের কোড পাঠানো হয়েছে'**
+  String codeSentTo(String destination);
+
+  /// No description provided for @enterCode.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোড লিখুন'**
+  String get enterCode;
+
+  /// No description provided for @verify.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাই করুন'**
+  String get verify;
+
+  /// No description provided for @resendCode.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার কোড পাঠান'**
+  String get resendCode;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'{seconds} সেকেন্ড পরে আবার পাঠানো যাবে'**
+  String resendIn(int seconds);
+
+  /// No description provided for @changeDestination.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিবর্তন করুন'**
+  String get changeDestination;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক ইমেইল লিখুন'**
+  String get invalidEmail;
+
+  /// No description provided for @invalidPhone.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক ফোন নম্বর লিখুন'**
+  String get invalidPhone;
+
+  /// No description provided for @invalidCode.
+  ///
+  /// In bn, this message translates to:
+  /// **'৬ অঙ্কের কোড লিখুন'**
+  String get invalidCode;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In bn, this message translates to:
+  /// **'Google দিয়ে চালিয়ে যান'**
+  String get continueWithGoogle;
+
+  /// No description provided for @continueWithApple.
+  ///
+  /// In bn, this message translates to:
+  /// **'Apple দিয়ে চালিয়ে যান'**
+  String get continueWithApple;
+
+  /// No description provided for @or.
+  ///
+  /// In bn, this message translates to:
+  /// **'অথবা'**
+  String get or;
+
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাইন ইন ছাড়া চালিয়ে যান'**
+  String get continueAsGuest;
+
+  /// No description provided for @signOut.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাইন আউট'**
+  String get signOut;
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনায় স্বাগতম'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিদিনের উপাসনা, প্রাণায়াম, শাস্ত্রপাঠ ও পঞ্জিকা — এক জায়গায়।'**
+  String get welcomeBody;
+
+  /// No description provided for @chooseLanguage.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাষা বেছে নিন'**
+  String get chooseLanguage;
+
+  /// No description provided for @chooseRegion.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার অঞ্চল'**
+  String get chooseRegion;
+
+  /// No description provided for @regionHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'পঞ্জিকার সময় ও উৎসব আপনার অঞ্চল অনুযায়ী দেখানো হবে।'**
+  String get regionHelp;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্মরণ করিয়ে দেওয়া'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনার সময় ও উৎসবের কথা মনে করিয়ে দিতে নোটিফিকেশনের অনুমতি দিন।'**
+  String get notificationsBody;
+
+  /// No description provided for @allowNotifications.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুমতি দিন'**
+  String get allowNotifications;
+
+  /// No description provided for @notNow.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন নয়'**
+  String get notNow;
+
+  /// No description provided for @next.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরবর্তী'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেছনে'**
+  String get back;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু করুন'**
+  String get getStarted;
+
+  /// No description provided for @notificationsAllowed.
+  ///
+  /// In bn, this message translates to:
+  /// **'নোটিফিকেশন চালু আছে'**
+  String get notificationsAllowed;
+
+  /// No description provided for @notificationsDenied.
+  ///
+  /// In bn, this message translates to:
+  /// **'নোটিফিকেশন বন্ধ — সেটিংস থেকে চালু করতে পারবেন'**
+  String get notificationsDenied;
 }
 
 class _AppLocalizationsDelegate

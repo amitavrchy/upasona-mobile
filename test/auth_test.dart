@@ -1,0 +1,161 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:upasona/app/app.dart';
+import 'package:upasona/app/router.dart';
+import 'package:upasona/core/config/app_config.dart';
+import 'package:upasona/core/config/providers.dart';
+import 'package:upasona/core/permissions/notification_permission.dart';
+import 'package:upasona/core/settings/settings.dart';
+import 'package:upasona/data/api_client.dart';
+import 'package:upasona/data/models/localized.dart';
+import 'package:upasona/data/models/region.dart';
+import 'package:upasona/data/models/user.dart';
+import 'package:upasona/data/providers.dart';
+import 'package:upasona/data/token_store.dart';
+import 'package:upasona/features/auth/auth_controller.dart';
+
+import 'support/fake_adapter.dart';
+
+class FakePerms implements NotificationPermissions {
+  int requests = 0;
+  @override
+  Future<NotifPermission> status() async => NotifPermission.denied;
+  @override
+  Future<NotifPermission> request() async => (requests++, NotifPermission.granted).$2;
+  @override
+  Future<bool> openSettings() async => true;
+}
+
+Map<String, dynamic> signIn = {
+  'accessToken': 'a1',
+  'refreshToken': 'r1',
+  'expiresIn': 900,
+  'user': {'id': 'u1'},
+  'isNewUser': true,
+};
+
+Future<(ProviderContainer, FakeAdapter, MemoryTokenStore)> setup({TokenPair? tokens, Map<String, Object> prefs = const {}}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final p = await SharedPreferences.getInstance();
+  final store = MemoryTokenStore(tokens);
+  final adapter = FakeAdapter((o) async => switch ('${o.method} ${o.path}') {
+        'POST /auth/otp/request' => (200, {'ok': true}),
+        'POST /auth/otp/verify' => (200, signIn),
+        'GET /me' => (200, {'id': 'u1', 'role': 'user', 'email': 'a@b.co', 'locale': 'en'}),
+        'PATCH /me' => (200, {'id': 'u1', 'role': 'user', 'email': 'a@b.co', 'locale': 'bn', 'regionId': 'r-dhaka'}),
+        'POST /auth/logout' => (204, null),
+        'GET /sync' => (200, {'serverTime': 't', 'changes': {}}),
+        _ => (404, {'message': 'nope'}),
+      });
+  final c = ProviderContainer(overrides: [
+    prefsProvider.overrideWithValue(p),
+    tokenStoreProvider.overrideWithValue(store),
+    apiClientProvider.overrideWith((ref) => ApiClient(baseUrl: 'http://api', tokens: store, adapter: adapter, locale: () => 'bn')),
+  ]);
+  addTearDown(c.dispose);
+  return (c, adapter, store);
+}
+
+Future<AuthState> settled(ProviderContainer c) async {
+  c.read(authProvider);
+  for (var i = 0; i < 20 && c.read(authProvider) is AuthUnknown; i++) {
+    await Future<void>.delayed(Duration.zero);
+  }
+  return c.read(authProvider);
+}
+
+void main() {
+  test('phone and email input', () {
+    expect(AuthInput.phone('01712-345678'), '+8801712345678');
+    expect(AuthInput.phone('00919876543210'), '+919876543210');
+    expect(AuthInput.phone('12345'), isNull);
+    expect(AuthInput.isEmail(' a@b.co '), isTrue);
+    expect(AuthInput.isEmail('a@b'), isFalse);
+    expect(AuthInput.isCode('123456'), isTrue);
+  });
+
+  test('redirect rules', () {
+    const me = SignedIn(Me(id: 'u', role: 'user'));
+    expect(redirectFor('/', onboarded: false, auth: const SignedOut()), Routes.onboarding);
+    expect(redirectFor(Routes.onboarding, onboarded: false, auth: const SignedOut()), isNull);
+    expect(redirectFor(Routes.onboarding, onboarded: true, auth: const SignedOut()), Routes.today);
+    expect(redirectFor(Routes.signIn, onboarded: true, auth: me), Routes.today);
+    expect(redirectFor(Routes.signIn, onboarded: true, auth: const SignedOut()), isNull);
+  });
+
+  test('OTP sign-in stores tokens, carries device settings into the profile, sign-out revokes', () async {
+    final (c, adapter, store) = await setup(prefs: {'settings.language': 'bn', 'settings.region': 'r-dhaka', 'settings.timezone': 'Asia/Dhaka'});
+    expect(await settled(c), isA<SignedOut>());
+    final auth = c.read(authProvider.notifier);
+    await auth.requestOtp(OtpChannel.email, 'a@b.co');
+    await auth.verifyOtp(OtpChannel.email, 'a@b.co', '123456');
+    final s = c.read(authProvider);
+    expect(s, isA<SignedIn>());
+    expect((s as SignedIn).isNewUser, isTrue);
+    expect(s.me.regionId, 'r-dhaka');
+    expect((await store.read())?.accessToken, 'a1');
+    final patch = adapter.calls.firstWhere((o) => o.method == 'PATCH');
+    expect(patch.data, {'locale': 'bn', 'regionId': 'r-dhaka', 'timezone': 'Asia/Dhaka'});
+
+    await auth.signOut();
+    expect(c.read(authProvider), isA<SignedOut>());
+    expect(await store.read(), isNull);
+    expect(adapter.calls.firstWhere((o) => o.path == '/auth/logout').data, {'refreshToken': 'r1'});
+  });
+
+  test('restores a stored session', () async {
+    final (c, _, _) = await setup(tokens: const TokenPair(accessToken: 'a', refreshToken: 'r'));
+    final s = await settled(c);
+    expect(s, isA<SignedIn>());
+    expect((s as SignedIn).me.email, 'a@b.co');
+  });
+
+  testWidgets('first run: onboarding then sign-in with validation', (tester) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'settings.language': 'en'});
+    final prefs = await SharedPreferences.getInstance();
+    final perms = FakePerms();
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test', flavor: Flavor.dev)),
+        prefsProvider.overrideWithValue(prefs),
+        notificationPermissionsProvider.overrideWithValue(perms),
+        regionsProvider.overrideWith((ref) async => [
+              Region(id: 'r1', code: 'dhaka', name: LocalizedText.fromJson({'bn': 'ঢাকা', 'en': 'Dhaka'}), country: 'BD', timezone: 'Asia/Dhaka', isDefault: true),
+              Region(id: 'r2', code: 'kolkata', name: LocalizedText.fromJson({'bn': 'কলকাতা', 'en': 'Kolkata'}), country: 'IN', timezone: 'Asia/Kolkata'),
+            ]),
+      ],
+      child: const UpasonaApp(),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome to Upasona'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kolkata'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('settings.timezone'), 'Asia/Kolkata');
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Allow'));
+    await tester.pumpAndSettle();
+    expect(perms.requests, 1);
+    expect(find.text('Notifications are on'), findsOneWidget);
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(prefs.getBool('settings.onboarded'), isTrue);
+    expect(find.text('Send code'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('destination')), 'not-an-email');
+    await tester.tap(find.text('Send code'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enter a valid email'), findsOneWidget);
+
+    await tester.tap(find.text('Continue without signing in'));
+    await tester.pumpAndSettle();
+    expect(find.text('Today'), findsWidgets);
+  });
+}

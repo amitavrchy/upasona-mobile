@@ -83,4 +83,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInSubtitle =>
+      'Sign in to keep your practice in sync across devices';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get emailHint => 'you@example.com';
+
+  @override
+  String get phoneHint => '+8801… or 01XXXXXXXXX';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String codeSentTo(String destination) {
+    return 'We sent a 6-digit code to $destination';
+  }
+
+  @override
+  String get enterCode => 'Enter code';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in ${seconds}s';
+  }
+
+  @override
+  String get changeDestination => 'Change';
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get invalidPhone => 'Enter a valid phone number';
+
+  @override
+  String get invalidCode => 'Enter the 6-digit code';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get continueWithApple => 'Continue with Apple';
+
+  @override
+  String get or => 'or';
+
+  @override
+  String get continueAsGuest => 'Continue without signing in';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get welcomeTitle => 'Welcome to Upasona';
+
+  @override
+  String get welcomeBody =>
+      'Daily upasona, pranayam, scripture and panjika in one place.';
+
+  @override
+  String get chooseLanguage => 'Choose your language';
+
+  @override
+  String get chooseRegion => 'Your region';
+
+  @override
+  String get regionHelp => 'Panjika times and festivals follow your region.';
+
+  @override
+  String get notificationsTitle => 'Reminders';
+
+  @override
+  String get notificationsBody =>
+      'Allow notifications so we can remind you of upasona times and festivals.';
+
+  @override
+  String get allowNotifications => 'Allow';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get notificationsAllowed => 'Notifications are on';
+
+  @override
+  String get notificationsDenied =>
+      'Notifications are off — you can turn them on in Settings';
 }

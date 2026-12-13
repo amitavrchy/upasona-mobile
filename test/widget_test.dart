@@ -24,7 +24,7 @@ Future<ProviderContainer> boot(WidgetTester tester, {Map<String, Object> prefs =
 
 void main() {
   testWidgets('boots in the saved language and switches language + theme', (tester) async {
-    final c = await boot(tester, prefs: {'settings.language': 'bn'});
+    final c = await boot(tester, prefs: {'settings.language': 'bn', 'settings.onboarded': true});
     expect(find.text('উপাসনা'), findsWidgets);
     expect(find.text('http://test:3000'), findsOneWidget);
     expect(c.read(apiLocaleProvider), 'bn');
@@ -47,7 +47,7 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    await boot(tester, prefs: {'settings.language': 'hi'});
+    await boot(tester, prefs: {'settings.language': 'hi', 'settings.onboarded': true});
     expect(find.text('उपासना'), findsWidgets);
     final ctx = tester.element(find.byType(Scaffold));
     expect(ctx.windowSize, WindowSize.compact);

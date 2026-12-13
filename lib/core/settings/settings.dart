@@ -8,22 +8,35 @@ const supportedLanguages = ['bn', 'en', 'hi'];
 
 /// Device-level preferences (kept across sign-out).
 class AppSettings {
-  const AppSettings({this.languageCode = 'bn', this.themeMode = ThemeMode.system});
+  const AppSettings({this.languageCode = 'bn', this.themeMode = ThemeMode.system, this.regionId, this.timezone, this.onboarded = false});
 
   final String languageCode;
   final ThemeMode themeMode;
 
+  /// Chosen region (panjika times, festivals) and its IANA timezone.
+  final String? regionId;
+  final String? timezone;
+
+  /// First-run onboarding finished.
+  final bool onboarded;
+
   Locale get locale => Locale(languageCode);
 
-  AppSettings copyWith({String? languageCode, ThemeMode? themeMode}) =>
-      AppSettings(languageCode: languageCode ?? this.languageCode, themeMode: themeMode ?? this.themeMode);
+  AppSettings copyWith({String? languageCode, ThemeMode? themeMode, String? regionId, String? timezone, bool? onboarded}) => AppSettings(
+    languageCode: languageCode ?? this.languageCode,
+    themeMode: themeMode ?? this.themeMode,
+    regionId: regionId ?? this.regionId,
+    timezone: timezone ?? this.timezone,
+    onboarded: onboarded ?? this.onboarded,
+  );
 }
 
 /// Shared preferences; main() overrides this. Null (tests) keeps settings in memory only.
 final prefsProvider = Provider<SharedPreferences?>((ref) => null);
 
 class SettingsNotifier extends Notifier<AppSettings> {
-  static const _kLang = 'settings.language', _kTheme = 'settings.theme';
+  static const _kLang = 'settings.language', _kTheme = 'settings.theme', _kRegion = 'settings.region', _kTz = 'settings.timezone';
+  static const _kOnboarded = 'settings.onboarded';
 
   @override
   AppSettings build() {
@@ -33,6 +46,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
     return AppSettings(
       languageCode: supportedLanguages.contains(lang) ? lang! : _deviceLanguage(),
       themeMode: ThemeMode.values.where((m) => m.name == theme).firstOrNull ?? ThemeMode.system,
+      regionId: p?.getString(_kRegion),
+      timezone: p?.getString(_kTz),
+      onboarded: p?.getBool(_kOnboarded) ?? false,
     );
   }
 
@@ -54,6 +70,18 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setThemeMode(ThemeMode mode) async {
     state = state.copyWith(themeMode: mode);
     await ref.read(prefsProvider)?.setString(_kTheme, mode.name);
+  }
+
+  Future<void> setRegion(String id, String? timezone) async {
+    state = state.copyWith(regionId: id, timezone: timezone);
+    final p = ref.read(prefsProvider);
+    await p?.setString(_kRegion, id);
+    if (timezone != null) await p?.setString(_kTz, timezone);
+  }
+
+  Future<void> completeOnboarding() async {
+    state = state.copyWith(onboarded: true);
+    await ref.read(prefsProvider)?.setBool(_kOnboarded, true);
   }
 }
 

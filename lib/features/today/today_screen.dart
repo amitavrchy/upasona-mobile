@@ -5,6 +5,9 @@ import '../../app/app.dart';
 import '../../core/config/providers.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
+import '../auth/auth_controller.dart';
+
+import 'package:go_router/go_router.dart';
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -15,7 +18,16 @@ class TodayScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appName)),
+      appBar: AppBar(
+        title: Text(l10n.appName),
+        actions: [
+          switch (ref.watch(authProvider)) {
+            SignedIn() => IconButton(tooltip: l10n.signOut, icon: const Icon(Icons.logout), onPressed: () => ref.read(authProvider.notifier).signOut()),
+            SignedOut() => TextButton(onPressed: () => context.push('/sign-in'), child: Text(l10n.signInTitle)),
+            AuthUnknown() => const SizedBox.shrink(),
+          },
+        ],
+      ),
       body: ListView(
         children: [
           ContentWidth(

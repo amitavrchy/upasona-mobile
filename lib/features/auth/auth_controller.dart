@@ -1,0 +1,154 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/config/providers.dart';
+import '../../core/settings/settings.dart';
+import '../../data/api_exception.dart';
+import '../../data/models/user.dart';
+import '../../data/providers.dart';
+import '../../data/sync/sync_providers.dart';
+import '../../data/token_store.dart';
+import 'social_sign_in.dart';
+
+sealed class AuthState {
+  const AuthState();
+}
+
+/// Still reading stored tokens at start-up.
+class AuthUnknown extends AuthState {
+  const AuthUnknown();
+}
+
+class SignedOut extends AuthState {
+  const SignedOut();
+}
+
+class SignedIn extends AuthState {
+  const SignedIn(this.me, {this.isNewUser = false});
+  final Me me;
+  final bool isNewUser;
+}
+
+enum OtpChannel { email, sms }
+
+final socialSignInProvider = Provider<SocialSignIn>((ref) => PlatformSocialSignIn(ref.watch(appConfigProvider)));
+
+class AuthController extends Notifier<AuthState> {
+  static const _kMe = 'auth.me';
+
+  @override
+  AuthState build() {
+    ref.listen(sessionEndedProvider, (_, _) => unawaited(_signedOutLocally()));
+    unawaited(_restore());
+    return const AuthUnknown();
+  }
+
+  TokenStore get _tokens => ref.read(tokenStoreProvider);
+
+  Future<void> _restore() async {
+    if (await _tokens.read() == null) {
+      state = const SignedOut();
+      return;
+    }
+    try {
+      state = SignedIn(await _loadMe());
+    } on ApiException catch (e) {
+      if (e.isAuth) return _signedOutLocally();
+      // Offline at start-up: stay signed in with the last known profile.
+      final cached = ref.read(prefsProvider)?.getString(_kMe);
+      state = SignedIn(cached != null ? Me.fromJson(jsonDecode(cached) as Map<String, dynamic>) : const Me(id: '', role: 'user'));
+    }
+  }
+
+  Future<Me> _loadMe() async {
+    final j = await ref.read(apiClientProvider).get<Map<String, dynamic>>('/me');
+    await ref.read(prefsProvider)?.setString(_kMe, jsonEncode(j));
+    return Me.fromJson(j);
+  }
+
+  /// Send a 6-digit code. [destination] is an email or an E.164 phone number.
+  Future<void> requestOtp(OtpChannel channel, String destination) =>
+      ref.read(apiClientProvider).postPublic<Object?>('/auth/otp/request', body: {'channel': channel.name, 'destination': destination});
+
+  Future<void> verifyOtp(OtpChannel channel, String destination, String code) => _complete(
+    ref.read(apiClientProvider).postPublic<Map<String, dynamic>>('/auth/otp/verify', body: {'channel': channel.name, 'destination': destination, 'code': code}),
+  );
+
+  /// Returns false when the user cancelled.
+  Future<bool> signInWithGoogle() => _social((s) => s.google(), '/auth/google');
+  Future<bool> signInWithApple() => _social((s) => s.apple(), '/auth/apple');
+
+  Future<bool> _social(Future<SocialToken> Function(SocialSignIn) get, String path) async {
+    final SocialToken t;
+    try {
+      t = await get(ref.read(socialSignInProvider));
+    } on SocialSignInCancelled {
+      return false;
+    }
+    await _complete(ref.read(apiClientProvider).postPublic<Map<String, dynamic>>(path, body: {'idToken': t.idToken, if (t.name != null) 'name': t.name}));
+    return true;
+  }
+
+  Future<void> _complete(Future<Map<String, dynamic>> call) async {
+    final res = await call;
+    final result = SignInResult.fromJson(res);
+    await _tokens.write(TokenPair.fromJson(res));
+    var me = await _loadMe();
+    // Carry the device choices (language, region) into a fresh profile.
+    final s = ref.read(settingsProvider);
+    final patch = <String, dynamic>{
+      if (me.locale != s.languageCode) 'locale': s.languageCode,
+      if (s.regionId != null && me.regionId == null) 'regionId': s.regionId,
+      if (s.timezone != null && me.timezone == null) 'timezone': s.timezone,
+    };
+    if (patch.isNotEmpty) {
+      try {
+        me = Me.fromJson(await ref.read(apiClientProvider).patch<Map<String, dynamic>>('/me', body: patch));
+      } on ApiException {
+        // Non-fatal: profile can be edited later.
+      }
+    }
+    state = SignedIn(me, isNewUser: result.isNewUser);
+    unawaited(ref.read(syncEngineProvider).sync().catchError((_) {}));
+  }
+
+  /// Revoke the refresh token (best effort) and drop this account's local data.
+  Future<void> signOut() async {
+    final t = await _tokens.read();
+    if (t != null) {
+      try {
+        await ref.read(apiClientProvider).postPublic<Object?>('/auth/logout', body: {'refreshToken': t.refreshToken});
+      } on ApiException {
+        // Offline: the token expires on its own.
+      }
+    }
+    await _signedOutLocally();
+  }
+
+  Future<void> _signedOutLocally() async {
+    await _tokens.clear();
+    await ref.read(prefsProvider)?.remove(_kMe);
+    await ref.read(syncEngineProvider).reset();
+    state = const SignedOut();
+  }
+}
+
+final authProvider = NotifierProvider<AuthController, AuthState>(AuthController.new);
+
+/// Basic client-side checks before calling the API (server validates again).
+abstract final class AuthInput {
+  static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$');
+  static bool isEmail(String v) => _email.hasMatch(v.trim());
+
+  /// Normalises a phone to E.164. Bangladeshi local numbers (01XXXXXXXXX) get +880.
+  static String? phone(String v) {
+    var d = v.replaceAll(RegExp(r'[\s\-()]'), '');
+    if (RegExp(r'^01\d{9}$').hasMatch(d)) d = '+88$d';
+    if (d.startsWith('00')) d = '+${d.substring(2)}';
+    return RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(d) ? d : null;
+  }
+
+  static bool isCode(String v) => RegExp(r'^\d{6}$').hasMatch(v.trim());
+}

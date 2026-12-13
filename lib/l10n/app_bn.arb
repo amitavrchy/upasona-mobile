@@ -13,7 +13,13 @@
   "emptyList": "এখানে এখনও কিছু নেই",
   "offlineBanner": "অফলাইন — পরিবর্তনগুলি পরে সিঙ্ক হবে",
   "syncPending": "{count, plural, =0{সব সিঙ্ক হয়েছে} other{{count}টি পরিবর্তন সিঙ্কের অপেক্ষায়}}",
-  "@syncPending": {"placeholders": {"count": {"type": "int"}}},
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settings": "সেটিংস",
   "language": "ভাষা",
   "theme": "থিম",
@@ -22,5 +28,54 @@
   "themeDark": "গাঢ়",
   "cancel": "বাতিল",
   "save": "সংরক্ষণ",
-  "close": "বন্ধ"
+  "close": "বন্ধ",
+  "signInTitle": "সাইন ইন",
+  "signInSubtitle": "আপনার সাধনা সব ডিভাইসে সংরক্ষিত রাখতে সাইন ইন করুন",
+  "email": "ইমেইল",
+  "phone": "ফোন",
+  "emailHint": "you@example.com",
+  "phoneHint": "01XXXXXXXXX বা +8801…",
+  "sendCode": "কোড পাঠান",
+  "codeSentTo": "{destination}-এ ৬ অঙ্কের কোড পাঠানো হয়েছে",
+  "enterCode": "কোড লিখুন",
+  "verify": "যাচাই করুন",
+  "resendCode": "আবার কোড পাঠান",
+  "resendIn": "{seconds} সেকেন্ড পরে আবার পাঠানো যাবে",
+  "changeDestination": "পরিবর্তন করুন",
+  "invalidEmail": "সঠিক ইমেইল লিখুন",
+  "invalidPhone": "সঠিক ফোন নম্বর লিখুন",
+  "invalidCode": "৬ অঙ্কের কোড লিখুন",
+  "continueWithGoogle": "Google দিয়ে চালিয়ে যান",
+  "continueWithApple": "Apple দিয়ে চালিয়ে যান",
+  "or": "অথবা",
+  "continueAsGuest": "সাইন ইন ছাড়া চালিয়ে যান",
+  "signOut": "সাইন আউট",
+  "welcomeTitle": "উপাসনায় স্বাগতম",
+  "welcomeBody": "প্রতিদিনের উপাসনা, প্রাণায়াম, শাস্ত্রপাঠ ও পঞ্জিকা — এক জায়গায়।",
+  "chooseLanguage": "ভাষা বেছে নিন",
+  "chooseRegion": "আপনার অঞ্চল",
+  "regionHelp": "পঞ্জিকার সময় ও উৎসব আপনার অঞ্চল অনুযায়ী দেখানো হবে।",
+  "notificationsTitle": "স্মরণ করিয়ে দেওয়া",
+  "notificationsBody": "উপাসনার সময় ও উৎসবের কথা মনে করিয়ে দিতে নোটিফিকেশনের অনুমতি দিন।",
+  "allowNotifications": "অনুমতি দিন",
+  "notNow": "এখন নয়",
+  "next": "পরবর্তী",
+  "back": "পেছনে",
+  "getStarted": "শুরু করুন",
+  "notificationsAllowed": "নোটিফিকেশন চালু আছে",
+  "notificationsDenied": "নোটিফিকেশন বন্ধ — সেটিংস থেকে চালু করতে পারবেন",
+  "@codeSentTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  }
 }

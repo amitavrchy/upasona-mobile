@@ -23,7 +23,7 @@ class ValueNotifierOf<T> extends Notifier<T> {
 final apiLocaleProvider = Provider<String>((ref) => ref.watch(settingsProvider).languageCode);
 
 /// IANA timezone sent as X-Timezone once known (null = server uses the profile's timezone).
-final apiTimezoneProvider = NotifierProvider<ValueNotifierOf<String?>, String?>(() => ValueNotifierOf(null));
+final apiTimezoneProvider = Provider<String?>((ref) => ref.watch(settingsProvider).timezone);
 
 /// Bumped when the server rejects the refresh token, so auth state can react.
 final sessionEndedProvider = NotifierProvider<ValueNotifierOf<int>, int>(() => ValueNotifierOf(0));
