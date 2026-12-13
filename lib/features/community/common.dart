@@ -1,5 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app.dart';
 import '../../core/widgets/error_text.dart';
@@ -41,3 +43,7 @@ Future<bool> guarded(BuildContext context, Future<void> Function() f) async {
     return false;
   }
 }
+
+/// Opens a URL (checkout pages, receipts); a seam so tests can record instead.
+typedef UrlOpener = Future<bool> Function(Uri uri, {LaunchMode mode});
+final urlOpenerProvider = Provider<UrlOpener>((ref) => (uri, {mode = LaunchMode.platformDefault}) => launchUrl(uri, mode: mode));
