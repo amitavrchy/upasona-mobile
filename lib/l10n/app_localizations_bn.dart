@@ -349,4 +349,146 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get trackNext => 'পরবর্তী';
+
+  @override
+  String get upasonaMorning => 'প্রাতঃকালীন উপাসনা';
+
+  @override
+  String get upasonaEvening => 'সান্ধ্য উপাসনা';
+
+  @override
+  String get stateCompleted => 'সম্পন্ন';
+
+  @override
+  String get stateSkipped => 'বাদ';
+
+  @override
+  String get stateUpcoming => 'আসন্ন';
+
+  @override
+  String get stateOpen => 'এখন চলছে';
+
+  @override
+  String get stateMissed => 'সময় পেরিয়েছে';
+
+  @override
+  String get stateNone => 'নির্ধারিত নেই';
+
+  @override
+  String get stateDisabled => 'বন্ধ';
+
+  @override
+  String get begin => 'শুরু করুন';
+
+  @override
+  String get complete => 'সম্পন্ন করুন';
+
+  @override
+  String get skipToday => 'আজ বাদ দিন';
+
+  @override
+  String get skipConfirm => 'আজকের এই উপাসনা বাদ দেবেন?';
+
+  @override
+  String get undo => 'ফিরিয়ে নিন';
+
+  @override
+  String get signInToLog => 'লগ রাখতে সাইন ইন করুন';
+
+  @override
+  String windowAt(int n, String time) {
+    return '$time থেকে $n মিনিট';
+  }
+
+  @override
+  String minutesCount(int n) {
+    return '$n মিনিট';
+  }
+
+  @override
+  String get history => 'ইতিহাস';
+
+  @override
+  String get currentStreak => 'বর্তমান ধারা';
+
+  @override
+  String get longestStreak => 'দীর্ঘতম ধারা';
+
+  @override
+  String get totalSessions => 'মোট উপাসনা';
+
+  @override
+  String get totalMinutes => 'মোট মিনিট';
+
+  @override
+  String get daysPracticed => 'অনুশীলনের দিন';
+
+  @override
+  String thisMonthRate(int rate) {
+    return 'এই মাসে $rate%';
+  }
+
+  @override
+  String get lyrics => 'স্তোত্র';
+
+  @override
+  String get transliteration => 'উচ্চারণ';
+
+  @override
+  String get meaning => 'অর্থ';
+
+  @override
+  String get upasonaSettings => 'উপাসনা সেটিংস';
+
+  @override
+  String get slotEnabled => 'চালু';
+
+  @override
+  String offsetMinutes(int n) {
+    return 'সময় সরানো: $n মিনিট';
+  }
+
+  @override
+  String get preReminder => 'আগাম স্মরণ';
+
+  @override
+  String get preReminderHelp => 'শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে';
+
+  @override
+  String get reminderDays => 'কোন দিন';
+
+  @override
+  String get snoozeMinutes => 'স্নুজ (মিনিট)';
+
+  @override
+  String get missedNudge => 'বাদ পড়লে মনে করিয়ে দিন';
+
+  @override
+  String alarmsScheduled(int n) {
+    return '$nটি স্মরণ নির্ধারিত';
+  }
+
+  @override
+  String get benefitOfDay => 'আজকের উপকারিতা';
+
+  @override
+  String get alarmBody => 'উপাসনার সময় হয়েছে';
+
+  @override
+  String get preAlarmTitle => '১০ মিনিট পরে উপাসনা';
+
+  @override
+  String get elapsed => 'সময়';
+
+  @override
+  String get legendGreen => 'সব সম্পন্ন';
+
+  @override
+  String get legendYellow => 'আংশিক';
+
+  @override
+  String get legendRed => 'বাদ পড়েছে';
+
+  @override
+  String get legendSkipped => 'বাদ দেওয়া';
 }

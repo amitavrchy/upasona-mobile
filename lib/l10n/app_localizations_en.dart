@@ -350,4 +350,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackNext => 'Next';
+
+  @override
+  String get upasonaMorning => 'Morning upasona';
+
+  @override
+  String get upasonaEvening => 'Evening upasona';
+
+  @override
+  String get stateCompleted => 'Done';
+
+  @override
+  String get stateSkipped => 'Skipped';
+
+  @override
+  String get stateUpcoming => 'Upcoming';
+
+  @override
+  String get stateOpen => 'Now';
+
+  @override
+  String get stateMissed => 'Missed';
+
+  @override
+  String get stateNone => 'Not scheduled';
+
+  @override
+  String get stateDisabled => 'Off';
+
+  @override
+  String get begin => 'Begin';
+
+  @override
+  String get complete => 'Complete';
+
+  @override
+  String get skipToday => 'Skip today';
+
+  @override
+  String get skipConfirm => 'Skip this upasona today?';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get signInToLog => 'Sign in to keep a log';
+
+  @override
+  String windowAt(int n, String time) {
+    return '$n min from $time';
+  }
+
+  @override
+  String minutesCount(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get history => 'History';
+
+  @override
+  String get currentStreak => 'Current streak';
+
+  @override
+  String get longestStreak => 'Longest streak';
+
+  @override
+  String get totalSessions => 'Total sessions';
+
+  @override
+  String get totalMinutes => 'Total minutes';
+
+  @override
+  String get daysPracticed => 'Days practiced';
+
+  @override
+  String thisMonthRate(int rate) {
+    return '$rate% this month';
+  }
+
+  @override
+  String get lyrics => 'Stotra';
+
+  @override
+  String get transliteration => 'Transliteration';
+
+  @override
+  String get meaning => 'Meaning';
+
+  @override
+  String get upasonaSettings => 'Upasona settings';
+
+  @override
+  String get slotEnabled => 'On';
+
+  @override
+  String offsetMinutes(int n) {
+    return 'Shift: $n min';
+  }
+
+  @override
+  String get preReminder => 'Early reminder';
+
+  @override
+  String get preReminderHelp => 'Reminds you 10 minutes before';
+
+  @override
+  String get reminderDays => 'Days';
+
+  @override
+  String get snoozeMinutes => 'Snooze (minutes)';
+
+  @override
+  String get missedNudge => 'Nudge me if I miss one';
+
+  @override
+  String alarmsScheduled(int n) {
+    return '$n reminders set';
+  }
+
+  @override
+  String get benefitOfDay => 'Benefit of the day';
+
+  @override
+  String get alarmBody => 'Time for upasona';
+
+  @override
+  String get preAlarmTitle => 'Upasona in 10 minutes';
+
+  @override
+  String get elapsed => 'Elapsed';
+
+  @override
+  String get legendGreen => 'All done';
+
+  @override
+  String get legendYellow => 'Partly';
+
+  @override
+  String get legendRed => 'Missed';
+
+  @override
+  String get legendSkipped => 'Skipped';
 }

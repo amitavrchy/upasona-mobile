@@ -21,7 +21,7 @@ import 'auth_test.dart' show FakePerms;
 import 'notifications_test.dart' show FakePush;
 import 'support/fake_adapter.dart';
 
-const routes = ['/', '/practice', '/learn', '/listen', '/more', '/inbox', '/profile', '/settings', '/sign-in', '/player', '/onboarding'];
+const routes = ['/', '/upasona', '/upasona/history', '/upasona/settings', '/upasona/session/morning', '/practice', '/learn', '/listen', '/more', '/inbox', '/profile', '/settings', '/sign-in', '/player', '/onboarding'];
 
 void main() {
   for (final lang in ['bn', 'en', 'hi']) {

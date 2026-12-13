@@ -13,7 +13,7 @@ class FeatureEntry {
 /// Hub contents. Features register their route here as they are built.
 abstract final class FeatureCatalog {
   static final practice = [
-    FeatureEntry(Icons.wb_twilight, (l) => l.featUpasona),
+    FeatureEntry(Icons.wb_twilight, (l) => l.featUpasona, route: '/upasona'),
     FeatureEntry(Icons.air, (l) => l.featPranayam),
     FeatureEntry(Icons.self_improvement, (l) => l.featAshtanga),
     FeatureEntry(Icons.auto_awesome, (l) => l.featMantra),

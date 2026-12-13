@@ -134,5 +134,87 @@
   "nowPlaying": "এখন বাজছে",
   "speed": "গতি",
   "stop": "বন্ধ করুন",
-  "trackNext": "পরবর্তী"
+  "trackNext": "পরবর্তী",
+  "upasonaMorning": "প্রাতঃকালীন উপাসনা",
+  "upasonaEvening": "সান্ধ্য উপাসনা",
+  "stateCompleted": "সম্পন্ন",
+  "stateSkipped": "বাদ",
+  "stateUpcoming": "আসন্ন",
+  "stateOpen": "এখন চলছে",
+  "stateMissed": "সময় পেরিয়েছে",
+  "stateNone": "নির্ধারিত নেই",
+  "stateDisabled": "বন্ধ",
+  "begin": "শুরু করুন",
+  "complete": "সম্পন্ন করুন",
+  "skipToday": "আজ বাদ দিন",
+  "skipConfirm": "আজকের এই উপাসনা বাদ দেবেন?",
+  "undo": "ফিরিয়ে নিন",
+  "signInToLog": "লগ রাখতে সাইন ইন করুন",
+  "windowAt": "{time} থেকে {n} মিনিট",
+  "minutesCount": "{n} মিনিট",
+  "history": "ইতিহাস",
+  "currentStreak": "বর্তমান ধারা",
+  "longestStreak": "দীর্ঘতম ধারা",
+  "totalSessions": "মোট উপাসনা",
+  "totalMinutes": "মোট মিনিট",
+  "daysPracticed": "অনুশীলনের দিন",
+  "thisMonthRate": "এই মাসে {rate}%",
+  "lyrics": "স্তোত্র",
+  "transliteration": "উচ্চারণ",
+  "meaning": "অর্থ",
+  "upasonaSettings": "উপাসনা সেটিংস",
+  "slotEnabled": "চালু",
+  "offsetMinutes": "সময় সরানো: {n} মিনিট",
+  "preReminder": "আগাম স্মরণ",
+  "preReminderHelp": "শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে",
+  "reminderDays": "কোন দিন",
+  "snoozeMinutes": "স্নুজ (মিনিট)",
+  "missedNudge": "বাদ পড়লে মনে করিয়ে দিন",
+  "alarmsScheduled": "{n}টি স্মরণ নির্ধারিত",
+  "benefitOfDay": "আজকের উপকারিতা",
+  "alarmBody": "উপাসনার সময় হয়েছে",
+  "preAlarmTitle": "১০ মিনিট পরে উপাসনা",
+  "elapsed": "সময়",
+  "legendGreen": "সব সম্পন্ন",
+  "legendYellow": "আংশিক",
+  "legendRed": "বাদ পড়েছে",
+  "legendSkipped": "বাদ দেওয়া",
+  "@windowAt": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@minutesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@thisMonthRate": {
+    "placeholders": {
+      "rate": {
+        "type": "int"
+      }
+    }
+  },
+  "@offsetMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@alarmsScheduled": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

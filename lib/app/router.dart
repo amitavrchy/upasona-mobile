@@ -13,6 +13,8 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/upasona/upasona_models.dart';
+import '../features/upasona/upasona_screens.dart';
 import 'app.dart';
 import 'shell.dart';
 
@@ -73,6 +75,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.inbox, builder: (_, _) => const InboxScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.profile, builder: (_, _) => const ProfileScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/upasona', builder: (_, _) => const UpasonaScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/upasona/history', builder: (_, _) => const UpasonaHistoryScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/upasona/settings', builder: (_, _) => const UpasonaSettingsScreen()),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/upasona/session/:slot',
+        builder: (_, state) => UpasonaSessionScreen(slot: slotOf(state.pathParameters['slot']) ?? Slot.morning),
+      ),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
     ],
   );

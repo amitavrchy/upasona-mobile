@@ -738,6 +738,270 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'পরবর্তী'**
   String get trackNext;
+
+  /// No description provided for @upasonaMorning.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাতঃকালীন উপাসনা'**
+  String get upasonaMorning;
+
+  /// No description provided for @upasonaEvening.
+  ///
+  /// In bn, this message translates to:
+  /// **'সান্ধ্য উপাসনা'**
+  String get upasonaEvening;
+
+  /// No description provided for @stateCompleted.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পন্ন'**
+  String get stateCompleted;
+
+  /// No description provided for @stateSkipped.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাদ'**
+  String get stateSkipped;
+
+  /// No description provided for @stateUpcoming.
+  ///
+  /// In bn, this message translates to:
+  /// **'আসন্ন'**
+  String get stateUpcoming;
+
+  /// No description provided for @stateOpen.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন চলছে'**
+  String get stateOpen;
+
+  /// No description provided for @stateMissed.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময় পেরিয়েছে'**
+  String get stateMissed;
+
+  /// No description provided for @stateNone.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্ধারিত নেই'**
+  String get stateNone;
+
+  /// No description provided for @stateDisabled.
+  ///
+  /// In bn, this message translates to:
+  /// **'বন্ধ'**
+  String get stateDisabled;
+
+  /// No description provided for @begin.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু করুন'**
+  String get begin;
+
+  /// No description provided for @complete.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পন্ন করুন'**
+  String get complete;
+
+  /// No description provided for @skipToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ বাদ দিন'**
+  String get skipToday;
+
+  /// No description provided for @skipConfirm.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের এই উপাসনা বাদ দেবেন?'**
+  String get skipConfirm;
+
+  /// No description provided for @undo.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফিরিয়ে নিন'**
+  String get undo;
+
+  /// No description provided for @signInToLog.
+  ///
+  /// In bn, this message translates to:
+  /// **'লগ রাখতে সাইন ইন করুন'**
+  String get signInToLog;
+
+  /// No description provided for @windowAt.
+  ///
+  /// In bn, this message translates to:
+  /// **'{time} থেকে {n} মিনিট'**
+  String windowAt(int n, String time);
+
+  /// No description provided for @minutesCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট'**
+  String minutesCount(int n);
+
+  /// No description provided for @history.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইতিহাস'**
+  String get history;
+
+  /// No description provided for @currentStreak.
+  ///
+  /// In bn, this message translates to:
+  /// **'বর্তমান ধারা'**
+  String get currentStreak;
+
+  /// No description provided for @longestStreak.
+  ///
+  /// In bn, this message translates to:
+  /// **'দীর্ঘতম ধারা'**
+  String get longestStreak;
+
+  /// No description provided for @totalSessions.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট উপাসনা'**
+  String get totalSessions;
+
+  /// No description provided for @totalMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'মোট মিনিট'**
+  String get totalMinutes;
+
+  /// No description provided for @daysPracticed.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুশীলনের দিন'**
+  String get daysPracticed;
+
+  /// No description provided for @thisMonthRate.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই মাসে {rate}%'**
+  String thisMonthRate(int rate);
+
+  /// No description provided for @lyrics.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্তোত্র'**
+  String get lyrics;
+
+  /// No description provided for @transliteration.
+  ///
+  /// In bn, this message translates to:
+  /// **'উচ্চারণ'**
+  String get transliteration;
+
+  /// No description provided for @meaning.
+  ///
+  /// In bn, this message translates to:
+  /// **'অর্থ'**
+  String get meaning;
+
+  /// No description provided for @upasonaSettings.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনা সেটিংস'**
+  String get upasonaSettings;
+
+  /// No description provided for @slotEnabled.
+  ///
+  /// In bn, this message translates to:
+  /// **'চালু'**
+  String get slotEnabled;
+
+  /// No description provided for @offsetMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময় সরানো: {n} মিনিট'**
+  String offsetMinutes(int n);
+
+  /// No description provided for @preReminder.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগাম স্মরণ'**
+  String get preReminder;
+
+  /// No description provided for @preReminderHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে'**
+  String get preReminderHelp;
+
+  /// No description provided for @reminderDays.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোন দিন'**
+  String get reminderDays;
+
+  /// No description provided for @snoozeMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্নুজ (মিনিট)'**
+  String get snoozeMinutes;
+
+  /// No description provided for @missedNudge.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাদ পড়লে মনে করিয়ে দিন'**
+  String get missedNudge;
+
+  /// No description provided for @alarmsScheduled.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি স্মরণ নির্ধারিত'**
+  String alarmsScheduled(int n);
+
+  /// No description provided for @benefitOfDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের উপকারিতা'**
+  String get benefitOfDay;
+
+  /// No description provided for @alarmBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনার সময় হয়েছে'**
+  String get alarmBody;
+
+  /// No description provided for @preAlarmTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'১০ মিনিট পরে উপাসনা'**
+  String get preAlarmTitle;
+
+  /// No description provided for @elapsed.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময়'**
+  String get elapsed;
+
+  /// No description provided for @legendGreen.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব সম্পন্ন'**
+  String get legendGreen;
+
+  /// No description provided for @legendYellow.
+  ///
+  /// In bn, this message translates to:
+  /// **'আংশিক'**
+  String get legendYellow;
+
+  /// No description provided for @legendRed.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাদ পড়েছে'**
+  String get legendRed;
+
+  /// No description provided for @legendSkipped.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাদ দেওয়া'**
+  String get legendSkipped;
 }
 
 class _AppLocalizationsDelegate

@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../auth/auth_controller.dart';
 import '../hub/feature_catalog.dart';
 import '../hub/hub_screen.dart';
+import '../upasona/upasona_widgets.dart';
 
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
@@ -33,6 +34,8 @@ class TodayScreen extends ConsumerWidget {
             Text(DateFormat.yMMMMEEEEd(lang).format(DateTime.now()), style: t.titleMedium),
             if (name != null && name.isNotEmpty) Text(name, style: t.headlineSmall),
             if (!config.isProd) Text(config.apiBaseUrl, style: t.bodySmall),
+            const SizedBox(height: 16),
+            const TodaySlots(),
             const SizedBox(height: 16),
             GridView.count(
               crossAxisCount: cols,
