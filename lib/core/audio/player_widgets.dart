@@ -32,7 +32,7 @@ class MiniPlayer extends ConsumerWidget {
       child: InkWell(
         onTap: () => context.push('/player'),
         child: Column(mainAxisSize: .min, children: [
-          LinearProgressIndicator(value: total > 0 ? (pos.inMilliseconds / total).clamp(0, 1) : null, minHeight: 2),
+          LinearProgressIndicator(value: total > 0 ? (pos.inMilliseconds / total).clamp(0, 1) : 0, minHeight: 2),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Row(children: [
@@ -103,13 +103,9 @@ class PlayerScreen extends ConsumerWidget {
                     IconButton(iconSize: 36, tooltip: l10n.trackNext, icon: const Icon(Icons.skip_next), onPressed: h.skipToNext),
                   ]),
                   const SizedBox(height: 8),
-                  Row(mainAxisAlignment: .center, children: [
-                    Text('${l10n.speed}: '),
-                    for (final s in speeds)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
-                        child: ChoiceChip(label: Text('${s}x'), selected: (state?.speed ?? 1) == s, onSelected: (_) => h.setSpeed(s)),
-                      ),
+                  Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 4, runSpacing: 4, children: [
+                    Text('${l10n.speed}:'),
+                    for (final s in speeds) ChoiceChip(label: Text('${s}x'), selected: (state?.speed ?? 1) == s, onSelected: (_) => h.setSpeed(s)),
                   ]),
                   if (queue.length > 1) ...[
                     const SizedBox(height: 16),

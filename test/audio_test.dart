@@ -144,7 +144,7 @@ void main() {
         home: const Scaffold(bottomNavigationBar: MiniPlayer()),
       ),
     ));
-    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.text('Hare Krishna'), findsNothing);
     await tester.runAsync(() => h.playTracks(tracks));
     await tester.pump();
     await tester.pump();
