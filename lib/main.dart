@@ -1,12 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/app.dart';
+import 'core/settings/settings.dart';
 import 'data/local/open_store.dart';
 import 'data/sync/sync_providers.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final store = await openLocalStore();
-  runApp(ProviderScope(overrides: [localStoreProvider.overrideWithValue(store)], child: const UpasonaApp()));
+  final (store, prefs) = (await openLocalStore(), await SharedPreferences.getInstance());
+  runApp(ProviderScope(
+    overrides: [localStoreProvider.overrideWithValue(store), prefsProvider.overrideWithValue(prefs)],
+    child: const UpasonaApp(),
+  ));
 }

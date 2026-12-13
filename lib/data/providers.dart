@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/providers.dart';
+import '../core/settings/settings.dart';
 import 'api_client.dart';
 import 'token_store.dart';
 
@@ -19,7 +20,7 @@ class ValueNotifierOf<T> extends Notifier<T> {
 }
 
 /// UI language sent as Accept-Language (kept in step by the i18n layer).
-final apiLocaleProvider = NotifierProvider<ValueNotifierOf<String>, String>(() => ValueNotifierOf('bn'));
+final apiLocaleProvider = Provider<String>((ref) => ref.watch(settingsProvider).languageCode);
 
 /// IANA timezone sent as X-Timezone once known (null = server uses the profile's timezone).
 final apiTimezoneProvider = NotifierProvider<ValueNotifierOf<String?>, String?>(() => ValueNotifierOf(null));

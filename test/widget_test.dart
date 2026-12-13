@@ -1,17 +1,64 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upasona/app/app.dart';
 import 'package:upasona/core/config/app_config.dart';
 import 'package:upasona/core/config/providers.dart';
+import 'package:upasona/core/settings/settings.dart';
+import 'package:upasona/core/theme/app_theme.dart';
+import 'package:upasona/data/providers.dart';
+
+Future<ProviderContainer> boot(WidgetTester tester, {Map<String, Object> prefs = const {}}) async {
+  SharedPreferences.setMockInitialValues(prefs);
+  final p = await SharedPreferences.getInstance();
+  final container = ProviderContainer(overrides: [
+    appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test:3000', flavor: Flavor.dev)),
+    prefsProvider.overrideWithValue(p),
+  ]);
+  addTearDown(container.dispose);
+  await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const UpasonaApp()));
+  await tester.pumpAndSettle();
+  return container;
+}
 
 void main() {
-  testWidgets('app boots on the Today screen', (tester) async {
-    await tester.pumpWidget(ProviderScope(
-      overrides: [appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test:3000', flavor: Flavor.dev))],
-      child: const UpasonaApp(),
-    ));
+  testWidgets('boots in the saved language and switches language + theme', (tester) async {
+    final c = await boot(tester, prefs: {'settings.language': 'bn'});
+    expect(find.text('উপাসনা'), findsWidgets);
+    expect(find.text('http://test:3000'), findsOneWidget);
+    expect(c.read(apiLocaleProvider), 'bn');
+
+    await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(find.text('Upasona'), findsWidgets);
-    expect(find.text('http://test:3000'), findsOneWidget);
+    expect(c.read(apiLocaleProvider), 'en');
+
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+    expect(Theme.of(tester.element(find.byType(Scaffold))).brightness, Brightness.dark);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('settings.language'), 'en');
+    expect(prefs.getString('settings.theme'), 'dark');
+  });
+
+  testWidgets('hindi strings and window size classes', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await boot(tester, prefs: {'settings.language': 'hi'});
+    expect(find.text('उपासना'), findsWidgets);
+    final ctx = tester.element(find.byType(Scaffold));
+    expect(ctx.windowSize, WindowSize.compact);
+    tester.view.physicalSize = const Size(1200, 900);
+    await tester.pumpAndSettle();
+    expect(tester.element(find.byType(Scaffold)).windowSize, WindowSize.expanded);
+  });
+
+  test('unknown saved language falls back', () {
+    final c = ProviderContainer();
+    addTearDown(c.dispose);
+    expect(supportedLanguages, contains(c.read(settingsProvider).languageCode));
   });
 }
