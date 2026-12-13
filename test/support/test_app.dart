@@ -45,6 +45,7 @@ Future<TestApp> pumpApp(
   bool signedIn = true,
   String lang = 'en',
   Size size = const Size(420, 1600),
+  List overrides = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -76,6 +77,7 @@ Future<TestApp> pumpApp(
     localNotificationsProvider.overrideWithValue(MemoryLocalNotifications()),
     pushMessagingProvider.overrideWithValue(FakePush(ok: false)),
     audioHandlerProvider.overrideWithValue(UpasonaAudioHandler(engine)),
+    ...overrides,
   ]);
   addTearDown(c.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const UpasonaApp()));

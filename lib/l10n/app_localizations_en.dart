@@ -728,4 +728,127 @@ class AppLocalizationsEn extends AppLocalizations {
   String readCount(int read, int total) {
     return '$read/$total read';
   }
+
+  @override
+  String get wordOfDay => 'Word of the day';
+
+  @override
+  String get courses => 'Courses';
+
+  @override
+  String lessonsCount(int n) {
+    return '$n lessons';
+  }
+
+  @override
+  String get tests => 'Tests';
+
+  @override
+  String get takeTest => 'Take test';
+
+  @override
+  String passingScore(int n) {
+    return 'Pass mark $n%';
+  }
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get correctAnswer => 'Correct!';
+
+  @override
+  String get wrongAnswer => 'Not quite';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get lessonComplete => 'Lesson complete';
+
+  @override
+  String xpEarned(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get reviewCards => 'Review cards';
+
+  @override
+  String dueCount(int n) {
+    return '$n due';
+  }
+
+  @override
+  String get noDue => 'Nothing to review now';
+
+  @override
+  String get showAnswer => 'Show answer';
+
+  @override
+  String get grade0 => 'Forgot';
+
+  @override
+  String get grade3 => 'Hard';
+
+  @override
+  String get grade4 => 'Good';
+
+  @override
+  String get grade5 => 'Easy';
+
+  @override
+  String get certificates => 'Certificates';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String verifyAt(String url) {
+    return 'Verify at $url';
+  }
+
+  @override
+  String get testPassed => 'Passed';
+
+  @override
+  String get testFailed => 'Not passed yet';
+
+  @override
+  String scorePercent(int n) {
+    return '$n%';
+  }
+
+  @override
+  String get record => 'Record';
+
+  @override
+  String get stopRecording => 'Stop';
+
+  @override
+  String get listenTarget => 'Listen';
+
+  @override
+  String get selfGood => 'Sounded right';
+
+  @override
+  String get selfClose => 'Close';
+
+  @override
+  String get selfPractice => 'Needs practice';
+
+  @override
+  String get micDenied => 'Microphone permission is needed to record';
+
+  @override
+  String get matchHint => 'Tap an item on the left, then its match';
+
+  @override
+  String get startLesson => 'Start lesson';
+
+  @override
+  String get howDidItSound => 'How did it sound?';
 }

@@ -14,6 +14,7 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
 import '../features/pranayam/pranayam_screens.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/sanskrit/sanskrit_screens.dart';
 import '../features/scripture/scripture_screens.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
@@ -111,6 +112,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/scripture/:slug/:chapter',
         builder: (_, s) => ChapterScreen(slug: s.pathParameters['slug']!, number: int.tryParse(s.pathParameters['chapter']!) ?? 1),
       ),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit', builder: (_, _) => const SanskritHomeScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/course/:slug', builder: (_, s) => CourseScreen(slug: s.pathParameters['slug']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/lesson/:id', builder: (_, s) => LessonScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/test/:id', builder: (_, s) => TestScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/review', builder: (_, _) => const ReviewScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/certificates', builder: (_, _) => const CertificatesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
     ],
   );

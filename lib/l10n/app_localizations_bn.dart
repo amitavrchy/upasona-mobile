@@ -727,4 +727,127 @@ class AppLocalizationsBn extends AppLocalizations {
   String readCount(int read, int total) {
     return '$read/$total পঠিত';
   }
+
+  @override
+  String get wordOfDay => 'আজকের শব্দ';
+
+  @override
+  String get courses => 'কোর্স';
+
+  @override
+  String lessonsCount(int n) {
+    return '$nটি পাঠ';
+  }
+
+  @override
+  String get tests => 'পরীক্ষা';
+
+  @override
+  String get takeTest => 'পরীক্ষা দিন';
+
+  @override
+  String passingScore(int n) {
+    return 'পাস নম্বর $n%';
+  }
+
+  @override
+  String get check => 'যাচাই';
+
+  @override
+  String get correctAnswer => 'সঠিক!';
+
+  @override
+  String get wrongAnswer => 'ঠিক হয়নি';
+
+  @override
+  String get continueLabel => 'এগিয়ে যান';
+
+  @override
+  String get lessonComplete => 'পাঠ সম্পন্ন';
+
+  @override
+  String xpEarned(int n) {
+    return '+$n XP';
+  }
+
+  @override
+  String get reviewCards => 'কার্ড পুনরাবৃত্তি';
+
+  @override
+  String dueCount(int n) {
+    return '$nটি বাকি';
+  }
+
+  @override
+  String get noDue => 'এখন পুনরাবৃত্তির কিছু নেই';
+
+  @override
+  String get showAnswer => 'উত্তর দেখুন';
+
+  @override
+  String get grade0 => 'ভুলে গেছি';
+
+  @override
+  String get grade3 => 'কঠিন';
+
+  @override
+  String get grade4 => 'ভালো';
+
+  @override
+  String get grade5 => 'সহজ';
+
+  @override
+  String get certificates => 'সনদপত্র';
+
+  @override
+  String get share => 'শেয়ার';
+
+  @override
+  String get download => 'ডাউনলোড';
+
+  @override
+  String verifyAt(String url) {
+    return 'যাচাই করুন: $url';
+  }
+
+  @override
+  String get testPassed => 'উত্তীর্ণ';
+
+  @override
+  String get testFailed => 'এখনও উত্তীর্ণ নয়';
+
+  @override
+  String scorePercent(int n) {
+    return '$n%';
+  }
+
+  @override
+  String get record => 'রেকর্ড';
+
+  @override
+  String get stopRecording => 'থামান';
+
+  @override
+  String get listenTarget => 'শুনুন';
+
+  @override
+  String get selfGood => 'ঠিক শোনাল';
+
+  @override
+  String get selfClose => 'কাছাকাছি';
+
+  @override
+  String get selfPractice => 'আরও অনুশীলন দরকার';
+
+  @override
+  String get micDenied => 'রেকর্ড করতে মাইক্রোফোনের অনুমতি দরকার';
+
+  @override
+  String get matchHint => 'বাঁদিকের একটিতে ট্যাপ করুন, তারপর তার জোড়া';
+
+  @override
+  String get startLesson => 'পাঠ শুরু';
+
+  @override
+  String get howDidItSound => 'কেমন শোনাল?';
 }

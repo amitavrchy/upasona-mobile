@@ -1428,6 +1428,228 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'{read}/{total} পঠিত'**
   String readCount(int read, int total);
+
+  /// No description provided for @wordOfDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের শব্দ'**
+  String get wordOfDay;
+
+  /// No description provided for @courses.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোর্স'**
+  String get courses;
+
+  /// No description provided for @lessonsCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি পাঠ'**
+  String lessonsCount(int n);
+
+  /// No description provided for @tests.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরীক্ষা'**
+  String get tests;
+
+  /// No description provided for @takeTest.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরীক্ষা দিন'**
+  String get takeTest;
+
+  /// No description provided for @passingScore.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাস নম্বর {n}%'**
+  String passingScore(int n);
+
+  /// No description provided for @check.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাই'**
+  String get check;
+
+  /// No description provided for @correctAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক!'**
+  String get correctAnswer;
+
+  /// No description provided for @wrongAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিক হয়নি'**
+  String get wrongAnswer;
+
+  /// No description provided for @continueLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'এগিয়ে যান'**
+  String get continueLabel;
+
+  /// No description provided for @lessonComplete.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠ সম্পন্ন'**
+  String get lessonComplete;
+
+  /// No description provided for @xpEarned.
+  ///
+  /// In bn, this message translates to:
+  /// **'+{n} XP'**
+  String xpEarned(int n);
+
+  /// No description provided for @reviewCards.
+  ///
+  /// In bn, this message translates to:
+  /// **'কার্ড পুনরাবৃত্তি'**
+  String get reviewCards;
+
+  /// No description provided for @dueCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি বাকি'**
+  String dueCount(int n);
+
+  /// No description provided for @noDue.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন পুনরাবৃত্তির কিছু নেই'**
+  String get noDue;
+
+  /// No description provided for @showAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর দেখুন'**
+  String get showAnswer;
+
+  /// No description provided for @grade0.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভুলে গেছি'**
+  String get grade0;
+
+  /// No description provided for @grade3.
+  ///
+  /// In bn, this message translates to:
+  /// **'কঠিন'**
+  String get grade3;
+
+  /// No description provided for @grade4.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভালো'**
+  String get grade4;
+
+  /// No description provided for @grade5.
+  ///
+  /// In bn, this message translates to:
+  /// **'সহজ'**
+  String get grade5;
+
+  /// No description provided for @certificates.
+  ///
+  /// In bn, this message translates to:
+  /// **'সনদপত্র'**
+  String get certificates;
+
+  /// No description provided for @share.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেয়ার'**
+  String get share;
+
+  /// No description provided for @download.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডাউনলোড'**
+  String get download;
+
+  /// No description provided for @verifyAt.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাই করুন: {url}'**
+  String verifyAt(String url);
+
+  /// No description provided for @testPassed.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তীর্ণ'**
+  String get testPassed;
+
+  /// No description provided for @testFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও উত্তীর্ণ নয়'**
+  String get testFailed;
+
+  /// No description provided for @scorePercent.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}%'**
+  String scorePercent(int n);
+
+  /// No description provided for @record.
+  ///
+  /// In bn, this message translates to:
+  /// **'রেকর্ড'**
+  String get record;
+
+  /// No description provided for @stopRecording.
+  ///
+  /// In bn, this message translates to:
+  /// **'থামান'**
+  String get stopRecording;
+
+  /// No description provided for @listenTarget.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুনুন'**
+  String get listenTarget;
+
+  /// No description provided for @selfGood.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিক শোনাল'**
+  String get selfGood;
+
+  /// No description provided for @selfClose.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাছাকাছি'**
+  String get selfClose;
+
+  /// No description provided for @selfPractice.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও অনুশীলন দরকার'**
+  String get selfPractice;
+
+  /// No description provided for @micDenied.
+  ///
+  /// In bn, this message translates to:
+  /// **'রেকর্ড করতে মাইক্রোফোনের অনুমতি দরকার'**
+  String get micDenied;
+
+  /// No description provided for @matchHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাঁদিকের একটিতে ট্যাপ করুন, তারপর তার জোড়া'**
+  String get matchHint;
+
+  /// No description provided for @startLesson.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠ শুরু'**
+  String get startLesson;
+
+  /// No description provided for @howDidItSound.
+  ///
+  /// In bn, this message translates to:
+  /// **'কেমন শোনাল?'**
+  String get howDidItSound;
 }
 
 class _AppLocalizationsDelegate

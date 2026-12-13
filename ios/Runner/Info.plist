@@ -66,6 +66,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record your Sanskrit pronunciation for practice.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
