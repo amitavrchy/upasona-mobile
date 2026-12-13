@@ -9,6 +9,7 @@ import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
 import '../features/bhajan/bhajan_screens.dart';
 import '../features/chat/chat_screens.dart';
+import '../features/community/pandits_screens.dart';
 import '../features/community/temples_screens.dart';
 import '../features/daily/daily.dart';
 import '../features/hub/feature_catalog.dart';
@@ -130,6 +131,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pandits', builder: (_, _) => const PanditsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pandits/bookings', builder: (_, _) => const MyBookingsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pandits/:id', builder: (_, s) => PanditScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/pandits/:id/book', builder: (_, s) => BookPanditScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/temples', builder: (_, _) => const TemplesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/temples/favorites', builder: (_, _) => const TempleFavoritesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/temples/submissions', builder: (_, _) => const TempleSubmissionsScreen()),
