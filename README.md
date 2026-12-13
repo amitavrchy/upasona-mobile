@@ -1,17 +1,23 @@
-# org_management_app
+# Upasona mobile
 
-A new Flutter project.
+Flutter 3.50 / Dart 3.14 app for Android and iOS (web build for verification).
 
-## Getting Started
+## Structure
+- `lib/main.dart` boots a Riverpod `ProviderScope` and `UpasonaApp` (`lib/app`).
+- `lib/app` app widget, theme, `go_router` routes (`router.dart`).
+- `lib/core` shared code (config, data layer, storage, i18n).
+- `lib/features/<feature>` one folder per product feature (screens, providers, widgets).
 
-This project is a starting point for a Flutter application.
+## Configuration (`--dart-define`)
+| Name | Default | Notes |
+|---|---|---|
+| `API_BASE_URL` | Android emulator `http://10.0.2.2:3000`, otherwise `http://localhost:3000` | backend base URL |
+| `FLAVOR` | `dev` | `dev`, `staging` or `prod` |
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:3000
+flutter build apk --dart-define=API_BASE_URL=https://api.example.org --dart-define=FLAVOR=prod
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Checks
+`flutter analyze`, `flutter test`, `flutter build web` (on Windows delete `build/web` first if the build cannot overwrite files).
