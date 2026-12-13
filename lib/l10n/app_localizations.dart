@@ -1662,6 +1662,108 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'পরের দিন'**
   String get nextDay;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব'**
+  String get allCategories;
+
+  /// No description provided for @downloaded.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডাউনলোড করা'**
+  String get downloaded;
+
+  /// No description provided for @downloadOffline.
+  ///
+  /// In bn, this message translates to:
+  /// **'অফলাইনের জন্য ডাউনলোড'**
+  String get downloadOffline;
+
+  /// No description provided for @removeDownload.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডাউনলোড মুছুন'**
+  String get removeDownload;
+
+  /// No description provided for @savedOffline.
+  ///
+  /// In bn, this message translates to:
+  /// **'অফলাইনে সংরক্ষিত'**
+  String get savedOffline;
+
+  /// No description provided for @readNow.
+  ///
+  /// In bn, this message translates to:
+  /// **'পড়ুন'**
+  String get readNow;
+
+  /// No description provided for @pagesCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} পৃষ্ঠা'**
+  String pagesCount(int n);
+
+  /// No description provided for @pageOf.
+  ///
+  /// In bn, this message translates to:
+  /// **'পৃষ্ঠা {page} / {total}'**
+  String pageOf(int page, int total);
+
+  /// No description provided for @goToPage.
+  ///
+  /// In bn, this message translates to:
+  /// **'পৃষ্ঠায় যান'**
+  String get goToPage;
+
+  /// No description provided for @addBookmark.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুকমার্ক যোগ করুন'**
+  String get addBookmark;
+
+  /// No description provided for @bookmarkLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'লেবেল (ঐচ্ছিক)'**
+  String get bookmarkLabel;
+
+  /// No description provided for @noBookmarks.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও কোনো বুকমার্ক নেই'**
+  String get noBookmarks;
+
+  /// No description provided for @searchInBook.
+  ///
+  /// In bn, this message translates to:
+  /// **'বইয়ের ভেতরে খুঁজুন'**
+  String get searchInBook;
+
+  /// No description provided for @recentlyRead.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্প্রতি পড়া'**
+  String get recentlyRead;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগের পৃষ্ঠা'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরের পৃষ্ঠা'**
+  String get nextPage;
+
+  /// No description provided for @pageN.
+  ///
+  /// In bn, this message translates to:
+  /// **'পৃষ্ঠা {n}'**
+  String pageN(int n);
 }
 
 class _AppLocalizationsDelegate

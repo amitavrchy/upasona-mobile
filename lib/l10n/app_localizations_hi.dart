@@ -858,4 +858,61 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get nextDay => 'अगला दिन';
+
+  @override
+  String get allCategories => 'सभी';
+
+  @override
+  String get downloaded => 'डाउनलोड किए गए';
+
+  @override
+  String get downloadOffline => 'ऑफ़लाइन के लिए डाउनलोड';
+
+  @override
+  String get removeDownload => 'डाउनलोड हटाएँ';
+
+  @override
+  String get savedOffline => 'ऑफ़लाइन सहेजा गया';
+
+  @override
+  String get readNow => 'पढ़ें';
+
+  @override
+  String pagesCount(int n) {
+    return '$n पृष्ठ';
+  }
+
+  @override
+  String pageOf(int page, int total) {
+    return 'पृष्ठ $page / $total';
+  }
+
+  @override
+  String get goToPage => 'पृष्ठ पर जाएँ';
+
+  @override
+  String get addBookmark => 'बुकमार्क जोड़ें';
+
+  @override
+  String get bookmarkLabel => 'लेबल (वैकल्पिक)';
+
+  @override
+  String get noBookmarks => 'अभी कोई बुकमार्क नहीं';
+
+  @override
+  String get searchInBook => 'पुस्तक में खोजें';
+
+  @override
+  String get recentlyRead => 'हाल में पढ़ी गई';
+
+  @override
+  String get previousPage => 'पिछला पृष्ठ';
+
+  @override
+  String get nextPage => 'अगला पृष्ठ';
+
+  @override
+  String pageN(int n) {
+    return 'पृष्ठ $n';
+  }
 }

@@ -857,4 +857,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nextDay => 'Next day';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get downloaded => 'Downloaded';
+
+  @override
+  String get downloadOffline => 'Download for offline';
+
+  @override
+  String get removeDownload => 'Remove download';
+
+  @override
+  String get savedOffline => 'Saved offline';
+
+  @override
+  String get readNow => 'Read';
+
+  @override
+  String pagesCount(int n) {
+    return '$n pages';
+  }
+
+  @override
+  String pageOf(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get goToPage => 'Go to page';
+
+  @override
+  String get addBookmark => 'Add bookmark';
+
+  @override
+  String get bookmarkLabel => 'Label (optional)';
+
+  @override
+  String get noBookmarks => 'No bookmarks yet';
+
+  @override
+  String get searchInBook => 'Search in book';
+
+  @override
+  String get recentlyRead => 'Recently read';
+
+  @override
+  String get previousPage => 'Previous page';
+
+  @override
+  String get nextPage => 'Next page';
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
+  }
 }

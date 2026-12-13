@@ -444,5 +444,25 @@
     }
   },
   "previousDay": "আগের দিন",
-  "nextDay": "পরের দিন"
+  "nextDay": "পরের দিন",
+  "allCategories": "সব",
+  "downloaded": "ডাউনলোড করা",
+  "downloadOffline": "অফলাইনের জন্য ডাউনলোড",
+  "removeDownload": "ডাউনলোড মুছুন",
+  "savedOffline": "অফলাইনে সংরক্ষিত",
+  "readNow": "পড়ুন",
+  "pagesCount": "{n} পৃষ্ঠা",
+  "@pagesCount": {"placeholders": {"n": {"type": "int"}}},
+  "pageOf": "পৃষ্ঠা {page} / {total}",
+  "@pageOf": {"placeholders": {"page": {"type": "int"}, "total": {"type": "int"}}},
+  "goToPage": "পৃষ্ঠায় যান",
+  "addBookmark": "বুকমার্ক যোগ করুন",
+  "bookmarkLabel": "লেবেল (ঐচ্ছিক)",
+  "noBookmarks": "এখনও কোনো বুকমার্ক নেই",
+  "searchInBook": "বইয়ের ভেতরে খুঁজুন",
+  "recentlyRead": "সম্প্রতি পড়া",
+  "previousPage": "আগের পৃষ্ঠা",
+  "nextPage": "পরের পৃষ্ঠা",
+  "pageN": "পৃষ্ঠা {n}",
+  "@pageN": {"placeholders": {"n": {"type": "int"}}}
 }

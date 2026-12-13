@@ -21,7 +21,7 @@ import 'auth_test.dart' show FakePerms;
 import 'notifications_test.dart' show FakePush;
 import 'support/fake_adapter.dart';
 
-const routes = ['/', '/upasona', '/upasona/history', '/upasona/settings', '/upasona/session/morning', '/pranayam', '/pranayam/history', '/pranayam/x', '/ashtanga', '/ashtanga/journal', '/scripture', '/scripture/gita', '/scripture/gita/2', '/scripture/bookmarks', '/scripture/search', '/scripture/plan/e1', '/daily', '/sanskrit', '/sanskrit/course/basics', '/sanskrit/lesson/l1', '/sanskrit/test/t1', '/sanskrit/review', '/sanskrit/certificates', '/practice', '/learn', '/listen', '/more', '/inbox', '/profile', '/settings', '/sign-in', '/player', '/onboarding'];
+const routes = ['/', '/upasona', '/upasona/history', '/upasona/settings', '/upasona/session/morning', '/pranayam', '/pranayam/history', '/pranayam/x', '/ashtanga', '/ashtanga/journal', '/scripture', '/scripture/gita', '/scripture/gita/2', '/scripture/bookmarks', '/scripture/search', '/scripture/plan/e1', '/daily', '/library', '/library/b1', '/sanskrit', '/sanskrit/course/basics', '/sanskrit/lesson/l1', '/sanskrit/test/t1', '/sanskrit/review', '/sanskrit/certificates', '/practice', '/learn', '/listen', '/more', '/inbox', '/profile', '/settings', '/sign-in', '/player', '/onboarding'];
 
 void main() {
   for (final lang in ['bn', 'en', 'hi']) {

@@ -260,5 +260,22 @@
   "startLesson": "पाठ शुरू करें",
   "howDidItSound": "कैसा लगा?",
   "previousDay": "पिछला दिन",
-  "nextDay": "अगला दिन"
+  "nextDay": "अगला दिन",
+  "allCategories": "सभी",
+  "downloaded": "डाउनलोड किए गए",
+  "downloadOffline": "ऑफ़लाइन के लिए डाउनलोड",
+  "removeDownload": "डाउनलोड हटाएँ",
+  "savedOffline": "ऑफ़लाइन सहेजा गया",
+  "readNow": "पढ़ें",
+  "pagesCount": "{n} पृष्ठ",
+  "pageOf": "पृष्ठ {page} / {total}",
+  "goToPage": "पृष्ठ पर जाएँ",
+  "addBookmark": "बुकमार्क जोड़ें",
+  "bookmarkLabel": "लेबल (वैकल्पिक)",
+  "noBookmarks": "अभी कोई बुकमार्क नहीं",
+  "searchInBook": "पुस्तक में खोजें",
+  "recentlyRead": "हाल में पढ़ी गई",
+  "previousPage": "पिछला पृष्ठ",
+  "nextPage": "अगला पृष्ठ",
+  "pageN": "पृष्ठ {n}"
 }

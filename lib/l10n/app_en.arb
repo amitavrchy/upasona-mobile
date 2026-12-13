@@ -260,5 +260,22 @@
   "startLesson": "Start lesson",
   "howDidItSound": "How did it sound?",
   "previousDay": "Previous day",
-  "nextDay": "Next day"
+  "nextDay": "Next day",
+  "allCategories": "All",
+  "downloaded": "Downloaded",
+  "downloadOffline": "Download for offline",
+  "removeDownload": "Remove download",
+  "savedOffline": "Saved offline",
+  "readNow": "Read",
+  "pagesCount": "{n} pages",
+  "pageOf": "Page {page} of {total}",
+  "goToPage": "Go to page",
+  "addBookmark": "Add bookmark",
+  "bookmarkLabel": "Label (optional)",
+  "noBookmarks": "No bookmarks yet",
+  "searchInBook": "Search in book",
+  "recentlyRead": "Recently read",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "pageN": "Page {n}"
 }

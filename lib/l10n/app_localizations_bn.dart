@@ -856,4 +856,61 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nextDay => 'পরের দিন';
+
+  @override
+  String get allCategories => 'সব';
+
+  @override
+  String get downloaded => 'ডাউনলোড করা';
+
+  @override
+  String get downloadOffline => 'অফলাইনের জন্য ডাউনলোড';
+
+  @override
+  String get removeDownload => 'ডাউনলোড মুছুন';
+
+  @override
+  String get savedOffline => 'অফলাইনে সংরক্ষিত';
+
+  @override
+  String get readNow => 'পড়ুন';
+
+  @override
+  String pagesCount(int n) {
+    return '$n পৃষ্ঠা';
+  }
+
+  @override
+  String pageOf(int page, int total) {
+    return 'পৃষ্ঠা $page / $total';
+  }
+
+  @override
+  String get goToPage => 'পৃষ্ঠায় যান';
+
+  @override
+  String get addBookmark => 'বুকমার্ক যোগ করুন';
+
+  @override
+  String get bookmarkLabel => 'লেবেল (ঐচ্ছিক)';
+
+  @override
+  String get noBookmarks => 'এখনও কোনো বুকমার্ক নেই';
+
+  @override
+  String get searchInBook => 'বইয়ের ভেতরে খুঁজুন';
+
+  @override
+  String get recentlyRead => 'সম্প্রতি পড়া';
+
+  @override
+  String get previousPage => 'আগের পৃষ্ঠা';
+
+  @override
+  String get nextPage => 'পরের পৃষ্ঠা';
+
+  @override
+  String pageN(int n) {
+    return 'পৃষ্ঠা $n';
+  }
 }
