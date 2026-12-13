@@ -114,6 +114,21 @@ class AuthController extends Notifier<AuthState> {
     unawaited(ref.read(syncEngineProvider).sync().catchError((_) {}));
   }
 
+  /// PATCH /me and keep the new profile.
+  Future<Me> updateProfile(Map<String, dynamic> patch) async {
+    final j = await ref.read(apiClientProvider).patch<Map<String, dynamic>>('/me', body: patch);
+    await ref.read(prefsProvider)?.setString(_kMe, jsonEncode(j));
+    final me = Me.fromJson(j);
+    state = SignedIn(me);
+    return me;
+  }
+
+  /// DELETE /me, then forget everything on this device.
+  Future<void> deleteAccount() async {
+    await ref.read(apiClientProvider).delete<Object?>('/me');
+    await _signedOutLocally();
+  }
+
   /// Revoke the refresh token (best effort) and drop this account's local data.
   Future<void> signOut() async {
     final t = await _tokens.read();

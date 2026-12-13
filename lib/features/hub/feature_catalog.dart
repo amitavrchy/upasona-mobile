@@ -1,0 +1,44 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/app_localizations.dart';
+
+/// One app feature reachable from a hub. [route] is null until the feature screen exists.
+class FeatureEntry {
+  const FeatureEntry(this.icon, this.label, {this.route});
+  final IconData icon;
+  final String Function(AppLocalizations) label;
+  final String? route;
+}
+
+/// Hub contents. Features register their route here as they are built.
+abstract final class FeatureCatalog {
+  static final practice = [
+    FeatureEntry(Icons.wb_twilight, (l) => l.featUpasona),
+    FeatureEntry(Icons.air, (l) => l.featPranayam),
+    FeatureEntry(Icons.self_improvement, (l) => l.featAshtanga),
+    FeatureEntry(Icons.auto_awesome, (l) => l.featMantra),
+  ];
+  static final learn = [
+    FeatureEntry(Icons.menu_book, (l) => l.featScripture),
+    FeatureEntry(Icons.translate, (l) => l.featSanskrit),
+    FeatureEntry(Icons.local_library, (l) => l.featLibrary),
+    FeatureEntry(Icons.quiz, (l) => l.featQuiz),
+    FeatureEntry(Icons.forum_outlined, (l) => l.featChatbot),
+    FeatureEntry(Icons.child_care, (l) => l.featKids),
+  ];
+  static final listen = [
+    FeatureEntry(Icons.music_note, (l) => l.featBhajan),
+    FeatureEntry(Icons.smart_display, (l) => l.featVideos),
+  ];
+  static final more = [
+    FeatureEntry(Icons.calendar_month, (l) => l.featPanjika),
+    FeatureEntry(Icons.badge_outlined, (l) => l.featNames),
+  ];
+  static final community = [
+    FeatureEntry(Icons.temple_hindu, (l) => l.featTemples),
+    FeatureEntry(Icons.person_outline, (l) => l.featPandits),
+    FeatureEntry(Icons.event, (l) => l.featEvents),
+    FeatureEntry(Icons.volunteer_activism, (l) => l.featDonations),
+    FeatureEntry(Icons.forum, (l) => l.featForum),
+  ];
+}

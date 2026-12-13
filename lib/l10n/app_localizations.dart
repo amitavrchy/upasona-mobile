@@ -438,6 +438,246 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'নোটিফিকেশন বন্ধ — সেটিংস থেকে চালু করতে পারবেন'**
   String get notificationsDenied;
+
+  /// No description provided for @inbox.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইনবক্স'**
+  String get inbox;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো বার্তা নেই'**
+  String get inboxEmpty;
+
+  /// No description provided for @signInPrompt.
+  ///
+  /// In bn, this message translates to:
+  /// **'এটি দেখতে সাইন ইন করুন'**
+  String get signInPrompt;
+
+  /// No description provided for @profile.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রোফাইল'**
+  String get profile;
+
+  /// No description provided for @name.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম'**
+  String get name;
+
+  /// No description provided for @saved.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংরক্ষিত হয়েছে'**
+  String get saved;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাকাউন্ট মুছুন'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার অ্যাকাউন্ট ও সব তথ্য স্থায়ীভাবে মুছে যাবে। নিশ্চিত?'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In bn, this message translates to:
+  /// **'মুছুন'**
+  String get delete;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনই সিঙ্ক করুন'**
+  String get syncNow;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ সিঙ্ক: {time}'**
+  String lastSynced(String time);
+
+  /// No description provided for @neverSynced.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও সিঙ্ক হয়নি'**
+  String get neverSynced;
+
+  /// No description provided for @notifications.
+  ///
+  /// In bn, this message translates to:
+  /// **'নোটিফিকেশন'**
+  String get notifications;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেটিংস খুলুন'**
+  String get openSettings;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In bn, this message translates to:
+  /// **'শীঘ্রই আসছে'**
+  String get comingSoon;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও দেখুন'**
+  String get loadMore;
+
+  /// No description provided for @about.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পর্কে'**
+  String get about;
+
+  /// No description provided for @sectionCommunity.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্প্রদায়'**
+  String get sectionCommunity;
+
+  /// No description provided for @sectionAccount.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাকাউন্ট'**
+  String get sectionAccount;
+
+  /// No description provided for @featUpasona.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈনিক উপাসনা'**
+  String get featUpasona;
+
+  /// No description provided for @featPranayam.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাণায়াম'**
+  String get featPranayam;
+
+  /// No description provided for @featAshtanga.
+  ///
+  /// In bn, this message translates to:
+  /// **'অষ্টাঙ্গ যোগ'**
+  String get featAshtanga;
+
+  /// No description provided for @featMantra.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের মন্ত্র'**
+  String get featMantra;
+
+  /// No description provided for @featScripture.
+  ///
+  /// In bn, this message translates to:
+  /// **'শাস্ত্রপাঠ'**
+  String get featScripture;
+
+  /// No description provided for @featSanskrit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংস্কৃত শিক্ষা'**
+  String get featSanskrit;
+
+  /// No description provided for @featLibrary.
+  ///
+  /// In bn, this message translates to:
+  /// **'গ্রন্থাগার'**
+  String get featLibrary;
+
+  /// No description provided for @featQuiz.
+  ///
+  /// In bn, this message translates to:
+  /// **'কুইজ'**
+  String get featQuiz;
+
+  /// No description provided for @featNames.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম নির্বাচন'**
+  String get featNames;
+
+  /// No description provided for @featKids.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশুদের জন্য'**
+  String get featKids;
+
+  /// No description provided for @featChatbot.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রশ্নোত্তর সহায়ক'**
+  String get featChatbot;
+
+  /// No description provided for @featBhajan.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভজন ও কীর্তন'**
+  String get featBhajan;
+
+  /// No description provided for @featVideos.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভিডিও'**
+  String get featVideos;
+
+  /// No description provided for @featPanjika.
+  ///
+  /// In bn, this message translates to:
+  /// **'পঞ্জিকা'**
+  String get featPanjika;
+
+  /// No description provided for @featTemples.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্দির'**
+  String get featTemples;
+
+  /// No description provided for @featPandits.
+  ///
+  /// In bn, this message translates to:
+  /// **'পুরোহিত'**
+  String get featPandits;
+
+  /// No description provided for @featEvents.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুষ্ঠান'**
+  String get featEvents;
+
+  /// No description provided for @featDonations.
+  ///
+  /// In bn, this message translates to:
+  /// **'দান'**
+  String get featDonations;
+
+  /// No description provided for @featForum.
+  ///
+  /// In bn, this message translates to:
+  /// **'আলোচনা'**
+  String get featForum;
+
+  /// No description provided for @unread.
+  ///
+  /// In bn, this message translates to:
+  /// **'অপঠিত'**
+  String get unread;
+
+  /// No description provided for @region.
+  ///
+  /// In bn, this message translates to:
+  /// **'অঞ্চল'**
+  String get region;
 }
 
 class _AppLocalizationsDelegate

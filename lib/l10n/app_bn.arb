@@ -77,5 +77,52 @@
         "type": "int"
       }
     }
+  },
+  "inbox": "ইনবক্স",
+  "inboxEmpty": "কোনো বার্তা নেই",
+  "signInPrompt": "এটি দেখতে সাইন ইন করুন",
+  "profile": "প্রোফাইল",
+  "name": "নাম",
+  "saved": "সংরক্ষিত হয়েছে",
+  "deleteAccount": "অ্যাকাউন্ট মুছুন",
+  "deleteAccountConfirm": "আপনার অ্যাকাউন্ট ও সব তথ্য স্থায়ীভাবে মুছে যাবে। নিশ্চিত?",
+  "delete": "মুছুন",
+  "syncNow": "এখনই সিঙ্ক করুন",
+  "lastSynced": "শেষ সিঙ্ক: {time}",
+  "neverSynced": "এখনও সিঙ্ক হয়নি",
+  "notifications": "নোটিফিকেশন",
+  "openSettings": "সেটিংস খুলুন",
+  "comingSoon": "শীঘ্রই আসছে",
+  "loadMore": "আরও দেখুন",
+  "about": "সম্পর্কে",
+  "sectionCommunity": "সম্প্রদায়",
+  "sectionAccount": "অ্যাকাউন্ট",
+  "featUpasona": "দৈনিক উপাসনা",
+  "featPranayam": "প্রাণায়াম",
+  "featAshtanga": "অষ্টাঙ্গ যোগ",
+  "featMantra": "আজকের মন্ত্র",
+  "featScripture": "শাস্ত্রপাঠ",
+  "featSanskrit": "সংস্কৃত শিক্ষা",
+  "featLibrary": "গ্রন্থাগার",
+  "featQuiz": "কুইজ",
+  "featNames": "নাম নির্বাচন",
+  "featKids": "শিশুদের জন্য",
+  "featChatbot": "প্রশ্নোত্তর সহায়ক",
+  "featBhajan": "ভজন ও কীর্তন",
+  "featVideos": "ভিডিও",
+  "featPanjika": "পঞ্জিকা",
+  "featTemples": "মন্দির",
+  "featPandits": "পুরোহিত",
+  "featEvents": "অনুষ্ঠান",
+  "featDonations": "দান",
+  "featForum": "আলোচনা",
+  "unread": "অপঠিত",
+  "region": "অঞ্চল",
+  "@lastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

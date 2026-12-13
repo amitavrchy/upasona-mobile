@@ -196,4 +196,127 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get notificationsDenied =>
       'নোটিফিকেশন বন্ধ — সেটিংস থেকে চালু করতে পারবেন';
+
+  @override
+  String get inbox => 'ইনবক্স';
+
+  @override
+  String get inboxEmpty => 'কোনো বার্তা নেই';
+
+  @override
+  String get signInPrompt => 'এটি দেখতে সাইন ইন করুন';
+
+  @override
+  String get profile => 'প্রোফাইল';
+
+  @override
+  String get name => 'নাম';
+
+  @override
+  String get saved => 'সংরক্ষিত হয়েছে';
+
+  @override
+  String get deleteAccount => 'অ্যাকাউন্ট মুছুন';
+
+  @override
+  String get deleteAccountConfirm =>
+      'আপনার অ্যাকাউন্ট ও সব তথ্য স্থায়ীভাবে মুছে যাবে। নিশ্চিত?';
+
+  @override
+  String get delete => 'মুছুন';
+
+  @override
+  String get syncNow => 'এখনই সিঙ্ক করুন';
+
+  @override
+  String lastSynced(String time) {
+    return 'শেষ সিঙ্ক: $time';
+  }
+
+  @override
+  String get neverSynced => 'এখনও সিঙ্ক হয়নি';
+
+  @override
+  String get notifications => 'নোটিফিকেশন';
+
+  @override
+  String get openSettings => 'সেটিংস খুলুন';
+
+  @override
+  String get comingSoon => 'শীঘ্রই আসছে';
+
+  @override
+  String get loadMore => 'আরও দেখুন';
+
+  @override
+  String get about => 'সম্পর্কে';
+
+  @override
+  String get sectionCommunity => 'সম্প্রদায়';
+
+  @override
+  String get sectionAccount => 'অ্যাকাউন্ট';
+
+  @override
+  String get featUpasona => 'দৈনিক উপাসনা';
+
+  @override
+  String get featPranayam => 'প্রাণায়াম';
+
+  @override
+  String get featAshtanga => 'অষ্টাঙ্গ যোগ';
+
+  @override
+  String get featMantra => 'আজকের মন্ত্র';
+
+  @override
+  String get featScripture => 'শাস্ত্রপাঠ';
+
+  @override
+  String get featSanskrit => 'সংস্কৃত শিক্ষা';
+
+  @override
+  String get featLibrary => 'গ্রন্থাগার';
+
+  @override
+  String get featQuiz => 'কুইজ';
+
+  @override
+  String get featNames => 'নাম নির্বাচন';
+
+  @override
+  String get featKids => 'শিশুদের জন্য';
+
+  @override
+  String get featChatbot => 'প্রশ্নোত্তর সহায়ক';
+
+  @override
+  String get featBhajan => 'ভজন ও কীর্তন';
+
+  @override
+  String get featVideos => 'ভিডিও';
+
+  @override
+  String get featPanjika => 'পঞ্জিকা';
+
+  @override
+  String get featTemples => 'মন্দির';
+
+  @override
+  String get featPandits => 'পুরোহিত';
+
+  @override
+  String get featEvents => 'অনুষ্ঠান';
+
+  @override
+  String get featDonations => 'দান';
+
+  @override
+  String get featForum => 'আলোচনা';
+
+  @override
+  String get unread => 'অপঠিত';
+
+  @override
+  String get region => 'অঞ্চল';
 }

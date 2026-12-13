@@ -196,4 +196,127 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get notificationsDenied =>
       'नोटिफ़िकेशन बंद हैं — सेटिंग्स से चालू कर सकते हैं';
+
+  @override
+  String get inbox => 'इनबॉक्स';
+
+  @override
+  String get inboxEmpty => 'अभी कोई संदेश नहीं';
+
+  @override
+  String get signInPrompt => 'इसे देखने के लिए साइन इन करें';
+
+  @override
+  String get profile => 'प्रोफ़ाइल';
+
+  @override
+  String get name => 'नाम';
+
+  @override
+  String get saved => 'सहेजा गया';
+
+  @override
+  String get deleteAccount => 'खाता हटाएँ';
+
+  @override
+  String get deleteAccountConfirm =>
+      'आपका खाता और सारा डेटा स्थायी रूप से हट जाएगा। क्या आप निश्चित हैं?';
+
+  @override
+  String get delete => 'हटाएँ';
+
+  @override
+  String get syncNow => 'अभी सिंक करें';
+
+  @override
+  String lastSynced(String time) {
+    return 'अंतिम सिंक: $time';
+  }
+
+  @override
+  String get neverSynced => 'अभी सिंक नहीं हुआ';
+
+  @override
+  String get notifications => 'नोटिफ़िकेशन';
+
+  @override
+  String get openSettings => 'सेटिंग्स खोलें';
+
+  @override
+  String get comingSoon => 'जल्द आ रहा है';
+
+  @override
+  String get loadMore => 'और देखें';
+
+  @override
+  String get about => 'परिचय';
+
+  @override
+  String get sectionCommunity => 'समुदाय';
+
+  @override
+  String get sectionAccount => 'खाता';
+
+  @override
+  String get featUpasona => 'दैनिक उपासना';
+
+  @override
+  String get featPranayam => 'प्राणायाम';
+
+  @override
+  String get featAshtanga => 'अष्टांग योग';
+
+  @override
+  String get featMantra => 'आज का मंत्र';
+
+  @override
+  String get featScripture => 'शास्त्र';
+
+  @override
+  String get featSanskrit => 'संस्कृत सीखें';
+
+  @override
+  String get featLibrary => 'पुस्तकालय';
+
+  @override
+  String get featQuiz => 'क्विज़';
+
+  @override
+  String get featNames => 'नाम चुनें';
+
+  @override
+  String get featKids => 'बच्चों के लिए';
+
+  @override
+  String get featChatbot => 'उपासना से पूछें';
+
+  @override
+  String get featBhajan => 'भजन और कीर्तन';
+
+  @override
+  String get featVideos => 'वीडियो';
+
+  @override
+  String get featPanjika => 'पंचांग';
+
+  @override
+  String get featTemples => 'मंदिर';
+
+  @override
+  String get featPandits => 'पंडित';
+
+  @override
+  String get featEvents => 'कार्यक्रम';
+
+  @override
+  String get featDonations => 'दान';
+
+  @override
+  String get featForum => 'चर्चा';
+
+  @override
+  String get unread => 'अपठित';
+
+  @override
+  String get region => 'क्षेत्र';
 }

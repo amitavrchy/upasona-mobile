@@ -196,4 +196,127 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notificationsDenied =>
       'Notifications are off — you can turn them on in Settings';
+
+  @override
+  String get inbox => 'Inbox';
+
+  @override
+  String get inboxEmpty => 'No messages yet';
+
+  @override
+  String get signInPrompt => 'Sign in to see this';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountConfirm =>
+      'Your account and all its data will be permanently deleted. Are you sure?';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String lastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get neverSynced => 'Not synced yet';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get sectionCommunity => 'Community';
+
+  @override
+  String get sectionAccount => 'Account';
+
+  @override
+  String get featUpasona => 'Daily upasona';
+
+  @override
+  String get featPranayam => 'Pranayam';
+
+  @override
+  String get featAshtanga => 'Ashtanga yoga';
+
+  @override
+  String get featMantra => 'Today\'s mantra';
+
+  @override
+  String get featScripture => 'Scripture';
+
+  @override
+  String get featSanskrit => 'Learn Sanskrit';
+
+  @override
+  String get featLibrary => 'Library';
+
+  @override
+  String get featQuiz => 'Quiz';
+
+  @override
+  String get featNames => 'Baby names';
+
+  @override
+  String get featKids => 'Kids';
+
+  @override
+  String get featChatbot => 'Ask Upasona';
+
+  @override
+  String get featBhajan => 'Bhajan & kirtan';
+
+  @override
+  String get featVideos => 'Videos';
+
+  @override
+  String get featPanjika => 'Panjika';
+
+  @override
+  String get featTemples => 'Temples';
+
+  @override
+  String get featPandits => 'Pandits';
+
+  @override
+  String get featEvents => 'Events';
+
+  @override
+  String get featDonations => 'Donate';
+
+  @override
+  String get featForum => 'Forum';
+
+  @override
+  String get unread => 'Unread';
+
+  @override
+  String get region => 'Region';
 }

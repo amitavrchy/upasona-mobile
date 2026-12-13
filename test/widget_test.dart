@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upasona/app/app.dart';
+import 'package:upasona/app/router.dart';
 import 'package:upasona/core/config/app_config.dart';
 import 'package:upasona/core/config/providers.dart';
 import 'package:upasona/core/settings/settings.dart';
@@ -29,6 +30,8 @@ void main() {
     expect(find.text('http://test:3000'), findsOneWidget);
     expect(c.read(apiLocaleProvider), 'bn');
 
+    c.read(routerProvider).push('/settings');
+    await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(find.text('Upasona'), findsWidgets);
@@ -36,7 +39,7 @@ void main() {
 
     await tester.tap(find.text('Dark'));
     await tester.pumpAndSettle();
-    expect(Theme.of(tester.element(find.byType(Scaffold))).brightness, Brightness.dark);
+    expect(Theme.of(tester.element(find.byType(Scaffold).first)).brightness, Brightness.dark);
 
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('settings.language'), 'en');
@@ -49,11 +52,11 @@ void main() {
     addTearDown(tester.view.reset);
     await boot(tester, prefs: {'settings.language': 'hi', 'settings.onboarded': true});
     expect(find.text('उपासना'), findsWidgets);
-    final ctx = tester.element(find.byType(Scaffold));
+    final ctx = tester.element(find.byType(Scaffold).first);
     expect(ctx.windowSize, WindowSize.compact);
     tester.view.physicalSize = const Size(1200, 900);
     await tester.pumpAndSettle();
-    expect(tester.element(find.byType(Scaffold)).windowSize, WindowSize.expanded);
+    expect(tester.element(find.byType(Scaffold).first).windowSize, WindowSize.expanded);
   });
 
   test('unknown saved language falls back', () {

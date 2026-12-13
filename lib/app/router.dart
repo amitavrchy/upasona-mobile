@@ -1,18 +1,32 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/settings/settings.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
+import '../features/hub/feature_catalog.dart';
+import '../features/hub/hub_screen.dart';
+import '../features/inbox/inbox.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
+import 'app.dart';
+import 'shell.dart';
 
 /// Route paths, shared by navigation code and deep links.
 abstract final class Routes {
   static const today = '/';
+  static const practice = '/practice';
+  static const learn = '/learn';
+  static const listen = '/listen';
+  static const more = '/more';
   static const onboarding = '/onboarding';
   static const signIn = '/sign-in';
+  static const inbox = '/inbox';
+  static const profile = '/profile';
+  static const settings = '/settings';
 }
 
 /// Pure redirect rules (unit-tested).
@@ -23,21 +37,40 @@ String? redirectFor(String location, {required bool onboarded, required AuthStat
   return null;
 }
 
+final _rootKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(settingsProvider.select((s) => s.onboarded), (_, _) => refresh.value++);
   ref.listen(authProvider, (_, _) => refresh.value++);
+  GoRoute tab(String path, Widget Function(BuildContext) b) => GoRoute(path: path, builder: (c, _) => b(c));
   final router = GoRouter(
+    navigatorKey: _rootKey,
     initialLocation: Routes.today,
     refreshListenable: refresh,
     redirect: (context, state) => redirectFor(state.matchedLocation, onboarded: ref.read(settingsProvider).onboarded, auth: ref.read(authProvider)),
     routes: [
-      GoRoute(path: Routes.today, builder: (context, state) => const TodayScreen()),
-      GoRoute(path: Routes.onboarding, builder: (context, state) => const OnboardingScreen()),
-      GoRoute(
-        path: Routes.signIn,
-        builder: (context, state) => SignInScreen(redirect: state.uri.queryParameters['next']),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [tab(Routes.today, (_) => const TodayScreen())]),
+          StatefulShellBranch(routes: [
+            tab(Routes.practice, (c) => HubScreen(title: c.l10n.navPractice, sections: [(title: null, entries: FeatureCatalog.practice)])),
+          ]),
+          StatefulShellBranch(routes: [
+            tab(Routes.learn, (c) => HubScreen(title: c.l10n.navLearn, sections: [(title: null, entries: FeatureCatalog.learn)])),
+          ]),
+          StatefulShellBranch(routes: [
+            tab(Routes.listen, (c) => HubScreen(title: c.l10n.navListen, sections: [(title: null, entries: FeatureCatalog.listen)])),
+          ]),
+          StatefulShellBranch(routes: [tab(Routes.more, (c) => const _MoreScreen())]),
+        ],
       ),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.signIn, builder: (_, state) => SignInScreen(redirect: state.uri.queryParameters['next'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.inbox, builder: (_, _) => const InboxScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.profile, builder: (_, _) => const ProfileScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.settings, builder: (_, _) => const SettingsScreen()),
     ],
   );
   ref.onDispose(() {
@@ -46,3 +79,24 @@ final routerProvider = Provider<GoRouter>((ref) {
   });
   return router;
 });
+
+class _MoreScreen extends StatelessWidget {
+  const _MoreScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    Widget link(IconData icon, String label, String route) =>
+        ListTile(leading: Icon(icon), title: Text(label), trailing: const Icon(Icons.chevron_right), onTap: () => context.push(route));
+    return HubScreen(
+      title: l10n.navMore,
+      sections: [(title: null, entries: FeatureCatalog.more), (title: l10n.sectionCommunity, entries: FeatureCatalog.community)],
+      footer: [
+        Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionAccount, style: Theme.of(context).textTheme.titleMedium)),
+        link(Icons.account_circle_outlined, l10n.profile, Routes.profile),
+        link(Icons.notifications_none, l10n.inbox, Routes.inbox),
+        link(Icons.settings_outlined, l10n.settings, Routes.settings),
+      ],
+    );
+  }
+}
