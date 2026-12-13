@@ -11,6 +11,7 @@ import '../features/bhajan/bhajan_screens.dart';
 import '../features/chat/chat_screens.dart';
 import '../features/community/donations.dart';
 import '../features/community/events.dart';
+import '../features/community/forum.dart';
 import '../features/community/pandits_screens.dart';
 import '../features/community/temples_screens.dart';
 import '../features/daily/daily.dart';
@@ -133,6 +134,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/forum', builder: (_, _) => const ForumScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/forum/new', builder: (_, _) => const NewForumPostScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/forum/:id', builder: (_, s) => ForumPostScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events', builder: (_, _) => const EventsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events/mine', builder: (_, _) => const MyEventsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events/:id', builder: (_, s) => EventScreen(id: s.pathParameters['id']!)),
