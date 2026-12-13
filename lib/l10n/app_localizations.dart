@@ -1284,6 +1284,150 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'মি'**
   String get minutesShort;
+
+  /// No description provided for @chapters.
+  ///
+  /// In bn, this message translates to:
+  /// **'অধ্যায়'**
+  String get chapters;
+
+  /// No description provided for @chapterN.
+  ///
+  /// In bn, this message translates to:
+  /// **'অধ্যায় {n}'**
+  String chapterN(int n);
+
+  /// No description provided for @versesCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি শ্লোক'**
+  String versesCount(int n);
+
+  /// No description provided for @plans.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠ পরিকল্পনা'**
+  String get plans;
+
+  /// No description provided for @startPlan.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিকল্পনা শুরু'**
+  String get startPlan;
+
+  /// No description provided for @dayN.
+  ///
+  /// In bn, this message translates to:
+  /// **'দিন {n}'**
+  String dayN(int n);
+
+  /// No description provided for @markDayDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের পাঠ সম্পন্ন'**
+  String get markDayDone;
+
+  /// No description provided for @leavePlan.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিকল্পনা ছাড়ুন'**
+  String get leavePlan;
+
+  /// No description provided for @continueReading.
+  ///
+  /// In bn, this message translates to:
+  /// **'পড়া চালিয়ে যান'**
+  String get continueReading;
+
+  /// No description provided for @bookmarks.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুকমার্ক'**
+  String get bookmarks;
+
+  /// No description provided for @bookmark.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুকমার্ক করুন'**
+  String get bookmark;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুকমার্ক সরান'**
+  String get removeBookmark;
+
+  /// No description provided for @note.
+  ///
+  /// In bn, this message translates to:
+  /// **'টীকা'**
+  String get note;
+
+  /// No description provided for @addNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'টীকা লিখুন'**
+  String get addNote;
+
+  /// No description provided for @wordMeanings.
+  ///
+  /// In bn, this message translates to:
+  /// **'শব্দার্থ'**
+  String get wordMeanings;
+
+  /// No description provided for @commentary.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভাষ্য'**
+  String get commentary;
+
+  /// No description provided for @search.
+  ///
+  /// In bn, this message translates to:
+  /// **'খুঁজুন'**
+  String get search;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'শ্লোক বা শব্দ খুঁজুন'**
+  String get searchHint;
+
+  /// No description provided for @noResults.
+  ///
+  /// In bn, this message translates to:
+  /// **'কিছু পাওয়া যায়নি'**
+  String get noResults;
+
+  /// No description provided for @planProgress.
+  ///
+  /// In bn, this message translates to:
+  /// **'{p}% সম্পন্ন'**
+  String planProgress(int p);
+
+  /// No description provided for @dayDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'দিন সম্পন্ন'**
+  String get dayDone;
+
+  /// No description provided for @myPlans.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার পরিকল্পনা'**
+  String get myPlans;
+
+  /// No description provided for @playChapter.
+  ///
+  /// In bn, this message translates to:
+  /// **'অধ্যায় শুনুন'**
+  String get playChapter;
+
+  /// No description provided for @readCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{read}/{total} পঠিত'**
+  String readCount(int read, int total);
 }
 
 class _AppLocalizationsDelegate

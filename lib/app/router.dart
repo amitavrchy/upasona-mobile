@@ -14,6 +14,7 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
 import '../features/pranayam/pranayam_screens.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/scripture/scripture_screens.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/upasona/upasona_models.dart';
@@ -100,6 +101,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(parentNavigatorKey: _rootKey, path: '/ashtanga', builder: (_, _) => const AshtangaScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/ashtanga/journal', builder: (_, _) => const JournalScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/scripture', builder: (_, _) => const ScriptureHomeScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/scripture/search', builder: (_, _) => const ScriptureSearchScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/scripture/bookmarks', builder: (_, _) => const BookmarksScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/scripture/plan/:id', builder: (_, s) => PlanReadingScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/scripture/:slug', builder: (_, s) => TextScreen(slug: s.pathParameters['slug']!)),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/scripture/:slug/:chapter',
+        builder: (_, s) => ChapterScreen(slug: s.pathParameters['slug']!, number: int.tryParse(s.pathParameters['chapter']!) ?? 1),
+      ),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
     ],
   );

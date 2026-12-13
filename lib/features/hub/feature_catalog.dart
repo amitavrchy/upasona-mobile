@@ -19,7 +19,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.auto_awesome, (l) => l.featMantra),
   ];
   static final learn = [
-    FeatureEntry(Icons.menu_book, (l) => l.featScripture),
+    FeatureEntry(Icons.menu_book, (l) => l.featScripture, route: '/scripture'),
     FeatureEntry(Icons.translate, (l) => l.featSanskrit),
     FeatureEntry(Icons.local_library, (l) => l.featLibrary),
     FeatureEntry(Icons.quiz, (l) => l.featQuiz),

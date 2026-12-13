@@ -645,4 +645,86 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get minutesShort => 'মি';
+
+  @override
+  String get chapters => 'অধ্যায়';
+
+  @override
+  String chapterN(int n) {
+    return 'অধ্যায় $n';
+  }
+
+  @override
+  String versesCount(int n) {
+    return '$nটি শ্লোক';
+  }
+
+  @override
+  String get plans => 'পাঠ পরিকল্পনা';
+
+  @override
+  String get startPlan => 'পরিকল্পনা শুরু';
+
+  @override
+  String dayN(int n) {
+    return 'দিন $n';
+  }
+
+  @override
+  String get markDayDone => 'আজকের পাঠ সম্পন্ন';
+
+  @override
+  String get leavePlan => 'পরিকল্পনা ছাড়ুন';
+
+  @override
+  String get continueReading => 'পড়া চালিয়ে যান';
+
+  @override
+  String get bookmarks => 'বুকমার্ক';
+
+  @override
+  String get bookmark => 'বুকমার্ক করুন';
+
+  @override
+  String get removeBookmark => 'বুকমার্ক সরান';
+
+  @override
+  String get note => 'টীকা';
+
+  @override
+  String get addNote => 'টীকা লিখুন';
+
+  @override
+  String get wordMeanings => 'শব্দার্থ';
+
+  @override
+  String get commentary => 'ভাষ্য';
+
+  @override
+  String get search => 'খুঁজুন';
+
+  @override
+  String get searchHint => 'শ্লোক বা শব্দ খুঁজুন';
+
+  @override
+  String get noResults => 'কিছু পাওয়া যায়নি';
+
+  @override
+  String planProgress(int p) {
+    return '$p% সম্পন্ন';
+  }
+
+  @override
+  String get dayDone => 'দিন সম্পন্ন';
+
+  @override
+  String get myPlans => 'আমার পরিকল্পনা';
+
+  @override
+  String get playChapter => 'অধ্যায় শুনুন';
+
+  @override
+  String readCount(int read, int total) {
+    return '$read/$total পঠিত';
+  }
 }

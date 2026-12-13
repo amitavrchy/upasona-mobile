@@ -55,8 +55,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Scripture'), findsOneWidget);
     await tester.tap(find.text('Scripture'));
-    await tester.pump();
-    expect(find.textContaining('Coming soon'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(BackButton), findsOneWidget); // opened the feature screen
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('More'));
     await tester.pumpAndSettle();
     expect(find.text('Temples'), findsOneWidget);

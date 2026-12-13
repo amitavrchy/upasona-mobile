@@ -646,4 +646,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get minutesShort => 'min';
+
+  @override
+  String get chapters => 'Chapters';
+
+  @override
+  String chapterN(int n) {
+    return 'Chapter $n';
+  }
+
+  @override
+  String versesCount(int n) {
+    return '$n verses';
+  }
+
+  @override
+  String get plans => 'Reading plans';
+
+  @override
+  String get startPlan => 'Start plan';
+
+  @override
+  String dayN(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get markDayDone => 'Mark today\'s reading done';
+
+  @override
+  String get leavePlan => 'Leave plan';
+
+  @override
+  String get continueReading => 'Continue reading';
+
+  @override
+  String get bookmarks => 'Bookmarks';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get removeBookmark => 'Remove bookmark';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get addNote => 'Add a note';
+
+  @override
+  String get wordMeanings => 'Word meanings';
+
+  @override
+  String get commentary => 'Commentary';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchHint => 'Search verses or words';
+
+  @override
+  String get noResults => 'No results';
+
+  @override
+  String planProgress(int p) {
+    return '$p% done';
+  }
+
+  @override
+  String get dayDone => 'Day done';
+
+  @override
+  String get myPlans => 'My plans';
+
+  @override
+  String get playChapter => 'Play chapter';
+
+  @override
+  String readCount(int read, int total) {
+    return '$read/$total read';
+  }
 }

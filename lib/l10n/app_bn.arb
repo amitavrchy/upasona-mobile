@@ -301,5 +301,67 @@
         "type": "int"
       }
     }
+  },
+  "chapters": "অধ্যায়",
+  "chapterN": "অধ্যায় {n}",
+  "versesCount": "{n}টি শ্লোক",
+  "plans": "পাঠ পরিকল্পনা",
+  "startPlan": "পরিকল্পনা শুরু",
+  "dayN": "দিন {n}",
+  "markDayDone": "আজকের পাঠ সম্পন্ন",
+  "leavePlan": "পরিকল্পনা ছাড়ুন",
+  "continueReading": "পড়া চালিয়ে যান",
+  "bookmarks": "বুকমার্ক",
+  "bookmark": "বুকমার্ক করুন",
+  "removeBookmark": "বুকমার্ক সরান",
+  "note": "টীকা",
+  "addNote": "টীকা লিখুন",
+  "wordMeanings": "শব্দার্থ",
+  "commentary": "ভাষ্য",
+  "search": "খুঁজুন",
+  "searchHint": "শ্লোক বা শব্দ খুঁজুন",
+  "noResults": "কিছু পাওয়া যায়নি",
+  "planProgress": "{p}% সম্পন্ন",
+  "dayDone": "দিন সম্পন্ন",
+  "myPlans": "আমার পরিকল্পনা",
+  "playChapter": "অধ্যায় শুনুন",
+  "readCount": "{read}/{total} পঠিত",
+  "@chapterN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@versesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@planProgress": {
+    "placeholders": {
+      "p": {
+        "type": "int"
+      }
+    }
+  },
+  "@readCount": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }
