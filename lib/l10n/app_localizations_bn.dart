@@ -1495,4 +1495,160 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get leaderboardYou => 'আপনি';
+
+  @override
+  String get kidsTitle => 'ছোটদের কোণ';
+
+  @override
+  String get kidsGate => 'বড়দের জিজ্ঞাসা করো';
+
+  @override
+  String get kidsGateHelp => 'চালিয়ে যেতে এর উত্তর দিন।';
+
+  @override
+  String get kidsPin => 'অভিভাবকের পিন';
+
+  @override
+  String get kidsSetPin => 'অভিভাবকের পিন ঠিক করুন';
+
+  @override
+  String get kidsMoral => 'শিক্ষা';
+
+  @override
+  String get kidsQuiz => 'ছোট্ট কুইজ';
+
+  @override
+  String kidsReadMinutes(int n) {
+    return '$n মিনিটের পাঠ';
+  }
+
+  @override
+  String kidsAge(int min, int max) {
+    return 'বয়স $min–$max';
+  }
+
+  @override
+  String get kidsSettings => 'অভিভাবকের সেটিংস';
+
+  @override
+  String get kidsChildAge => 'শিশুর বয়স';
+
+  @override
+  String get kidsDailyLimit => 'দৈনিক সীমা (মিনিট)';
+
+  @override
+  String get kidsSubtitle => 'শিশুদের জন্য জ্ঞান ও সাহসের গল্প';
+
+  @override
+  String get kidsParents => 'অভিভাবকদের জন্য';
+
+  @override
+  String get kidsAgeFilter => 'বয়স';
+
+  @override
+  String kidsAgeN(int n) {
+    return '$n বছর';
+  }
+
+  @override
+  String get kidsEmpty => 'এই বয়সের জন্য এখনও গল্প নেই।';
+
+  @override
+  String get kidsDone => 'শেষ';
+
+  @override
+  String get kidsContinue => 'চালিয়ে যাও';
+
+  @override
+  String get kidsListen => 'গল্পটি শোনো';
+
+  @override
+  String kidsPageOf(int n, int total) {
+    return 'পাতা $n / $total';
+  }
+
+  @override
+  String kidsScore(int n, int total) {
+    return '$totalটির মধ্যে $nটি ঠিক!';
+  }
+
+  @override
+  String get kidsMoreStories => 'আরও গল্প';
+
+  @override
+  String get kidsBackToStory => 'গল্পে ফিরে যাও';
+
+  @override
+  String get kidsCheck => 'উত্তর মিলিয়ে দেখো';
+
+  @override
+  String get kidsAnswer => 'উত্তর';
+
+  @override
+  String get kidsWrongAnswer => 'ঠিক হয়নি। এই নতুন প্রশ্নটি দেখুন।';
+
+  @override
+  String kidsWrongPin(int n) {
+    return 'ভুল পিন। আর $n বার চেষ্টা করা যাবে।';
+  }
+
+  @override
+  String get kidsPinLocked => 'অনেকবার ভুল পিন। কয়েক মিনিট পরে চেষ্টা করুন।';
+
+  @override
+  String get kidsKidMode => 'শিশু মোড';
+
+  @override
+  String get kidsKidModeHelp =>
+      'শিশু মোডে এই ডিভাইসে শুধু শিশুদের অংশ দেখা যায়। বের হতে অভিভাবকের অনুমতি লাগে।';
+
+  @override
+  String get kidsStartKidMode => 'শিশু মোড চালু করুন';
+
+  @override
+  String get kidsExitKidMode => 'শিশু মোড বন্ধ করুন';
+
+  @override
+  String get kidsSignInForSettings =>
+      'পিন, শিশুর বয়স ও দৈনিক সীমা ঠিক করতে সাইন ইন করুন।';
+
+  @override
+  String get kidsNoLimit => 'সীমা নেই';
+
+  @override
+  String get kidsPinSet => 'পিন সেট করা আছে। শুধু পিন দিয়েই অভিভাবক অংশ খোলে।';
+
+  @override
+  String get kidsPinHelp =>
+      'পিন না থাকলে একটি বড়দের অঙ্ক দিয়ে অভিভাবক অংশ খোলে।';
+
+  @override
+  String get kidsChangePin => 'নতুন পিন';
+
+  @override
+  String get kidsPinRule => '৪–৬ অঙ্ক';
+
+  @override
+  String get kidsRemovePin => 'পিন সরান';
+
+  @override
+  String get kidsPinWillClear => 'সংরক্ষণ করলে পিন সরে যাবে';
+
+  @override
+  String get kidsRemovePinConfirm =>
+      'অভিভাবক পিন সরাবেন? তার বদলে অঙ্কের প্রশ্ন ব্যবহার হবে।';
+
+  @override
+  String kidsTimeLeft(int n) {
+    return 'আজ আর $n মিনিট';
+  }
+
+  @override
+  String get kidsTimeUp => 'আজকের গল্পের সময় শেষ';
+
+  @override
+  String get kidsTimeUpHelp => 'কাল আবার এসো! বড়রা সীমা বদলাতে পারেন।';
+
+  @override
+  String get submit => 'জমা দিন';
 }

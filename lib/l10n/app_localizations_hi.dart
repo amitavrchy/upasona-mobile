@@ -1496,4 +1496,160 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get leaderboardYou => 'आप';
+
+  @override
+  String get kidsTitle => 'बच्चों का कोना';
+
+  @override
+  String get kidsGate => 'किसी बड़े से पूछें';
+
+  @override
+  String get kidsGateHelp => 'आगे बढ़ने के लिए इसका उत्तर दें।';
+
+  @override
+  String get kidsPin => 'अभिभावक पिन';
+
+  @override
+  String get kidsSetPin => 'अभिभावक पिन सेट करें';
+
+  @override
+  String get kidsMoral => 'सीख';
+
+  @override
+  String get kidsQuiz => 'छोटी-सी क्विज़';
+
+  @override
+  String kidsReadMinutes(int n) {
+    return '$n मिनट में पढ़ें';
+  }
+
+  @override
+  String kidsAge(int min, int max) {
+    return 'उम्र $min–$max';
+  }
+
+  @override
+  String get kidsSettings => 'अभिभावक सेटिंग';
+
+  @override
+  String get kidsChildAge => 'बच्चे की उम्र';
+
+  @override
+  String get kidsDailyLimit => 'रोज़ की सीमा (मिनट)';
+
+  @override
+  String get kidsSubtitle => 'बच्चों के लिए ज्ञान और साहस की कहानियाँ';
+
+  @override
+  String get kidsParents => 'अभिभावकों के लिए';
+
+  @override
+  String get kidsAgeFilter => 'आयु';
+
+  @override
+  String kidsAgeN(int n) {
+    return '$n वर्ष';
+  }
+
+  @override
+  String get kidsEmpty => 'इस आयु के लिए अभी कोई कहानी नहीं।';
+
+  @override
+  String get kidsDone => 'पूरी';
+
+  @override
+  String get kidsContinue => 'जारी रखें';
+
+  @override
+  String get kidsListen => 'कहानी सुनो';
+
+  @override
+  String kidsPageOf(int n, int total) {
+    return 'पृष्ठ $n / $total';
+  }
+
+  @override
+  String kidsScore(int n, int total) {
+    return '$total में से $n सही!';
+  }
+
+  @override
+  String get kidsMoreStories => 'और कहानियाँ';
+
+  @override
+  String get kidsBackToStory => 'कहानी पर लौटो';
+
+  @override
+  String get kidsCheck => 'उत्तर जाँचो';
+
+  @override
+  String get kidsAnswer => 'उत्तर';
+
+  @override
+  String get kidsWrongAnswer => 'सही नहीं है। यह नया प्रश्न देखें।';
+
+  @override
+  String kidsWrongPin(int n) {
+    return 'गलत पिन। $n प्रयास बचे हैं।';
+  }
+
+  @override
+  String get kidsPinLocked => 'बहुत बार गलत पिन। कुछ मिनट बाद कोशिश करें।';
+
+  @override
+  String get kidsKidMode => 'बाल मोड';
+
+  @override
+  String get kidsKidModeHelp =>
+      'बाल मोड में यह डिवाइस केवल बच्चों का कोना दिखाता है। बाहर निकलने के लिए अभिभावक की अनुमति चाहिए।';
+
+  @override
+  String get kidsStartKidMode => 'बाल मोड शुरू करें';
+
+  @override
+  String get kidsExitKidMode => 'बाल मोड बंद करें';
+
+  @override
+  String get kidsSignInForSettings =>
+      'पिन, बच्चे की आयु और दैनिक सीमा तय करने के लिए साइन इन करें।';
+
+  @override
+  String get kidsNoLimit => 'कोई सीमा नहीं';
+
+  @override
+  String get kidsPinSet => 'पिन सेट है। केवल पिन से अभिभावक क्षेत्र खुलता है।';
+
+  @override
+  String get kidsPinHelp =>
+      'पिन न हो तो एक बड़ों वाला सवाल अभिभावक क्षेत्र खोलता है।';
+
+  @override
+  String get kidsChangePin => 'नया पिन';
+
+  @override
+  String get kidsPinRule => '4–6 अंक';
+
+  @override
+  String get kidsRemovePin => 'पिन हटाएँ';
+
+  @override
+  String get kidsPinWillClear => 'सहेजने पर पिन हट जाएगा';
+
+  @override
+  String get kidsRemovePinConfirm =>
+      'अभिभावक पिन हटाएँ? इसके बदले गणित का प्रश्न इस्तेमाल होगा।';
+
+  @override
+  String kidsTimeLeft(int n) {
+    return 'आज $n मिनट बाकी';
+  }
+
+  @override
+  String get kidsTimeUp => 'आज कहानी का समय पूरा हुआ';
+
+  @override
+  String get kidsTimeUpHelp => 'कल फिर आना! बड़े सीमा बदल सकते हैं।';
+
+  @override
+  String get submit => 'भेजें';
 }

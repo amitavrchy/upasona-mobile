@@ -1497,4 +1497,162 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leaderboardYou => 'You';
+
+  @override
+  String get kidsTitle => 'Kids corner';
+
+  @override
+  String get kidsGate => 'Ask a grown-up';
+
+  @override
+  String get kidsGateHelp => 'Answer this to continue.';
+
+  @override
+  String get kidsPin => 'Parent PIN';
+
+  @override
+  String get kidsSetPin => 'Set a parent PIN';
+
+  @override
+  String get kidsMoral => 'The lesson';
+
+  @override
+  String get kidsQuiz => 'Little quiz';
+
+  @override
+  String kidsReadMinutes(int n) {
+    return '$n min read';
+  }
+
+  @override
+  String kidsAge(int min, int max) {
+    return 'Ages $min–$max';
+  }
+
+  @override
+  String get kidsSettings => 'Parent settings';
+
+  @override
+  String get kidsChildAge => 'Child’s age';
+
+  @override
+  String get kidsDailyLimit => 'Daily limit (minutes)';
+
+  @override
+  String get kidsSubtitle => 'Stories of wisdom and courage for children';
+
+  @override
+  String get kidsParents => 'For parents';
+
+  @override
+  String get kidsAgeFilter => 'Age';
+
+  @override
+  String kidsAgeN(int n) {
+    return 'Age $n';
+  }
+
+  @override
+  String get kidsEmpty => 'No stories for this age yet.';
+
+  @override
+  String get kidsDone => 'Done';
+
+  @override
+  String get kidsContinue => 'Continue';
+
+  @override
+  String get kidsListen => 'Listen to the story';
+
+  @override
+  String kidsPageOf(int n, int total) {
+    return 'Page $n of $total';
+  }
+
+  @override
+  String kidsScore(int n, int total) {
+    return '$n of $total right!';
+  }
+
+  @override
+  String get kidsMoreStories => 'More stories';
+
+  @override
+  String get kidsBackToStory => 'Back to the story';
+
+  @override
+  String get kidsCheck => 'Check my answers';
+
+  @override
+  String get kidsAnswer => 'Answer';
+
+  @override
+  String get kidsWrongAnswer => 'That is not right. Here is a new question.';
+
+  @override
+  String kidsWrongPin(int n) {
+    return 'Wrong PIN. $n tries left.';
+  }
+
+  @override
+  String get kidsPinLocked =>
+      'Too many wrong PINs. Try again in a few minutes.';
+
+  @override
+  String get kidsKidMode => 'Kid mode';
+
+  @override
+  String get kidsKidModeHelp =>
+      'In kid mode this device shows only the kids corner. Leaving it needs the parental gate.';
+
+  @override
+  String get kidsStartKidMode => 'Start kid mode';
+
+  @override
+  String get kidsExitKidMode => 'Leave kid mode';
+
+  @override
+  String get kidsSignInForSettings =>
+      'Sign in to set a PIN, the child’s age and a daily limit.';
+
+  @override
+  String get kidsNoLimit => 'No limit';
+
+  @override
+  String get kidsPinSet => 'A PIN is set. Only the PIN opens the parent area.';
+
+  @override
+  String get kidsPinHelp =>
+      'Without a PIN, a grown-up sum opens the parent area.';
+
+  @override
+  String get kidsChangePin => 'New PIN';
+
+  @override
+  String get kidsPinRule => '4–6 digits';
+
+  @override
+  String get kidsRemovePin => 'Remove PIN';
+
+  @override
+  String get kidsPinWillClear => 'PIN will be removed when you save';
+
+  @override
+  String get kidsRemovePinConfirm =>
+      'Remove the parent PIN? The arithmetic question will be used instead.';
+
+  @override
+  String kidsTimeLeft(int n) {
+    return '$n min left today';
+  }
+
+  @override
+  String get kidsTimeUp => 'Story time is over for today';
+
+  @override
+  String get kidsTimeUpHelp =>
+      'Come back tomorrow! A grown-up can change the limit.';
+
+  @override
+  String get submit => 'Submit';
 }

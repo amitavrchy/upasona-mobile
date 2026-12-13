@@ -872,5 +872,109 @@
   "leaderboardSanskrit": "সংস্কৃত",
   "leaderboardWeek": "এই সপ্তাহ",
   "leaderboardAll": "সর্বকালের",
-  "leaderboardYou": "আপনি"
+  "leaderboardYou": "আপনি",
+  "kidsTitle": "ছোটদের কোণ",
+  "kidsGate": "বড়দের জিজ্ঞাসা করো",
+  "kidsGateHelp": "চালিয়ে যেতে এর উত্তর দিন।",
+  "kidsPin": "অভিভাবকের পিন",
+  "kidsSetPin": "অভিভাবকের পিন ঠিক করুন",
+  "kidsMoral": "শিক্ষা",
+  "kidsQuiz": "ছোট্ট কুইজ",
+  "kidsReadMinutes": "{n} মিনিটের পাঠ",
+  "@kidsReadMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsAge": "বয়স {min}–{max}",
+  "@kidsAge": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsSettings": "অভিভাবকের সেটিংস",
+  "kidsChildAge": "শিশুর বয়স",
+  "kidsDailyLimit": "দৈনিক সীমা (মিনিট)",
+  "kidsSubtitle": "শিশুদের জন্য জ্ঞান ও সাহসের গল্প",
+  "kidsParents": "অভিভাবকদের জন্য",
+  "kidsAgeFilter": "বয়স",
+  "kidsAgeN": "{n} বছর",
+  "@kidsAgeN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsEmpty": "এই বয়সের জন্য এখনও গল্প নেই।",
+  "kidsDone": "শেষ",
+  "kidsContinue": "চালিয়ে যাও",
+  "kidsListen": "গল্পটি শোনো",
+  "kidsPageOf": "পাতা {n} / {total}",
+  "@kidsPageOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsScore": "{total}টির মধ্যে {n}টি ঠিক!",
+  "@kidsScore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsMoreStories": "আরও গল্প",
+  "kidsBackToStory": "গল্পে ফিরে যাও",
+  "kidsCheck": "উত্তর মিলিয়ে দেখো",
+  "kidsAnswer": "উত্তর",
+  "kidsWrongAnswer": "ঠিক হয়নি। এই নতুন প্রশ্নটি দেখুন।",
+  "kidsWrongPin": "ভুল পিন। আর {n} বার চেষ্টা করা যাবে।",
+  "@kidsWrongPin": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsPinLocked": "অনেকবার ভুল পিন। কয়েক মিনিট পরে চেষ্টা করুন।",
+  "kidsKidMode": "শিশু মোড",
+  "kidsKidModeHelp": "শিশু মোডে এই ডিভাইসে শুধু শিশুদের অংশ দেখা যায়। বের হতে অভিভাবকের অনুমতি লাগে।",
+  "kidsStartKidMode": "শিশু মোড চালু করুন",
+  "kidsExitKidMode": "শিশু মোড বন্ধ করুন",
+  "kidsSignInForSettings": "পিন, শিশুর বয়স ও দৈনিক সীমা ঠিক করতে সাইন ইন করুন।",
+  "kidsNoLimit": "সীমা নেই",
+  "kidsPinSet": "পিন সেট করা আছে। শুধু পিন দিয়েই অভিভাবক অংশ খোলে।",
+  "kidsPinHelp": "পিন না থাকলে একটি বড়দের অঙ্ক দিয়ে অভিভাবক অংশ খোলে।",
+  "kidsChangePin": "নতুন পিন",
+  "kidsPinRule": "৪–৬ অঙ্ক",
+  "kidsRemovePin": "পিন সরান",
+  "kidsPinWillClear": "সংরক্ষণ করলে পিন সরে যাবে",
+  "kidsRemovePinConfirm": "অভিভাবক পিন সরাবেন? তার বদলে অঙ্কের প্রশ্ন ব্যবহার হবে।",
+  "kidsTimeLeft": "আজ আর {n} মিনিট",
+  "@kidsTimeLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kidsTimeUp": "আজকের গল্পের সময় শেষ",
+  "kidsTimeUpHelp": "কাল আবার এসো! বড়রা সীমা বদলাতে পারেন।",
+  "submit": "জমা দিন"
 }

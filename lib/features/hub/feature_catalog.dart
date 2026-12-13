@@ -24,7 +24,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.local_library, (l) => l.featLibrary, route: '/library'),
     FeatureEntry(Icons.quiz, (l) => l.featQuiz, route: '/quiz'),
     FeatureEntry(Icons.forum_outlined, (l) => l.featChatbot, route: '/chat'),
-    FeatureEntry(Icons.child_care, (l) => l.featKids),
+    FeatureEntry(Icons.child_care, (l) => l.featKids, route: '/kids'),
   ];
   static final listen = [
     FeatureEntry(Icons.music_note, (l) => l.featBhajan, route: '/bhajan'),

@@ -11,6 +11,8 @@ import '../features/bhajan/bhajan_screens.dart';
 import '../features/chat/chat_screens.dart';
 import '../features/daily/daily.dart';
 import '../features/hub/feature_catalog.dart';
+import '../features/kids/kids_data.dart';
+import '../features/kids/kids_screens.dart';
 import '../features/library/library_screens.dart';
 import '../features/names/names_screens.dart';
 import '../features/panjika/panjika_screens.dart';
@@ -46,8 +48,10 @@ abstract final class Routes {
 }
 
 /// Pure redirect rules (unit-tested).
-String? redirectFor(String location, {required bool onboarded, required AuthState auth}) {
+String? redirectFor(String location, {required bool onboarded, required AuthState auth, bool kidMode = false}) {
   if (!onboarded) return location == Routes.onboarding ? null : Routes.onboarding;
+  // Kid mode keeps the device in the kids corner (the parents page inside it can leave).
+  if (kidMode && !location.startsWith('/kids') && location != Routes.player) return '/kids';
   if (location == Routes.onboarding) return Routes.today;
   if (location == Routes.signIn && auth is SignedIn) return Routes.today;
   return null;
@@ -59,12 +63,13 @@ final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(settingsProvider.select((s) => s.onboarded), (_, _) => refresh.value++);
   ref.listen(authProvider, (_, _) => refresh.value++);
+  ref.listen(kidModeProvider, (_, _) => refresh.value++);
   GoRoute tab(String path, Widget Function(BuildContext) b) => GoRoute(path: path, builder: (c, _) => b(c));
   final router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.today,
     refreshListenable: refresh,
-    redirect: (context, state) => redirectFor(state.matchedLocation, onboarded: ref.read(settingsProvider).onboarded, auth: ref.read(authProvider)),
+    redirect: (context, state) => redirectFor(state.matchedLocation, onboarded: ref.read(settingsProvider).onboarded, auth: ref.read(authProvider), kidMode: ref.read(kidModeProvider)),
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -124,6 +129,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/kids', builder: (_, _) => const KidsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/kids/story/:id', builder: (_, s) => KidsStoryScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/kids/parents', builder: (_, _) => const KidsParentsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/quiz', builder: (_, _) => const QuizHomeScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/quiz/play/:id', builder: (_, s) => QuizPlayScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/quiz/history', builder: (_, _) => const QuizHistoryScreen()),

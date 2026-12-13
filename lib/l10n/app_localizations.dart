@@ -2802,6 +2802,282 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আপনি'**
   String get leaderboardYou;
+
+  /// No description provided for @kidsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছোটদের কোণ'**
+  String get kidsTitle;
+
+  /// No description provided for @kidsGate.
+  ///
+  /// In bn, this message translates to:
+  /// **'বড়দের জিজ্ঞাসা করো'**
+  String get kidsGate;
+
+  /// No description provided for @kidsGateHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'চালিয়ে যেতে এর উত্তর দিন।'**
+  String get kidsGateHelp;
+
+  /// No description provided for @kidsPin.
+  ///
+  /// In bn, this message translates to:
+  /// **'অভিভাবকের পিন'**
+  String get kidsPin;
+
+  /// No description provided for @kidsSetPin.
+  ///
+  /// In bn, this message translates to:
+  /// **'অভিভাবকের পিন ঠিক করুন'**
+  String get kidsSetPin;
+
+  /// No description provided for @kidsMoral.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিক্ষা'**
+  String get kidsMoral;
+
+  /// No description provided for @kidsQuiz.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছোট্ট কুইজ'**
+  String get kidsQuiz;
+
+  /// No description provided for @kidsReadMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিটের পাঠ'**
+  String kidsReadMinutes(int n);
+
+  /// No description provided for @kidsAge.
+  ///
+  /// In bn, this message translates to:
+  /// **'বয়স {min}–{max}'**
+  String kidsAge(int min, int max);
+
+  /// No description provided for @kidsSettings.
+  ///
+  /// In bn, this message translates to:
+  /// **'অভিভাবকের সেটিংস'**
+  String get kidsSettings;
+
+  /// No description provided for @kidsChildAge.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশুর বয়স'**
+  String get kidsChildAge;
+
+  /// No description provided for @kidsDailyLimit.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈনিক সীমা (মিনিট)'**
+  String get kidsDailyLimit;
+
+  /// No description provided for @kidsSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশুদের জন্য জ্ঞান ও সাহসের গল্প'**
+  String get kidsSubtitle;
+
+  /// No description provided for @kidsParents.
+  ///
+  /// In bn, this message translates to:
+  /// **'অভিভাবকদের জন্য'**
+  String get kidsParents;
+
+  /// No description provided for @kidsAgeFilter.
+  ///
+  /// In bn, this message translates to:
+  /// **'বয়স'**
+  String get kidsAgeFilter;
+
+  /// No description provided for @kidsAgeN.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} বছর'**
+  String kidsAgeN(int n);
+
+  /// No description provided for @kidsEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই বয়সের জন্য এখনও গল্প নেই।'**
+  String get kidsEmpty;
+
+  /// No description provided for @kidsDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ'**
+  String get kidsDone;
+
+  /// No description provided for @kidsContinue.
+  ///
+  /// In bn, this message translates to:
+  /// **'চালিয়ে যাও'**
+  String get kidsContinue;
+
+  /// No description provided for @kidsListen.
+  ///
+  /// In bn, this message translates to:
+  /// **'গল্পটি শোনো'**
+  String get kidsListen;
+
+  /// No description provided for @kidsPageOf.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাতা {n} / {total}'**
+  String kidsPageOf(int n, int total);
+
+  /// No description provided for @kidsScore.
+  ///
+  /// In bn, this message translates to:
+  /// **'{total}টির মধ্যে {n}টি ঠিক!'**
+  String kidsScore(int n, int total);
+
+  /// No description provided for @kidsMoreStories.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও গল্প'**
+  String get kidsMoreStories;
+
+  /// No description provided for @kidsBackToStory.
+  ///
+  /// In bn, this message translates to:
+  /// **'গল্পে ফিরে যাও'**
+  String get kidsBackToStory;
+
+  /// No description provided for @kidsCheck.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর মিলিয়ে দেখো'**
+  String get kidsCheck;
+
+  /// No description provided for @kidsAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর'**
+  String get kidsAnswer;
+
+  /// No description provided for @kidsWrongAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিক হয়নি। এই নতুন প্রশ্নটি দেখুন।'**
+  String get kidsWrongAnswer;
+
+  /// No description provided for @kidsWrongPin.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভুল পিন। আর {n} বার চেষ্টা করা যাবে।'**
+  String kidsWrongPin(int n);
+
+  /// No description provided for @kidsPinLocked.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনেকবার ভুল পিন। কয়েক মিনিট পরে চেষ্টা করুন।'**
+  String get kidsPinLocked;
+
+  /// No description provided for @kidsKidMode.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশু মোড'**
+  String get kidsKidMode;
+
+  /// No description provided for @kidsKidModeHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশু মোডে এই ডিভাইসে শুধু শিশুদের অংশ দেখা যায়। বের হতে অভিভাবকের অনুমতি লাগে।'**
+  String get kidsKidModeHelp;
+
+  /// No description provided for @kidsStartKidMode.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশু মোড চালু করুন'**
+  String get kidsStartKidMode;
+
+  /// No description provided for @kidsExitKidMode.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিশু মোড বন্ধ করুন'**
+  String get kidsExitKidMode;
+
+  /// No description provided for @kidsSignInForSettings.
+  ///
+  /// In bn, this message translates to:
+  /// **'পিন, শিশুর বয়স ও দৈনিক সীমা ঠিক করতে সাইন ইন করুন।'**
+  String get kidsSignInForSettings;
+
+  /// No description provided for @kidsNoLimit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সীমা নেই'**
+  String get kidsNoLimit;
+
+  /// No description provided for @kidsPinSet.
+  ///
+  /// In bn, this message translates to:
+  /// **'পিন সেট করা আছে। শুধু পিন দিয়েই অভিভাবক অংশ খোলে।'**
+  String get kidsPinSet;
+
+  /// No description provided for @kidsPinHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'পিন না থাকলে একটি বড়দের অঙ্ক দিয়ে অভিভাবক অংশ খোলে।'**
+  String get kidsPinHelp;
+
+  /// No description provided for @kidsChangePin.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন পিন'**
+  String get kidsChangePin;
+
+  /// No description provided for @kidsPinRule.
+  ///
+  /// In bn, this message translates to:
+  /// **'৪–৬ অঙ্ক'**
+  String get kidsPinRule;
+
+  /// No description provided for @kidsRemovePin.
+  ///
+  /// In bn, this message translates to:
+  /// **'পিন সরান'**
+  String get kidsRemovePin;
+
+  /// No description provided for @kidsPinWillClear.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংরক্ষণ করলে পিন সরে যাবে'**
+  String get kidsPinWillClear;
+
+  /// No description provided for @kidsRemovePinConfirm.
+  ///
+  /// In bn, this message translates to:
+  /// **'অভিভাবক পিন সরাবেন? তার বদলে অঙ্কের প্রশ্ন ব্যবহার হবে।'**
+  String get kidsRemovePinConfirm;
+
+  /// No description provided for @kidsTimeLeft.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ আর {n} মিনিট'**
+  String kidsTimeLeft(int n);
+
+  /// No description provided for @kidsTimeUp.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের গল্পের সময় শেষ'**
+  String get kidsTimeUp;
+
+  /// No description provided for @kidsTimeUpHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাল আবার এসো! বড়রা সীমা বদলাতে পারেন।'**
+  String get kidsTimeUpHelp;
+
+  /// No description provided for @submit.
+  ///
+  /// In bn, this message translates to:
+  /// **'জমা দিন'**
+  String get submit;
 }
 
 class _AppLocalizationsDelegate
