@@ -35,7 +35,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.badge_outlined, (l) => l.featNames, route: '/names'),
   ];
   static final community = [
-    FeatureEntry(Icons.temple_hindu, (l) => l.featTemples),
+    FeatureEntry(Icons.temple_hindu, (l) => l.featTemples, route: '/temples'),
     FeatureEntry(Icons.person_outline, (l) => l.featPandits),
     FeatureEntry(Icons.event, (l) => l.featEvents),
     FeatureEntry(Icons.volunteer_activism, (l) => l.featDonations),

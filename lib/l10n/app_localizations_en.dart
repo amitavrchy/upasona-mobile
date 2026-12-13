@@ -1655,4 +1655,623 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get submit => 'Submit';
+
+  @override
+  String get templesTitle => 'Temples';
+
+  @override
+  String get templesNearMe => 'Near me';
+
+  @override
+  String get templesMap => 'Map';
+
+  @override
+  String get templesList => 'List';
+
+  @override
+  String get templesArati => 'Arati times';
+
+  @override
+  String get templesContact => 'Contact';
+
+  @override
+  String get templesDirections => 'Directions';
+
+  @override
+  String get templesVerified => 'Verified';
+
+  @override
+  String get templesSubmit => 'Add a temple';
+
+  @override
+  String get templesSubmitHelp =>
+      'A moderator checks every submission before it appears.';
+
+  @override
+  String get templesSubmitted =>
+      'Thank you. Your submission is waiting for review.';
+
+  @override
+  String get templesAddress => 'Address';
+
+  @override
+  String get templesCity => 'City';
+
+  @override
+  String get templesCountry => 'Country (2-letter code)';
+
+  @override
+  String get templesPickOnMap => 'Tap the map to set the location.';
+
+  @override
+  String get templesLocationDenied =>
+      'Location is off. Showing all temples instead.';
+
+  @override
+  String get templesSubtitle => 'Find temples near you or anywhere';
+
+  @override
+  String get templesView => 'View';
+
+  @override
+  String get templesSearch => 'Search by name or city';
+
+  @override
+  String get templesEmpty => 'No temples found.';
+
+  @override
+  String get templesCenterOnMe => 'Center on me';
+
+  @override
+  String templesInView(int n) {
+    return '$n temples in view';
+  }
+
+  @override
+  String get templesListInView => 'List the temples in view';
+
+  @override
+  String get templesMapFailed =>
+      'The map could not load. Use the list instead.';
+
+  @override
+  String get templesNearHelp =>
+      'Share your location to see temples around you. It is used only for this search.';
+
+  @override
+  String get templesUseLocation => 'Use my location';
+
+  @override
+  String get templesRadius => 'Within';
+
+  @override
+  String templesNoneNear(int n) {
+    return 'No temples within $n km.';
+  }
+
+  @override
+  String get templesUnverified => 'Not yet verified';
+
+  @override
+  String get templesSuggestEdit => 'Suggest a correction';
+
+  @override
+  String get templesName => 'Temple name';
+
+  @override
+  String get templesPhone => 'Phone';
+
+  @override
+  String get templesWebsite => 'Website';
+
+  @override
+  String get templesAratiName => 'Name (e.g. Sandhya arati)';
+
+  @override
+  String get templesAddArati => 'Add arati time';
+
+  @override
+  String get templesNote => 'Note for the moderator';
+
+  @override
+  String get templesNoLocation => 'No location yet';
+
+  @override
+  String get templesMySubmissions => 'My submissions';
+
+  @override
+  String get templesStatusPending => 'Pending';
+
+  @override
+  String get templesStatusApproved => 'Approved';
+
+  @override
+  String get templesStatusRejected => 'Not accepted';
+
+  @override
+  String get panditsTitle => 'Pandits';
+
+  @override
+  String get panditsBook => 'Request a booking';
+
+  @override
+  String get panditsService => 'Service';
+
+  @override
+  String get panditsDate => 'Date';
+
+  @override
+  String get panditsTime => 'Time';
+
+  @override
+  String get panditsMode => 'Mode';
+
+  @override
+  String get panditsInPerson => 'In person';
+
+  @override
+  String get panditsOnline => 'Online';
+
+  @override
+  String get panditsAddress => 'Address';
+
+  @override
+  String get panditsNotes => 'Notes';
+
+  @override
+  String get panditsPhone => 'Contact phone';
+
+  @override
+  String get panditsRequested =>
+      'Request sent. You will be notified when the pandit replies.';
+
+  @override
+  String get panditsMyBookings => 'My bookings';
+
+  @override
+  String get panditsStatusRequested => 'Requested';
+
+  @override
+  String get panditsStatusAccepted => 'Accepted';
+
+  @override
+  String get panditsStatusDeclined => 'Declined';
+
+  @override
+  String get panditsStatusCancelled => 'Cancelled';
+
+  @override
+  String get panditsStatusCompleted => 'Completed';
+
+  @override
+  String get panditsReview => 'Leave a review';
+
+  @override
+  String get panditsRating => 'Rating';
+
+  @override
+  String get panditsNoSlots => 'No free times on this day.';
+
+  @override
+  String get panditsDashboard => 'My pandit requests';
+
+  @override
+  String get panditsAccept => 'Accept';
+
+  @override
+  String get panditsDecline => 'Decline';
+
+  @override
+  String get panditsComplete => 'Mark completed';
+
+  @override
+  String get panditsSubtitle => 'Find and book a pandit';
+
+  @override
+  String get panditsSearch => 'Search by name or service';
+
+  @override
+  String get panditsEmpty => 'No pandits found.';
+
+  @override
+  String get panditsServices => 'Services';
+
+  @override
+  String get panditsHours => 'Hours';
+
+  @override
+  String panditsMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get panditsReviews => 'Reviews';
+
+  @override
+  String get panditsNoReviews => 'No reviews yet';
+
+  @override
+  String get panditsNotAccepting => 'This pandit is not taking bookings now.';
+
+  @override
+  String get panditsSignInToBook => 'Sign in to request a booking.';
+
+  @override
+  String get panditsNoBookings => 'No bookings yet.';
+
+  @override
+  String get panditsCancelConfirm => 'Cancel this booking?';
+
+  @override
+  String get panditsComment => 'Comment (optional)';
+
+  @override
+  String get panditsReviewed => 'Thanks for your review.';
+
+  @override
+  String get panditsAccepting => 'Accepting new bookings';
+
+  @override
+  String get donateTitle => 'Donations';
+
+  @override
+  String donateRaised(String raised, String goal) {
+    return '$raised raised of $goal';
+  }
+
+  @override
+  String donateDonors(int n) {
+    return '$n donors';
+  }
+
+  @override
+  String get donateAmount => 'Amount';
+
+  @override
+  String get donateCurrency => 'Currency';
+
+  @override
+  String get donateGateway => 'Pay with';
+
+  @override
+  String get donateAnonymous => 'Donate anonymously';
+
+  @override
+  String get donateMessage => 'Message';
+
+  @override
+  String get donateName => 'Name on receipt';
+
+  @override
+  String get donateGive => 'Donate';
+
+  @override
+  String get donateNoGateway =>
+      'Online payment is not set up for this campaign yet.';
+
+  @override
+  String get donateBeneficiary => 'Beneficiary';
+
+  @override
+  String get donateStatusPending => 'Waiting for the payment to be confirmed…';
+
+  @override
+  String get donateStatusPaid => 'Thank you. Your donation was received.';
+
+  @override
+  String get donateStatusFailed =>
+      'The payment did not go through. You were not charged.';
+
+  @override
+  String get donateStatusCancelled => 'The payment was cancelled.';
+
+  @override
+  String get donateReceipt => 'Download receipt';
+
+  @override
+  String get donateMine => 'My donations';
+
+  @override
+  String get donateSubtitle => 'Give to temples and seva projects';
+
+  @override
+  String get donateEmpty => 'No open campaigns right now.';
+
+  @override
+  String donateEndsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get donateClosed => 'This campaign is closed.';
+
+  @override
+  String get donateRecent => 'Recent donors';
+
+  @override
+  String get donateAnonymousDonor => 'Anonymous donor';
+
+  @override
+  String get donateCustom => 'Other amount';
+
+  @override
+  String donateMinimum(String amount) {
+    return 'Minimum $amount';
+  }
+
+  @override
+  String get donateEmail => 'Email';
+
+  @override
+  String get donateGuestHelp =>
+      'Give an email or phone so we can send the receipt.';
+
+  @override
+  String get donateRedirecting => 'Opening the payment page…';
+
+  @override
+  String get donateCheck => 'Check again';
+
+  @override
+  String get donateNoDonations => 'No donations yet.';
+
+  @override
+  String get donateStatusRefunded => 'This donation was refunded.';
+
+  @override
+  String get donateStatePending => 'Pending';
+
+  @override
+  String get donateStateSucceeded => 'Paid';
+
+  @override
+  String get donateStateFailed => 'Failed';
+
+  @override
+  String get donateStateCancelled => 'Cancelled';
+
+  @override
+  String get donateStateRefunded => 'Refunded';
+
+  @override
+  String get eventsTitle => 'Events';
+
+  @override
+  String get eventsGoing => 'Going';
+
+  @override
+  String get eventsInterested => 'Interested';
+
+  @override
+  String get eventsNotGoing => 'Not going';
+
+  @override
+  String eventsSeatsLeft(int n) {
+    return '$n seats left';
+  }
+
+  @override
+  String get eventsFull => 'Full: you will join the waitlist';
+
+  @override
+  String get eventsCalendar => 'Add to calendar';
+
+  @override
+  String get eventsOnline => 'Join online';
+
+  @override
+  String get eventsCancelled => 'Cancelled';
+
+  @override
+  String get eventsMine => 'My events';
+
+  @override
+  String get eventsGuests => 'Guests';
+
+  @override
+  String get eventsSubtitle => 'Satsang, kirtan and festivals';
+
+  @override
+  String get eventsEmpty => 'No upcoming events.';
+
+  @override
+  String get eventsKindLabel => 'Type';
+
+  @override
+  String get eventsKindSatsang => 'Satsang';
+
+  @override
+  String get eventsKindKirtan => 'Kirtan';
+
+  @override
+  String get eventsKindFestival => 'Festival';
+
+  @override
+  String get eventsKindClass => 'Class';
+
+  @override
+  String get eventsKindSeva => 'Seva';
+
+  @override
+  String get eventsKindRetreat => 'Retreat';
+
+  @override
+  String get eventsKindOther => 'Other';
+
+  @override
+  String get eventsOnlineEvent => 'Online';
+
+  @override
+  String eventsGoingCount(int n) {
+    return '$n going';
+  }
+
+  @override
+  String eventsInterestedCount(int n) {
+    return '$n interested';
+  }
+
+  @override
+  String get eventsFullShort => 'Full';
+
+  @override
+  String get eventsWhen => 'When';
+
+  @override
+  String get eventsWhere => 'Where';
+
+  @override
+  String get eventsOrganizer => 'Organizer';
+
+  @override
+  String get eventsRsvp => 'Will you attend?';
+
+  @override
+  String get eventsOnWaitlist => 'You are on the waitlist.';
+
+  @override
+  String get eventsReminder => 'Reminder';
+
+  @override
+  String eventsReminderMinutes(int n) {
+    return '$n minutes before';
+  }
+
+  @override
+  String eventsReminderHours(int n) {
+    return '$n hours before';
+  }
+
+  @override
+  String get eventsReminderDay => '1 day before';
+
+  @override
+  String get eventsSignInToRsvp => 'Sign in to RSVP.';
+
+  @override
+  String get eventsEnded => 'This event has ended.';
+
+  @override
+  String get eventsNoMine => 'You have not responded to any events.';
+
+  @override
+  String get forumTitle => 'Community forum';
+
+  @override
+  String get forumNewPost => 'Ask the community';
+
+  @override
+  String get forumPostTitle => 'Title';
+
+  @override
+  String get forumPostBody => 'Details';
+
+  @override
+  String get forumCategory => 'Category';
+
+  @override
+  String get forumTags => 'Tags (comma separated)';
+
+  @override
+  String forumAnswers(int n) {
+    return '$n answers';
+  }
+
+  @override
+  String get forumAnswer => 'Your answer';
+
+  @override
+  String get forumPostAnswer => 'Post answer';
+
+  @override
+  String get forumAccept => 'Accept answer';
+
+  @override
+  String get forumAccepted => 'Accepted answer';
+
+  @override
+  String get forumReport => 'Report';
+
+  @override
+  String get forumReportReason => 'Reason';
+
+  @override
+  String get forumReported => 'Reported. Thank you.';
+
+  @override
+  String get forumHeld => 'Your post is waiting for a moderator.';
+
+  @override
+  String get forumSortActive => 'Active';
+
+  @override
+  String get forumSortNew => 'New';
+
+  @override
+  String get forumSortTop => 'Top';
+
+  @override
+  String get forumSortUnanswered => 'Unanswered';
+
+  @override
+  String get forumReasonSpam => 'Spam';
+
+  @override
+  String get forumReasonHate => 'Hate';
+
+  @override
+  String get forumReasonHarassment => 'Harassment';
+
+  @override
+  String get forumReasonOffTopic => 'Off topic';
+
+  @override
+  String get forumReasonMisinformation => 'Misinformation';
+
+  @override
+  String get forumReasonOther => 'Other';
+
+  @override
+  String get forumLocked => 'This thread is locked.';
+
+  @override
+  String get forumSubtitle => 'Ask questions and share experience';
+
+  @override
+  String get forumSearch => 'Search discussions';
+
+  @override
+  String get forumSortLabel => 'Sort';
+
+  @override
+  String get forumEmpty => 'No discussions here yet.';
+
+  @override
+  String get forumGuidelines => 'Be respectful. Do not share personal details.';
+
+  @override
+  String get forumUpvote => 'Upvote';
+
+  @override
+  String get forumDownvote => 'Downvote';
+
+  @override
+  String forumScore(int n) {
+    return 'Score $n';
+  }
+
+  @override
+  String get forumEdited => 'edited';
+
+  @override
+  String get forumDeleteConfirm => 'Delete this?';
+
+  @override
+  String get forumNoAnswers => 'No answers yet. Be the first to answer.';
+
+  @override
+  String get forumPending => 'Waiting for review';
+
+  @override
+  String get forumSignInToAnswer => 'Sign in to answer.';
 }

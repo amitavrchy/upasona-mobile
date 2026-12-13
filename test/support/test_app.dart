@@ -14,6 +14,7 @@ import 'package:upasona/core/permissions/notification_permission.dart';
 import 'package:upasona/core/settings/settings.dart';
 import 'package:upasona/data/api_client.dart';
 import 'package:upasona/data/local/local_store.dart';
+import 'package:upasona/core/location/location.dart';
 import 'package:upasona/data/providers.dart';
 import 'package:upasona/data/sync/sync_providers.dart';
 import 'package:upasona/data/token_store.dart';
@@ -76,6 +77,7 @@ Future<TestApp> pumpApp(
     notificationPermissionsProvider.overrideWithValue(FakePerms()),
     localNotificationsProvider.overrideWithValue(MemoryLocalNotifications()),
     pushMessagingProvider.overrideWithValue(FakePush(ok: false)),
+    deviceLocationProvider.overrideWithValue(FakeLocation()),
     audioHandlerProvider.overrideWithValue(UpasonaAudioHandler(engine)),
     ...overrides,
   ]);

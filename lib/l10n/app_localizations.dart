@@ -3078,6 +3078,1170 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'জমা দিন'**
   String get submit;
+
+  /// No description provided for @templesTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্দির'**
+  String get templesTitle;
+
+  /// No description provided for @templesNearMe.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার কাছে'**
+  String get templesNearMe;
+
+  /// No description provided for @templesMap.
+  ///
+  /// In bn, this message translates to:
+  /// **'মানচিত্র'**
+  String get templesMap;
+
+  /// No description provided for @templesList.
+  ///
+  /// In bn, this message translates to:
+  /// **'তালিকা'**
+  String get templesList;
+
+  /// No description provided for @templesArati.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরতির সময়'**
+  String get templesArati;
+
+  /// No description provided for @templesContact.
+  ///
+  /// In bn, this message translates to:
+  /// **'যোগাযোগ'**
+  String get templesContact;
+
+  /// No description provided for @templesDirections.
+  ///
+  /// In bn, this message translates to:
+  /// **'পথনির্দেশ'**
+  String get templesDirections;
+
+  /// No description provided for @templesVerified.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইকৃত'**
+  String get templesVerified;
+
+  /// No description provided for @templesSubmit.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্দির যোগ করুন'**
+  String get templesSubmit;
+
+  /// No description provided for @templesSubmitHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিটি জমা একজন মডারেটর যাচাই করার পর দেখা যায়।'**
+  String get templesSubmitHelp;
+
+  /// No description provided for @templesSubmitted.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধন্যবাদ। আপনার জমা পর্যালোচনার অপেক্ষায়।'**
+  String get templesSubmitted;
+
+  /// No description provided for @templesAddress.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিকানা'**
+  String get templesAddress;
+
+  /// No description provided for @templesCity.
+  ///
+  /// In bn, this message translates to:
+  /// **'শহর'**
+  String get templesCity;
+
+  /// No description provided for @templesCountry.
+  ///
+  /// In bn, this message translates to:
+  /// **'দেশ (২ অক্ষরের কোড)'**
+  String get templesCountry;
+
+  /// No description provided for @templesPickOnMap.
+  ///
+  /// In bn, this message translates to:
+  /// **'অবস্থান ঠিক করতে মানচিত্রে ট্যাপ করুন।'**
+  String get templesPickOnMap;
+
+  /// No description provided for @templesLocationDenied.
+  ///
+  /// In bn, this message translates to:
+  /// **'অবস্থান বন্ধ। সব মন্দির দেখানো হচ্ছে।'**
+  String get templesLocationDenied;
+
+  /// No description provided for @templesSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাছের বা যেকোনো জায়গার মন্দির খুঁজুন'**
+  String get templesSubtitle;
+
+  /// No description provided for @templesView.
+  ///
+  /// In bn, this message translates to:
+  /// **'দেখার ধরন'**
+  String get templesView;
+
+  /// No description provided for @templesSearch.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম বা শহর দিয়ে খুঁজুন'**
+  String get templesSearch;
+
+  /// No description provided for @templesEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো মন্দির পাওয়া যায়নি।'**
+  String get templesEmpty;
+
+  /// No description provided for @templesCenterOnMe.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার অবস্থানে নিন'**
+  String get templesCenterOnMe;
+
+  /// No description provided for @templesInView.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৃশ্যে {n}টি মন্দির'**
+  String templesInView(int n);
+
+  /// No description provided for @templesListInView.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৃশ্যের মন্দিরগুলোর তালিকা'**
+  String get templesListInView;
+
+  /// No description provided for @templesMapFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'মানচিত্র লোড হয়নি। তালিকা ব্যবহার করুন।'**
+  String get templesMapFailed;
+
+  /// No description provided for @templesNearHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'আশপাশের মন্দির দেখতে অবস্থান দিন। শুধু এই খোঁজার জন্য ব্যবহার হবে।'**
+  String get templesNearHelp;
+
+  /// No description provided for @templesUseLocation.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার অবস্থান ব্যবহার করুন'**
+  String get templesUseLocation;
+
+  /// No description provided for @templesRadius.
+  ///
+  /// In bn, this message translates to:
+  /// **'দূরত্ব'**
+  String get templesRadius;
+
+  /// No description provided for @templesNoneNear.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} কিমির মধ্যে কোনো মন্দির নেই।'**
+  String templesNoneNear(int n);
+
+  /// No description provided for @templesUnverified.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও যাচাই হয়নি'**
+  String get templesUnverified;
+
+  /// No description provided for @templesSuggestEdit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংশোধনের প্রস্তাব দিন'**
+  String get templesSuggestEdit;
+
+  /// No description provided for @templesName.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্দিরের নাম'**
+  String get templesName;
+
+  /// No description provided for @templesPhone.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোন'**
+  String get templesPhone;
+
+  /// No description provided for @templesWebsite.
+  ///
+  /// In bn, this message translates to:
+  /// **'ওয়েবসাইট'**
+  String get templesWebsite;
+
+  /// No description provided for @templesAratiName.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম (যেমন সন্ধ্যা আরতি)'**
+  String get templesAratiName;
+
+  /// No description provided for @templesAddArati.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরতির সময় যোগ করুন'**
+  String get templesAddArati;
+
+  /// No description provided for @templesNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'মডারেটরের জন্য নোট'**
+  String get templesNote;
+
+  /// No description provided for @templesNoLocation.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও অবস্থান নেই'**
+  String get templesNoLocation;
+
+  /// No description provided for @templesMySubmissions.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার জমা'**
+  String get templesMySubmissions;
+
+  /// No description provided for @templesStatusPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'অপেক্ষমাণ'**
+  String get templesStatusPending;
+
+  /// No description provided for @templesStatusApproved.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুমোদিত'**
+  String get templesStatusApproved;
+
+  /// No description provided for @templesStatusRejected.
+  ///
+  /// In bn, this message translates to:
+  /// **'গৃহীত হয়নি'**
+  String get templesStatusRejected;
+
+  /// No description provided for @panditsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'পুরোহিত'**
+  String get panditsTitle;
+
+  /// No description provided for @panditsBook.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুকিং অনুরোধ'**
+  String get panditsBook;
+
+  /// No description provided for @panditsService.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেবা'**
+  String get panditsService;
+
+  /// No description provided for @panditsDate.
+  ///
+  /// In bn, this message translates to:
+  /// **'তারিখ'**
+  String get panditsDate;
+
+  /// No description provided for @panditsTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময়'**
+  String get panditsTime;
+
+  /// No description provided for @panditsMode.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধরন'**
+  String get panditsMode;
+
+  /// No description provided for @panditsInPerson.
+  ///
+  /// In bn, this message translates to:
+  /// **'সরাসরি'**
+  String get panditsInPerson;
+
+  /// No description provided for @panditsOnline.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনলাইন'**
+  String get panditsOnline;
+
+  /// No description provided for @panditsAddress.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিকানা'**
+  String get panditsAddress;
+
+  /// No description provided for @panditsNotes.
+  ///
+  /// In bn, this message translates to:
+  /// **'নোট'**
+  String get panditsNotes;
+
+  /// No description provided for @panditsPhone.
+  ///
+  /// In bn, this message translates to:
+  /// **'যোগাযোগের ফোন'**
+  String get panditsPhone;
+
+  /// No description provided for @panditsRequested.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুরোধ পাঠানো হয়েছে। পুরোহিত উত্তর দিলে জানানো হবে।'**
+  String get panditsRequested;
+
+  /// No description provided for @panditsMyBookings.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার বুকিং'**
+  String get panditsMyBookings;
+
+  /// No description provided for @panditsStatusRequested.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুরোধ করা'**
+  String get panditsStatusRequested;
+
+  /// No description provided for @panditsStatusAccepted.
+  ///
+  /// In bn, this message translates to:
+  /// **'গৃহীত'**
+  String get panditsStatusAccepted;
+
+  /// No description provided for @panditsStatusDeclined.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রত্যাখ্যাত'**
+  String get panditsStatusDeclined;
+
+  /// No description provided for @panditsStatusCancelled.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাতিল'**
+  String get panditsStatusCancelled;
+
+  /// No description provided for @panditsStatusCompleted.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পন্ন'**
+  String get panditsStatusCompleted;
+
+  /// No description provided for @panditsReview.
+  ///
+  /// In bn, this message translates to:
+  /// **'মতামত দিন'**
+  String get panditsReview;
+
+  /// No description provided for @panditsRating.
+  ///
+  /// In bn, this message translates to:
+  /// **'রেটিং'**
+  String get panditsRating;
+
+  /// No description provided for @panditsNoSlots.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই দিনে কোনো খালি সময় নেই।'**
+  String get panditsNoSlots;
+
+  /// No description provided for @panditsDashboard.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার কাছে আসা অনুরোধ'**
+  String get panditsDashboard;
+
+  /// No description provided for @panditsAccept.
+  ///
+  /// In bn, this message translates to:
+  /// **'গ্রহণ'**
+  String get panditsAccept;
+
+  /// No description provided for @panditsDecline.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রত্যাখ্যান'**
+  String get panditsDecline;
+
+  /// No description provided for @panditsComplete.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পন্ন চিহ্নিত করুন'**
+  String get panditsComplete;
+
+  /// No description provided for @panditsSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূজা ও সংস্কারের জন্য পুরোহিত খুঁজুন ও বুক করুন'**
+  String get panditsSubtitle;
+
+  /// No description provided for @panditsSearch.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম বা সেবা দিয়ে খুঁজুন'**
+  String get panditsSearch;
+
+  /// No description provided for @panditsEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো পুরোহিত পাওয়া যায়নি।'**
+  String get panditsEmpty;
+
+  /// No description provided for @panditsServices.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেবা'**
+  String get panditsServices;
+
+  /// No description provided for @panditsHours.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময়সূচি'**
+  String get panditsHours;
+
+  /// No description provided for @panditsMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট'**
+  String panditsMinutes(int n);
+
+  /// No description provided for @panditsReviews.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিভিউ'**
+  String get panditsReviews;
+
+  /// No description provided for @panditsNoReviews.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো রিভিউ নেই'**
+  String get panditsNoReviews;
+
+  /// No description provided for @panditsNotAccepting.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই পুরোহিত এখন বুকিং নিচ্ছেন না।'**
+  String get panditsNotAccepting;
+
+  /// No description provided for @panditsSignInToBook.
+  ///
+  /// In bn, this message translates to:
+  /// **'বুক করতে সাইন ইন করুন।'**
+  String get panditsSignInToBook;
+
+  /// No description provided for @panditsNoBookings.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো বুকিং নেই।'**
+  String get panditsNoBookings;
+
+  /// No description provided for @panditsCancelConfirm.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই বুকিং বাতিল করবেন?'**
+  String get panditsCancelConfirm;
+
+  /// No description provided for @panditsComment.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্তব্য (ঐচ্ছিক)'**
+  String get panditsComment;
+
+  /// No description provided for @panditsReviewed.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিভিউয়ের জন্য ধন্যবাদ।'**
+  String get panditsReviewed;
+
+  /// No description provided for @panditsAccepting.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন বুকিং নিচ্ছি'**
+  String get panditsAccepting;
+
+  /// No description provided for @donateTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'দান'**
+  String get donateTitle;
+
+  /// No description provided for @donateRaised.
+  ///
+  /// In bn, this message translates to:
+  /// **'{goal} এর মধ্যে {raised} সংগৃহীত'**
+  String donateRaised(String raised, String goal);
+
+  /// No description provided for @donateDonors.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} জন দাতা'**
+  String donateDonors(int n);
+
+  /// No description provided for @donateAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিমাণ'**
+  String get donateAmount;
+
+  /// No description provided for @donateCurrency.
+  ///
+  /// In bn, this message translates to:
+  /// **'মুদ্রা'**
+  String get donateCurrency;
+
+  /// No description provided for @donateGateway.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্টের মাধ্যম'**
+  String get donateGateway;
+
+  /// No description provided for @donateAnonymous.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম গোপন রেখে দান'**
+  String get donateAnonymous;
+
+  /// No description provided for @donateMessage.
+  ///
+  /// In bn, this message translates to:
+  /// **'বার্তা'**
+  String get donateMessage;
+
+  /// No description provided for @donateName.
+  ///
+  /// In bn, this message translates to:
+  /// **'রসিদে নাম'**
+  String get donateName;
+
+  /// No description provided for @donateGive.
+  ///
+  /// In bn, this message translates to:
+  /// **'দান করুন'**
+  String get donateGive;
+
+  /// No description provided for @donateNoGateway.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ক্যাম্পেইনে এখনও অনলাইন পেমেন্ট চালু হয়নি।'**
+  String get donateNoGateway;
+
+  /// No description provided for @donateBeneficiary.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাপক'**
+  String get donateBeneficiary;
+
+  /// No description provided for @donateStatusPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট নিশ্চিত হওয়ার অপেক্ষা…'**
+  String get donateStatusPending;
+
+  /// No description provided for @donateStatusPaid.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধন্যবাদ। আপনার দান পৌঁছেছে।'**
+  String get donateStatusPaid;
+
+  /// No description provided for @donateStatusFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট সম্পন্ন হয়নি। কোনো টাকা কাটা হয়নি।'**
+  String get donateStatusFailed;
+
+  /// No description provided for @donateStatusCancelled.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট বাতিল হয়েছে।'**
+  String get donateStatusCancelled;
+
+  /// No description provided for @donateReceipt.
+  ///
+  /// In bn, this message translates to:
+  /// **'রসিদ ডাউনলোড'**
+  String get donateReceipt;
+
+  /// No description provided for @donateMine.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার দান'**
+  String get donateMine;
+
+  /// No description provided for @donateSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্দির ও সেবা প্রকল্পে দান করুন'**
+  String get donateSubtitle;
+
+  /// No description provided for @donateEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন কোনো চলমান প্রচারাভিযান নেই।'**
+  String get donateEmpty;
+
+  /// No description provided for @donateEndsOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ হবে {date}'**
+  String donateEndsOn(String date);
+
+  /// No description provided for @donateClosed.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্রচারাভিযান বন্ধ।'**
+  String get donateClosed;
+
+  /// No description provided for @donateRecent.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাম্প্রতিক দাতা'**
+  String get donateRecent;
+
+  /// No description provided for @donateAnonymousDonor.
+  ///
+  /// In bn, this message translates to:
+  /// **'বেনামী দাতা'**
+  String get donateAnonymousDonor;
+
+  /// No description provided for @donateCustom.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্য পরিমাণ'**
+  String get donateCustom;
+
+  /// No description provided for @donateMinimum.
+  ///
+  /// In bn, this message translates to:
+  /// **'সর্বনিম্ন {amount}'**
+  String donateMinimum(String amount);
+
+  /// No description provided for @donateEmail.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইমেইল'**
+  String get donateEmail;
+
+  /// No description provided for @donateGuestHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'রসিদ পাঠাতে ইমেইল বা ফোন দিন।'**
+  String get donateGuestHelp;
+
+  /// No description provided for @donateRedirecting.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট পাতা খোলা হচ্ছে…'**
+  String get donateRedirecting;
+
+  /// No description provided for @donateCheck.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার দেখুন'**
+  String get donateCheck;
+
+  /// No description provided for @donateNoDonations.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো দান নেই।'**
+  String get donateNoDonations;
+
+  /// No description provided for @donateStatusRefunded.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই দান ফেরত দেওয়া হয়েছে।'**
+  String get donateStatusRefunded;
+
+  /// No description provided for @donateStatePending.
+  ///
+  /// In bn, this message translates to:
+  /// **'অপেক্ষমাণ'**
+  String get donateStatePending;
+
+  /// No description provided for @donateStateSucceeded.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পন্ন'**
+  String get donateStateSucceeded;
+
+  /// No description provided for @donateStateFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যর্থ'**
+  String get donateStateFailed;
+
+  /// No description provided for @donateStateCancelled.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাতিল'**
+  String get donateStateCancelled;
+
+  /// No description provided for @donateStateRefunded.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফেরত'**
+  String get donateStateRefunded;
+
+  /// No description provided for @eventsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুষ্ঠান'**
+  String get eventsTitle;
+
+  /// No description provided for @eventsGoing.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচ্ছি'**
+  String get eventsGoing;
+
+  /// No description provided for @eventsInterested.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগ্রহী'**
+  String get eventsInterested;
+
+  /// No description provided for @eventsNotGoing.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচ্ছি না'**
+  String get eventsNotGoing;
+
+  /// No description provided for @eventsSeatsLeft.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি আসন বাকি'**
+  String eventsSeatsLeft(int n);
+
+  /// No description provided for @eventsFull.
+  ///
+  /// In bn, this message translates to:
+  /// **'আসন পূর্ণ: অপেক্ষমাণ তালিকায় যোগ হবেন'**
+  String get eventsFull;
+
+  /// No description provided for @eventsCalendar.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্যালেন্ডারে যোগ করুন'**
+  String get eventsCalendar;
+
+  /// No description provided for @eventsOnline.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনলাইনে যোগ দিন'**
+  String get eventsOnline;
+
+  /// No description provided for @eventsCancelled.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাতিল'**
+  String get eventsCancelled;
+
+  /// No description provided for @eventsMine.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার অনুষ্ঠান'**
+  String get eventsMine;
+
+  /// No description provided for @eventsGuests.
+  ///
+  /// In bn, this message translates to:
+  /// **'অতিথি'**
+  String get eventsGuests;
+
+  /// No description provided for @eventsSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সৎসঙ্গ, কীর্তন ও উৎসব'**
+  String get eventsSubtitle;
+
+  /// No description provided for @eventsEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'আসন্ন কোনো অনুষ্ঠান নেই।'**
+  String get eventsEmpty;
+
+  /// No description provided for @eventsKindLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধরন'**
+  String get eventsKindLabel;
+
+  /// No description provided for @eventsKindSatsang.
+  ///
+  /// In bn, this message translates to:
+  /// **'সৎসঙ্গ'**
+  String get eventsKindSatsang;
+
+  /// No description provided for @eventsKindKirtan.
+  ///
+  /// In bn, this message translates to:
+  /// **'কীর্তন'**
+  String get eventsKindKirtan;
+
+  /// No description provided for @eventsKindFestival.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসব'**
+  String get eventsKindFestival;
+
+  /// No description provided for @eventsKindClass.
+  ///
+  /// In bn, this message translates to:
+  /// **'ক্লাস'**
+  String get eventsKindClass;
+
+  /// No description provided for @eventsKindSeva.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেবা'**
+  String get eventsKindSeva;
+
+  /// No description provided for @eventsKindRetreat.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিট্রিট'**
+  String get eventsKindRetreat;
+
+  /// No description provided for @eventsKindOther.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্যান্য'**
+  String get eventsKindOther;
+
+  /// No description provided for @eventsOnlineEvent.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনলাইন'**
+  String get eventsOnlineEvent;
+
+  /// No description provided for @eventsGoingCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} জন যাচ্ছেন'**
+  String eventsGoingCount(int n);
+
+  /// No description provided for @eventsInterestedCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} জন আগ্রহী'**
+  String eventsInterestedCount(int n);
+
+  /// No description provided for @eventsFullShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূর্ণ'**
+  String get eventsFullShort;
+
+  /// No description provided for @eventsWhen.
+  ///
+  /// In bn, this message translates to:
+  /// **'কখন'**
+  String get eventsWhen;
+
+  /// No description provided for @eventsWhere.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোথায়'**
+  String get eventsWhere;
+
+  /// No description provided for @eventsOrganizer.
+  ///
+  /// In bn, this message translates to:
+  /// **'আয়োজক'**
+  String get eventsOrganizer;
+
+  /// No description provided for @eventsRsvp.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি কি যাবেন?'**
+  String get eventsRsvp;
+
+  /// No description provided for @eventsOnWaitlist.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি অপেক্ষা-তালিকায় আছেন।'**
+  String get eventsOnWaitlist;
+
+  /// No description provided for @eventsReminder.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিমাইন্ডার'**
+  String get eventsReminder;
+
+  /// No description provided for @eventsReminderMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট আগে'**
+  String eventsReminderMinutes(int n);
+
+  /// No description provided for @eventsReminderHours.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} ঘণ্টা আগে'**
+  String eventsReminderHours(int n);
+
+  /// No description provided for @eventsReminderDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'১ দিন আগে'**
+  String get eventsReminderDay;
+
+  /// No description provided for @eventsSignInToRsvp.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাড়া দিতে সাইন ইন করুন।'**
+  String get eventsSignInToRsvp;
+
+  /// No description provided for @eventsEnded.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই অনুষ্ঠান শেষ হয়েছে।'**
+  String get eventsEnded;
+
+  /// No description provided for @eventsNoMine.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি কোনো অনুষ্ঠানে সাড়া দেননি।'**
+  String get eventsNoMine;
+
+  /// No description provided for @forumTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আলোচনা'**
+  String get forumTitle;
+
+  /// No description provided for @forumNewPost.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রশ্ন করুন'**
+  String get forumNewPost;
+
+  /// No description provided for @forumPostTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিরোনাম'**
+  String get forumPostTitle;
+
+  /// No description provided for @forumPostBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিস্তারিত'**
+  String get forumPostBody;
+
+  /// No description provided for @forumCategory.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিভাগ'**
+  String get forumCategory;
+
+  /// No description provided for @forumTags.
+  ///
+  /// In bn, this message translates to:
+  /// **'ট্যাগ (কমা দিয়ে)'**
+  String get forumTags;
+
+  /// No description provided for @forumAnswers.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি উত্তর'**
+  String forumAnswers(int n);
+
+  /// No description provided for @forumAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার উত্তর'**
+  String get forumAnswer;
+
+  /// No description provided for @forumPostAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর দিন'**
+  String get forumPostAnswer;
+
+  /// No description provided for @forumAccept.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর গ্রহণ'**
+  String get forumAccept;
+
+  /// No description provided for @forumAccepted.
+  ///
+  /// In bn, this message translates to:
+  /// **'গৃহীত উত্তর'**
+  String get forumAccepted;
+
+  /// No description provided for @forumReport.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিপোর্ট'**
+  String get forumReport;
+
+  /// No description provided for @forumReportReason.
+  ///
+  /// In bn, this message translates to:
+  /// **'কারণ'**
+  String get forumReportReason;
+
+  /// No description provided for @forumReported.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিপোর্ট হয়েছে। ধন্যবাদ।'**
+  String get forumReported;
+
+  /// No description provided for @forumHeld.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার পোস্ট মডারেটরের অপেক্ষায়।'**
+  String get forumHeld;
+
+  /// No description provided for @forumSortActive.
+  ///
+  /// In bn, this message translates to:
+  /// **'সক্রিয়'**
+  String get forumSortActive;
+
+  /// No description provided for @forumSortNew.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন'**
+  String get forumSortNew;
+
+  /// No description provided for @forumSortTop.
+  ///
+  /// In bn, this message translates to:
+  /// **'শীর্ষ'**
+  String get forumSortTop;
+
+  /// No description provided for @forumSortUnanswered.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তরহীন'**
+  String get forumSortUnanswered;
+
+  /// No description provided for @forumReasonSpam.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্প্যাম'**
+  String get forumReasonSpam;
+
+  /// No description provided for @forumReasonHate.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিদ্বেষ'**
+  String get forumReasonHate;
+
+  /// No description provided for @forumReasonHarassment.
+  ///
+  /// In bn, this message translates to:
+  /// **'হয়রানি'**
+  String get forumReasonHarassment;
+
+  /// No description provided for @forumReasonOffTopic.
+  ///
+  /// In bn, this message translates to:
+  /// **'অপ্রাসঙ্গিক'**
+  String get forumReasonOffTopic;
+
+  /// No description provided for @forumReasonMisinformation.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভুল তথ্য'**
+  String get forumReasonMisinformation;
+
+  /// No description provided for @forumReasonOther.
+  ///
+  /// In bn, this message translates to:
+  /// **'অন্যান্য'**
+  String get forumReasonOther;
+
+  /// No description provided for @forumLocked.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই আলোচনা বন্ধ।'**
+  String get forumLocked;
+
+  /// No description provided for @forumSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রশ্ন করুন, অভিজ্ঞতা ভাগ করুন'**
+  String get forumSubtitle;
+
+  /// No description provided for @forumSearch.
+  ///
+  /// In bn, this message translates to:
+  /// **'আলোচনা খুঁজুন'**
+  String get forumSearch;
+
+  /// No description provided for @forumSortLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাজান'**
+  String get forumSortLabel;
+
+  /// No description provided for @forumEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখানে এখনো কোনো আলোচনা নেই।'**
+  String get forumEmpty;
+
+  /// No description provided for @forumGuidelines.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্মানজনক থাকুন। ব্যক্তিগত তথ্য শেয়ার করবেন না।'**
+  String get forumGuidelines;
+
+  /// No description provided for @forumUpvote.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপযোগী'**
+  String get forumUpvote;
+
+  /// No description provided for @forumDownvote.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুপযোগী'**
+  String get forumDownvote;
+
+  /// No description provided for @forumScore.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্কোর {n}'**
+  String forumScore(int n);
+
+  /// No description provided for @forumEdited.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পাদিত'**
+  String get forumEdited;
+
+  /// No description provided for @forumDeleteConfirm.
+  ///
+  /// In bn, this message translates to:
+  /// **'মুছে ফেলবেন?'**
+  String get forumDeleteConfirm;
+
+  /// No description provided for @forumNoAnswers.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো উত্তর নেই। প্রথম উত্তর দিন।'**
+  String get forumNoAnswers;
+
+  /// No description provided for @forumPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'পর্যালোচনার অপেক্ষায়'**
+  String get forumPending;
+
+  /// No description provided for @forumSignInToAnswer.
+  ///
+  /// In bn, this message translates to:
+  /// **'উত্তর দিতে সাইন ইন করুন।'**
+  String get forumSignInToAnswer;
 }
 
 class _AppLocalizationsDelegate

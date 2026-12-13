@@ -1652,4 +1652,621 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get submit => 'भेजें';
+
+  @override
+  String get templesTitle => 'मंदिर';
+
+  @override
+  String get templesNearMe => 'मेरे पास';
+
+  @override
+  String get templesMap => 'नक्शा';
+
+  @override
+  String get templesList => 'सूची';
+
+  @override
+  String get templesArati => 'आरती का समय';
+
+  @override
+  String get templesContact => 'संपर्क';
+
+  @override
+  String get templesDirections => 'रास्ता';
+
+  @override
+  String get templesVerified => 'सत्यापित';
+
+  @override
+  String get templesSubmit => 'मंदिर जोड़ें';
+
+  @override
+  String get templesSubmitHelp =>
+      'हर प्रविष्टि दिखने से पहले एक मॉडरेटर उसे जाँचता है।';
+
+  @override
+  String get templesSubmitted =>
+      'धन्यवाद। आपकी प्रविष्टि समीक्षा की प्रतीक्षा में है।';
+
+  @override
+  String get templesAddress => 'पता';
+
+  @override
+  String get templesCity => 'शहर';
+
+  @override
+  String get templesCountry => 'देश (2 अक्षरों का कोड)';
+
+  @override
+  String get templesPickOnMap => 'जगह तय करने के लिए नक्शे पर टैप करें।';
+
+  @override
+  String get templesLocationDenied =>
+      'लोकेशन बंद है। इसलिए सभी मंदिर दिखाए जा रहे हैं।';
+
+  @override
+  String get templesSubtitle => 'पास के या कहीं के भी मंदिर खोजें';
+
+  @override
+  String get templesView => 'दृश्य';
+
+  @override
+  String get templesSearch => 'नाम या शहर से खोजें';
+
+  @override
+  String get templesEmpty => 'कोई मंदिर नहीं मिला।';
+
+  @override
+  String get templesCenterOnMe => 'मेरे स्थान पर ले जाएँ';
+
+  @override
+  String templesInView(int n) {
+    return 'दृश्य में $n मंदिर';
+  }
+
+  @override
+  String get templesListInView => 'दृश्य के मंदिरों की सूची';
+
+  @override
+  String get templesMapFailed => 'नक्शा लोड नहीं हुआ। सूची का उपयोग करें।';
+
+  @override
+  String get templesNearHelp =>
+      'आस-पास के मंदिर देखने के लिए स्थान साझा करें। यह केवल इस खोज के लिए है।';
+
+  @override
+  String get templesUseLocation => 'मेरा स्थान इस्तेमाल करें';
+
+  @override
+  String get templesRadius => 'दूरी';
+
+  @override
+  String templesNoneNear(int n) {
+    return '$n किमी में कोई मंदिर नहीं।';
+  }
+
+  @override
+  String get templesUnverified => 'अभी सत्यापित नहीं';
+
+  @override
+  String get templesSuggestEdit => 'सुधार सुझाएँ';
+
+  @override
+  String get templesName => 'मंदिर का नाम';
+
+  @override
+  String get templesPhone => 'फ़ोन';
+
+  @override
+  String get templesWebsite => 'वेबसाइट';
+
+  @override
+  String get templesAratiName => 'नाम (जैसे संध्या आरती)';
+
+  @override
+  String get templesAddArati => 'आरती का समय जोड़ें';
+
+  @override
+  String get templesNote => 'मॉडरेटर के लिए नोट';
+
+  @override
+  String get templesNoLocation => 'अभी स्थान नहीं';
+
+  @override
+  String get templesMySubmissions => 'मेरे सबमिशन';
+
+  @override
+  String get templesStatusPending => 'लंबित';
+
+  @override
+  String get templesStatusApproved => 'स्वीकृत';
+
+  @override
+  String get templesStatusRejected => 'स्वीकार नहीं';
+
+  @override
+  String get panditsTitle => 'पंडित';
+
+  @override
+  String get panditsBook => 'बुकिंग का अनुरोध करें';
+
+  @override
+  String get panditsService => 'सेवा';
+
+  @override
+  String get panditsDate => 'तारीख़';
+
+  @override
+  String get panditsTime => 'समय';
+
+  @override
+  String get panditsMode => 'माध्यम';
+
+  @override
+  String get panditsInPerson => 'प्रत्यक्ष';
+
+  @override
+  String get panditsOnline => 'ऑनलाइन';
+
+  @override
+  String get panditsAddress => 'पता';
+
+  @override
+  String get panditsNotes => 'टिप्पणी';
+
+  @override
+  String get panditsPhone => 'संपर्क फ़ोन';
+
+  @override
+  String get panditsRequested =>
+      'अनुरोध भेजा गया। पंडित जी के उत्तर देने पर आपको सूचना मिलेगी।';
+
+  @override
+  String get panditsMyBookings => 'मेरी बुकिंग';
+
+  @override
+  String get panditsStatusRequested => 'अनुरोधित';
+
+  @override
+  String get panditsStatusAccepted => 'स्वीकृत';
+
+  @override
+  String get panditsStatusDeclined => 'अस्वीकृत';
+
+  @override
+  String get panditsStatusCancelled => 'रद्द';
+
+  @override
+  String get panditsStatusCompleted => 'पूरी हुई';
+
+  @override
+  String get panditsReview => 'समीक्षा लिखें';
+
+  @override
+  String get panditsRating => 'रेटिंग';
+
+  @override
+  String get panditsNoSlots => 'इस दिन कोई समय खाली नहीं है।';
+
+  @override
+  String get panditsDashboard => 'मेरे पंडित अनुरोध';
+
+  @override
+  String get panditsAccept => 'स्वीकार करें';
+
+  @override
+  String get panditsDecline => 'अस्वीकार करें';
+
+  @override
+  String get panditsComplete => 'पूरा हुआ चिह्नित करें';
+
+  @override
+  String get panditsSubtitle => 'पंडित खोजें और बुक करें';
+
+  @override
+  String get panditsSearch => 'नाम या सेवा से खोजें';
+
+  @override
+  String get panditsEmpty => 'कोई पंडित नहीं मिला।';
+
+  @override
+  String get panditsServices => 'सेवाएँ';
+
+  @override
+  String get panditsHours => 'समय';
+
+  @override
+  String panditsMinutes(int n) {
+    return '$n मिनट';
+  }
+
+  @override
+  String get panditsReviews => 'समीक्षाएँ';
+
+  @override
+  String get panditsNoReviews => 'अभी कोई समीक्षा नहीं';
+
+  @override
+  String get panditsNotAccepting => 'ये पंडित अभी बुकिंग नहीं ले रहे।';
+
+  @override
+  String get panditsSignInToBook => 'बुक करने के लिए साइन इन करें।';
+
+  @override
+  String get panditsNoBookings => 'अभी कोई बुकिंग नहीं।';
+
+  @override
+  String get panditsCancelConfirm => 'यह बुकिंग रद्द करें?';
+
+  @override
+  String get panditsComment => 'टिप्पणी (वैकल्पिक)';
+
+  @override
+  String get panditsReviewed => 'समीक्षा के लिए धन्यवाद।';
+
+  @override
+  String get panditsAccepting => 'नई बुकिंग ले रहे हैं';
+
+  @override
+  String get donateTitle => 'दान';
+
+  @override
+  String donateRaised(String raised, String goal) {
+    return '$goal में से $raised जुटाए गए';
+  }
+
+  @override
+  String donateDonors(int n) {
+    return '$n दानदाता';
+  }
+
+  @override
+  String get donateAmount => 'राशि';
+
+  @override
+  String get donateCurrency => 'मुद्रा';
+
+  @override
+  String get donateGateway => 'भुगतान का तरीका';
+
+  @override
+  String get donateAnonymous => 'गुमनाम रूप से दान करें';
+
+  @override
+  String get donateMessage => 'संदेश';
+
+  @override
+  String get donateName => 'रसीद पर नाम';
+
+  @override
+  String get donateGive => 'दान करें';
+
+  @override
+  String get donateNoGateway =>
+      'इस अभियान के लिए अभी ऑनलाइन भुगतान की व्यवस्था नहीं है।';
+
+  @override
+  String get donateBeneficiary => 'लाभार्थी';
+
+  @override
+  String get donateStatusPending => 'भुगतान की पुष्टि की प्रतीक्षा है…';
+
+  @override
+  String get donateStatusPaid => 'धन्यवाद। आपका दान प्राप्त हुआ।';
+
+  @override
+  String get donateStatusFailed =>
+      'भुगतान नहीं हो पाया। आपसे कोई राशि नहीं ली गई।';
+
+  @override
+  String get donateStatusCancelled => 'भुगतान रद्द किया गया।';
+
+  @override
+  String get donateReceipt => 'रसीद डाउनलोड करें';
+
+  @override
+  String get donateMine => 'मेरे दान';
+
+  @override
+  String get donateSubtitle => 'मंदिरों और सेवा परियोजनाओं को दान दें';
+
+  @override
+  String get donateEmpty => 'अभी कोई अभियान खुला नहीं है।';
+
+  @override
+  String donateEndsOn(String date) {
+    return '$date को समाप्त';
+  }
+
+  @override
+  String get donateClosed => 'यह अभियान बंद है।';
+
+  @override
+  String get donateRecent => 'हाल के दाता';
+
+  @override
+  String get donateAnonymousDonor => 'गुमनाम दाता';
+
+  @override
+  String get donateCustom => 'अन्य राशि';
+
+  @override
+  String donateMinimum(String amount) {
+    return 'न्यूनतम $amount';
+  }
+
+  @override
+  String get donateEmail => 'ईमेल';
+
+  @override
+  String get donateGuestHelp => 'रसीद भेजने के लिए ईमेल या फ़ोन दें।';
+
+  @override
+  String get donateRedirecting => 'भुगतान पेज खुल रहा है…';
+
+  @override
+  String get donateCheck => 'फिर से जाँचें';
+
+  @override
+  String get donateNoDonations => 'अभी कोई दान नहीं।';
+
+  @override
+  String get donateStatusRefunded => 'यह दान वापस कर दिया गया।';
+
+  @override
+  String get donateStatePending => 'लंबित';
+
+  @override
+  String get donateStateSucceeded => 'सफल';
+
+  @override
+  String get donateStateFailed => 'विफल';
+
+  @override
+  String get donateStateCancelled => 'रद्द';
+
+  @override
+  String get donateStateRefunded => 'वापस';
+
+  @override
+  String get eventsTitle => 'कार्यक्रम';
+
+  @override
+  String get eventsGoing => 'जा रहे हैं';
+
+  @override
+  String get eventsInterested => 'रुचि है';
+
+  @override
+  String get eventsNotGoing => 'नहीं जा रहे';
+
+  @override
+  String eventsSeatsLeft(int n) {
+    return '$n सीटें बाकी';
+  }
+
+  @override
+  String get eventsFull => 'भर गया: आप प्रतीक्षा सूची में जुड़ेंगे';
+
+  @override
+  String get eventsCalendar => 'कैलेंडर में जोड़ें';
+
+  @override
+  String get eventsOnline => 'ऑनलाइन जुड़ें';
+
+  @override
+  String get eventsCancelled => 'रद्द';
+
+  @override
+  String get eventsMine => 'मेरे कार्यक्रम';
+
+  @override
+  String get eventsGuests => 'अतिथि';
+
+  @override
+  String get eventsSubtitle => 'सत्संग, कीर्तन और उत्सव';
+
+  @override
+  String get eventsEmpty => 'कोई आगामी कार्यक्रम नहीं।';
+
+  @override
+  String get eventsKindLabel => 'प्रकार';
+
+  @override
+  String get eventsKindSatsang => 'सत्संग';
+
+  @override
+  String get eventsKindKirtan => 'कीर्तन';
+
+  @override
+  String get eventsKindFestival => 'उत्सव';
+
+  @override
+  String get eventsKindClass => 'कक्षा';
+
+  @override
+  String get eventsKindSeva => 'सेवा';
+
+  @override
+  String get eventsKindRetreat => 'रिट्रीट';
+
+  @override
+  String get eventsKindOther => 'अन्य';
+
+  @override
+  String get eventsOnlineEvent => 'ऑनलाइन';
+
+  @override
+  String eventsGoingCount(int n) {
+    return '$n जा रहे हैं';
+  }
+
+  @override
+  String eventsInterestedCount(int n) {
+    return '$n रुचि रखते हैं';
+  }
+
+  @override
+  String get eventsFullShort => 'भरा हुआ';
+
+  @override
+  String get eventsWhen => 'कब';
+
+  @override
+  String get eventsWhere => 'कहाँ';
+
+  @override
+  String get eventsOrganizer => 'आयोजक';
+
+  @override
+  String get eventsRsvp => 'क्या आप आएँगे?';
+
+  @override
+  String get eventsOnWaitlist => 'आप प्रतीक्षा सूची में हैं।';
+
+  @override
+  String get eventsReminder => 'रिमाइंडर';
+
+  @override
+  String eventsReminderMinutes(int n) {
+    return '$n मिनट पहले';
+  }
+
+  @override
+  String eventsReminderHours(int n) {
+    return '$n घंटे पहले';
+  }
+
+  @override
+  String get eventsReminderDay => '1 दिन पहले';
+
+  @override
+  String get eventsSignInToRsvp => 'आरएसवीपी के लिए साइन इन करें।';
+
+  @override
+  String get eventsEnded => 'यह कार्यक्रम समाप्त हो गया।';
+
+  @override
+  String get eventsNoMine => 'आपने किसी कार्यक्रम का जवाब नहीं दिया।';
+
+  @override
+  String get forumTitle => 'सामुदायिक मंच';
+
+  @override
+  String get forumNewPost => 'समुदाय से पूछें';
+
+  @override
+  String get forumPostTitle => 'शीर्षक';
+
+  @override
+  String get forumPostBody => 'विवरण';
+
+  @override
+  String get forumCategory => 'श्रेणी';
+
+  @override
+  String get forumTags => 'टैग (अल्पविराम से अलग करें)';
+
+  @override
+  String forumAnswers(int n) {
+    return '$n उत्तर';
+  }
+
+  @override
+  String get forumAnswer => 'आपका उत्तर';
+
+  @override
+  String get forumPostAnswer => 'उत्तर भेजें';
+
+  @override
+  String get forumAccept => 'उत्तर स्वीकार करें';
+
+  @override
+  String get forumAccepted => 'स्वीकृत उत्तर';
+
+  @override
+  String get forumReport => 'शिकायत करें';
+
+  @override
+  String get forumReportReason => 'कारण';
+
+  @override
+  String get forumReported => 'शिकायत दर्ज हुई। धन्यवाद।';
+
+  @override
+  String get forumHeld => 'आपकी पोस्ट मॉडरेटर की प्रतीक्षा में है।';
+
+  @override
+  String get forumSortActive => 'सक्रिय';
+
+  @override
+  String get forumSortNew => 'नए';
+
+  @override
+  String get forumSortTop => 'शीर्ष';
+
+  @override
+  String get forumSortUnanswered => 'बिना उत्तर';
+
+  @override
+  String get forumReasonSpam => 'स्पैम';
+
+  @override
+  String get forumReasonHate => 'घृणा';
+
+  @override
+  String get forumReasonHarassment => 'उत्पीड़न';
+
+  @override
+  String get forumReasonOffTopic => 'विषय से हटकर';
+
+  @override
+  String get forumReasonMisinformation => 'ग़लत जानकारी';
+
+  @override
+  String get forumReasonOther => 'अन्य';
+
+  @override
+  String get forumLocked => 'यह चर्चा बंद है।';
+
+  @override
+  String get forumSubtitle => 'प्रश्न पूछें, अनुभव साझा करें';
+
+  @override
+  String get forumSearch => 'चर्चाएँ खोजें';
+
+  @override
+  String get forumSortLabel => 'क्रम';
+
+  @override
+  String get forumEmpty => 'यहाँ अभी कोई चर्चा नहीं।';
+
+  @override
+  String get forumGuidelines => 'सम्मानजनक रहें। निजी जानकारी साझा न करें।';
+
+  @override
+  String get forumUpvote => 'अपवोट';
+
+  @override
+  String get forumDownvote => 'डाउनवोट';
+
+  @override
+  String forumScore(int n) {
+    return 'स्कोर $n';
+  }
+
+  @override
+  String get forumEdited => 'संपादित';
+
+  @override
+  String get forumDeleteConfirm => 'हटाएँ?';
+
+  @override
+  String get forumNoAnswers => 'अभी कोई उत्तर नहीं। पहला उत्तर दें।';
+
+  @override
+  String get forumPending => 'समीक्षा की प्रतीक्षा';
+
+  @override
+  String get forumSignInToAnswer => 'उत्तर देने के लिए साइन इन करें।';
 }

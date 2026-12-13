@@ -976,5 +976,300 @@
   },
   "kidsTimeUp": "আজকের গল্পের সময় শেষ",
   "kidsTimeUpHelp": "কাল আবার এসো! বড়রা সীমা বদলাতে পারেন।",
-  "submit": "জমা দিন"
+  "submit": "জমা দিন",
+  "templesTitle": "মন্দির",
+  "templesNearMe": "আমার কাছে",
+  "templesMap": "মানচিত্র",
+  "templesList": "তালিকা",
+  "templesArati": "আরতির সময়",
+  "templesContact": "যোগাযোগ",
+  "templesDirections": "পথনির্দেশ",
+  "templesVerified": "যাচাইকৃত",
+  "templesSubmit": "মন্দির যোগ করুন",
+  "templesSubmitHelp": "প্রতিটি জমা একজন মডারেটর যাচাই করার পর দেখা যায়।",
+  "templesSubmitted": "ধন্যবাদ। আপনার জমা পর্যালোচনার অপেক্ষায়।",
+  "templesAddress": "ঠিকানা",
+  "templesCity": "শহর",
+  "templesCountry": "দেশ (২ অক্ষরের কোড)",
+  "templesPickOnMap": "অবস্থান ঠিক করতে মানচিত্রে ট্যাপ করুন।",
+  "templesLocationDenied": "অবস্থান বন্ধ। সব মন্দির দেখানো হচ্ছে।",
+  "templesSubtitle": "কাছের বা যেকোনো জায়গার মন্দির খুঁজুন",
+  "templesView": "দেখার ধরন",
+  "templesSearch": "নাম বা শহর দিয়ে খুঁজুন",
+  "templesEmpty": "কোনো মন্দির পাওয়া যায়নি।",
+  "templesCenterOnMe": "আমার অবস্থানে নিন",
+  "templesInView": "দৃশ্যে {n}টি মন্দির",
+  "@templesInView": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "templesListInView": "দৃশ্যের মন্দিরগুলোর তালিকা",
+  "templesMapFailed": "মানচিত্র লোড হয়নি। তালিকা ব্যবহার করুন।",
+  "templesNearHelp": "আশপাশের মন্দির দেখতে অবস্থান দিন। শুধু এই খোঁজার জন্য ব্যবহার হবে।",
+  "templesUseLocation": "আমার অবস্থান ব্যবহার করুন",
+  "templesRadius": "দূরত্ব",
+  "templesNoneNear": "{n} কিমির মধ্যে কোনো মন্দির নেই।",
+  "@templesNoneNear": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "templesUnverified": "এখনও যাচাই হয়নি",
+  "templesSuggestEdit": "সংশোধনের প্রস্তাব দিন",
+  "templesName": "মন্দিরের নাম",
+  "templesPhone": "ফোন",
+  "templesWebsite": "ওয়েবসাইট",
+  "templesAratiName": "নাম (যেমন সন্ধ্যা আরতি)",
+  "templesAddArati": "আরতির সময় যোগ করুন",
+  "templesNote": "মডারেটরের জন্য নোট",
+  "templesNoLocation": "এখনও অবস্থান নেই",
+  "templesMySubmissions": "আমার জমা",
+  "templesStatusPending": "অপেক্ষমাণ",
+  "templesStatusApproved": "অনুমোদিত",
+  "templesStatusRejected": "গৃহীত হয়নি",
+  "panditsTitle": "পুরোহিত",
+  "panditsBook": "বুকিং অনুরোধ",
+  "panditsService": "সেবা",
+  "panditsDate": "তারিখ",
+  "panditsTime": "সময়",
+  "panditsMode": "ধরন",
+  "panditsInPerson": "সরাসরি",
+  "panditsOnline": "অনলাইন",
+  "panditsAddress": "ঠিকানা",
+  "panditsNotes": "নোট",
+  "panditsPhone": "যোগাযোগের ফোন",
+  "panditsRequested": "অনুরোধ পাঠানো হয়েছে। পুরোহিত উত্তর দিলে জানানো হবে।",
+  "panditsMyBookings": "আমার বুকিং",
+  "panditsStatusRequested": "অনুরোধ করা",
+  "panditsStatusAccepted": "গৃহীত",
+  "panditsStatusDeclined": "প্রত্যাখ্যাত",
+  "panditsStatusCancelled": "বাতিল",
+  "panditsStatusCompleted": "সম্পন্ন",
+  "panditsReview": "মতামত দিন",
+  "panditsRating": "রেটিং",
+  "panditsNoSlots": "এই দিনে কোনো খালি সময় নেই।",
+  "panditsDashboard": "আমার কাছে আসা অনুরোধ",
+  "panditsAccept": "গ্রহণ",
+  "panditsDecline": "প্রত্যাখ্যান",
+  "panditsComplete": "সম্পন্ন চিহ্নিত করুন",
+  "panditsSubtitle": "পূজা ও সংস্কারের জন্য পুরোহিত খুঁজুন ও বুক করুন",
+  "panditsSearch": "নাম বা সেবা দিয়ে খুঁজুন",
+  "panditsEmpty": "কোনো পুরোহিত পাওয়া যায়নি।",
+  "panditsServices": "সেবা",
+  "panditsHours": "সময়সূচি",
+  "panditsMinutes": "{n} মিনিট",
+  "@panditsMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "panditsReviews": "রিভিউ",
+  "panditsNoReviews": "এখনো কোনো রিভিউ নেই",
+  "panditsNotAccepting": "এই পুরোহিত এখন বুকিং নিচ্ছেন না।",
+  "panditsSignInToBook": "বুক করতে সাইন ইন করুন।",
+  "panditsNoBookings": "কোনো বুকিং নেই।",
+  "panditsCancelConfirm": "এই বুকিং বাতিল করবেন?",
+  "panditsComment": "মন্তব্য (ঐচ্ছিক)",
+  "panditsReviewed": "রিভিউয়ের জন্য ধন্যবাদ।",
+  "panditsAccepting": "নতুন বুকিং নিচ্ছি",
+  "donateTitle": "দান",
+  "donateRaised": "{goal} এর মধ্যে {raised} সংগৃহীত",
+  "@donateRaised": {
+    "placeholders": {
+      "raised": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "donateDonors": "{n} জন দাতা",
+  "@donateDonors": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "donateAmount": "পরিমাণ",
+  "donateCurrency": "মুদ্রা",
+  "donateGateway": "পেমেন্টের মাধ্যম",
+  "donateAnonymous": "নাম গোপন রেখে দান",
+  "donateMessage": "বার্তা",
+  "donateName": "রসিদে নাম",
+  "donateGive": "দান করুন",
+  "donateNoGateway": "এই ক্যাম্পেইনে এখনও অনলাইন পেমেন্ট চালু হয়নি।",
+  "donateBeneficiary": "প্রাপক",
+  "donateStatusPending": "পেমেন্ট নিশ্চিত হওয়ার অপেক্ষা…",
+  "donateStatusPaid": "ধন্যবাদ। আপনার দান পৌঁছেছে।",
+  "donateStatusFailed": "পেমেন্ট সম্পন্ন হয়নি। কোনো টাকা কাটা হয়নি।",
+  "donateStatusCancelled": "পেমেন্ট বাতিল হয়েছে।",
+  "donateReceipt": "রসিদ ডাউনলোড",
+  "donateMine": "আমার দান",
+  "donateSubtitle": "মন্দির ও সেবা প্রকল্পে দান করুন",
+  "donateEmpty": "এখন কোনো চলমান প্রচারাভিযান নেই।",
+  "donateEndsOn": "শেষ হবে {date}",
+  "@donateEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "donateClosed": "এই প্রচারাভিযান বন্ধ।",
+  "donateRecent": "সাম্প্রতিক দাতা",
+  "donateAnonymousDonor": "বেনামী দাতা",
+  "donateCustom": "অন্য পরিমাণ",
+  "donateMinimum": "সর্বনিম্ন {amount}",
+  "@donateMinimum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "donateEmail": "ইমেইল",
+  "donateGuestHelp": "রসিদ পাঠাতে ইমেইল বা ফোন দিন।",
+  "donateRedirecting": "পেমেন্ট পাতা খোলা হচ্ছে…",
+  "donateCheck": "আবার দেখুন",
+  "donateNoDonations": "এখনো কোনো দান নেই।",
+  "donateStatusRefunded": "এই দান ফেরত দেওয়া হয়েছে।",
+  "donateStatePending": "অপেক্ষমাণ",
+  "donateStateSucceeded": "সম্পন্ন",
+  "donateStateFailed": "ব্যর্থ",
+  "donateStateCancelled": "বাতিল",
+  "donateStateRefunded": "ফেরত",
+  "eventsTitle": "অনুষ্ঠান",
+  "eventsGoing": "যাচ্ছি",
+  "eventsInterested": "আগ্রহী",
+  "eventsNotGoing": "যাচ্ছি না",
+  "eventsSeatsLeft": "{n}টি আসন বাকি",
+  "@eventsSeatsLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsFull": "আসন পূর্ণ: অপেক্ষমাণ তালিকায় যোগ হবেন",
+  "eventsCalendar": "ক্যালেন্ডারে যোগ করুন",
+  "eventsOnline": "অনলাইনে যোগ দিন",
+  "eventsCancelled": "বাতিল",
+  "eventsMine": "আমার অনুষ্ঠান",
+  "eventsGuests": "অতিথি",
+  "eventsSubtitle": "সৎসঙ্গ, কীর্তন ও উৎসব",
+  "eventsEmpty": "আসন্ন কোনো অনুষ্ঠান নেই।",
+  "eventsKindLabel": "ধরন",
+  "eventsKindSatsang": "সৎসঙ্গ",
+  "eventsKindKirtan": "কীর্তন",
+  "eventsKindFestival": "উৎসব",
+  "eventsKindClass": "ক্লাস",
+  "eventsKindSeva": "সেবা",
+  "eventsKindRetreat": "রিট্রিট",
+  "eventsKindOther": "অন্যান্য",
+  "eventsOnlineEvent": "অনলাইন",
+  "eventsGoingCount": "{n} জন যাচ্ছেন",
+  "@eventsGoingCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsInterestedCount": "{n} জন আগ্রহী",
+  "@eventsInterestedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsFullShort": "পূর্ণ",
+  "eventsWhen": "কখন",
+  "eventsWhere": "কোথায়",
+  "eventsOrganizer": "আয়োজক",
+  "eventsRsvp": "আপনি কি যাবেন?",
+  "eventsOnWaitlist": "আপনি অপেক্ষা-তালিকায় আছেন।",
+  "eventsReminder": "রিমাইন্ডার",
+  "eventsReminderMinutes": "{n} মিনিট আগে",
+  "@eventsReminderMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsReminderHours": "{n} ঘণ্টা আগে",
+  "@eventsReminderHours": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsReminderDay": "১ দিন আগে",
+  "eventsSignInToRsvp": "সাড়া দিতে সাইন ইন করুন।",
+  "eventsEnded": "এই অনুষ্ঠান শেষ হয়েছে।",
+  "eventsNoMine": "আপনি কোনো অনুষ্ঠানে সাড়া দেননি।",
+  "forumTitle": "আলোচনা",
+  "forumNewPost": "প্রশ্ন করুন",
+  "forumPostTitle": "শিরোনাম",
+  "forumPostBody": "বিস্তারিত",
+  "forumCategory": "বিভাগ",
+  "forumTags": "ট্যাগ (কমা দিয়ে)",
+  "forumAnswers": "{n}টি উত্তর",
+  "@forumAnswers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "forumAnswer": "আপনার উত্তর",
+  "forumPostAnswer": "উত্তর দিন",
+  "forumAccept": "উত্তর গ্রহণ",
+  "forumAccepted": "গৃহীত উত্তর",
+  "forumReport": "রিপোর্ট",
+  "forumReportReason": "কারণ",
+  "forumReported": "রিপোর্ট হয়েছে। ধন্যবাদ।",
+  "forumHeld": "আপনার পোস্ট মডারেটরের অপেক্ষায়।",
+  "forumSortActive": "সক্রিয়",
+  "forumSortNew": "নতুন",
+  "forumSortTop": "শীর্ষ",
+  "forumSortUnanswered": "উত্তরহীন",
+  "forumReasonSpam": "স্প্যাম",
+  "forumReasonHate": "বিদ্বেষ",
+  "forumReasonHarassment": "হয়রানি",
+  "forumReasonOffTopic": "অপ্রাসঙ্গিক",
+  "forumReasonMisinformation": "ভুল তথ্য",
+  "forumReasonOther": "অন্যান্য",
+  "forumLocked": "এই আলোচনা বন্ধ।",
+  "forumSubtitle": "প্রশ্ন করুন, অভিজ্ঞতা ভাগ করুন",
+  "forumSearch": "আলোচনা খুঁজুন",
+  "forumSortLabel": "সাজান",
+  "forumEmpty": "এখানে এখনো কোনো আলোচনা নেই।",
+  "forumGuidelines": "সম্মানজনক থাকুন। ব্যক্তিগত তথ্য শেয়ার করবেন না।",
+  "forumUpvote": "উপযোগী",
+  "forumDownvote": "অনুপযোগী",
+  "forumScore": "স্কোর {n}",
+  "@forumScore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "forumEdited": "সম্পাদিত",
+  "forumDeleteConfirm": "মুছে ফেলবেন?",
+  "forumNoAnswers": "এখনো কোনো উত্তর নেই। প্রথম উত্তর দিন।",
+  "forumPending": "পর্যালোচনার অপেক্ষায়",
+  "forumSignInToAnswer": "উত্তর দিতে সাইন ইন করুন।"
 }
