@@ -31,7 +31,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.smart_display, (l) => l.featVideos),
   ];
   static final more = [
-    FeatureEntry(Icons.calendar_month, (l) => l.featPanjika),
+    FeatureEntry(Icons.calendar_month, (l) => l.featPanjika, route: '/panjika'),
     FeatureEntry(Icons.badge_outlined, (l) => l.featNames),
   ];
   static final community = [

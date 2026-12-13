@@ -9,6 +9,7 @@ import '../../app/app.dart';
 import '../../core/settings/settings.dart';
 import '../../core/widgets/error_text.dart';
 import '../../l10n/app_localizations.dart';
+import '../panjika/panjika_screens.dart';
 import 'upasona_data.dart';
 import 'upasona_models.dart';
 
@@ -135,6 +136,7 @@ class TodaySlots extends ConsumerWidget {
     return switch (today) {
       AsyncData(:final value) => Builder(builder: (context) {
           ensureUpasonaAlarms(context);
+          ensurePanjikaReminders(context);
           return Column(crossAxisAlignment: .stretch, children: [for (final s in value.slots) SlotCard(slot: s, guest: value.guest)]);
         }),
       AsyncError(:final error) => Card(

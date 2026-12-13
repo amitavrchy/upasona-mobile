@@ -914,4 +914,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String pageN(int n) {
     return 'Page $n';
   }
+
+  @override
+  String get tithi => 'Tithi';
+
+  @override
+  String get nakshatra => 'Nakshatra';
+
+  @override
+  String get sunrise => 'Sunrise';
+
+  @override
+  String get sunset => 'Sunset';
+
+  @override
+  String get moonrise => 'Moonrise';
+
+  @override
+  String get moonset => 'Moonset';
+
+  @override
+  String get rahuKaal => 'Rahu kaal';
+
+  @override
+  String untilTime(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String get festivalsTitle => 'Festivals';
+
+  @override
+  String get upcomingTitle => 'Upcoming';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get following => 'Following';
+
+  @override
+  String get festivalReminders => 'Festival reminders';
+
+  @override
+  String get remindFestivals => 'Remind me about';
+
+  @override
+  String get festivalsAll => 'All';
+
+  @override
+  String get festivalsFollowed => 'Followed';
+
+  @override
+  String get festivalsNone => 'None';
+
+  @override
+  String get ekadashi => 'Ekadashi';
+
+  @override
+  String get purnima => 'Purnima';
+
+  @override
+  String get amavasya => 'Amavasya';
+
+  @override
+  String daysBeforeN(int n) {
+    return '$n days before';
+  }
+
+  @override
+  String get onTheDay => 'On the day';
+
+  @override
+  String get reminderTime => 'Reminder time';
+
+  @override
+  String get reminderToday => 'Today';
+
+  @override
+  String reminderInDays(int n) {
+    return 'In $n days';
+  }
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String nextOn(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get dateNotAnnounced => 'Date not announced';
+
+  @override
+  String get noPanjikaDay => 'No panjika for this day';
+
+  @override
+  String get localRemindersNote => 'Reminders are scheduled on this device';
+
+  @override
+  String get signInToFollow => 'Sign in to follow festivals';
+
+  @override
+  String get goToToday => 'Go to today';
 }

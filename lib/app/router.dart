@@ -10,6 +10,7 @@ import '../features/auth/sign_in_screen.dart';
 import '../features/daily/daily.dart';
 import '../features/hub/feature_catalog.dart';
 import '../features/library/library_screens.dart';
+import '../features/panjika/panjika_screens.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
 import '../features/onboarding/onboarding_screen.dart';
@@ -118,6 +119,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id', builder: (_, s) => BookScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/panjika/festivals', builder: (_, _) => const FestivalsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/panjika/reminders', builder: (_, _) => const PanjikaRemindersScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit', builder: (_, _) => const SanskritHomeScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/course/:slug', builder: (_, s) => CourseScreen(slug: s.pathParameters['slug']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/lesson/:id', builder: (_, s) => LessonScreen(id: s.pathParameters['id']!)),

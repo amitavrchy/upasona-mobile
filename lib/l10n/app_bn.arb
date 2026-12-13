@@ -452,9 +452,24 @@
   "savedOffline": "অফলাইনে সংরক্ষিত",
   "readNow": "পড়ুন",
   "pagesCount": "{n} পৃষ্ঠা",
-  "@pagesCount": {"placeholders": {"n": {"type": "int"}}},
+  "@pagesCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "pageOf": "পৃষ্ঠা {page} / {total}",
-  "@pageOf": {"placeholders": {"page": {"type": "int"}, "total": {"type": "int"}}},
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "goToPage": "পৃষ্ঠায় যান",
   "addBookmark": "বুকমার্ক যোগ করুন",
   "bookmarkLabel": "লেবেল (ঐচ্ছিক)",
@@ -464,5 +479,72 @@
   "previousPage": "আগের পৃষ্ঠা",
   "nextPage": "পরের পৃষ্ঠা",
   "pageN": "পৃষ্ঠা {n}",
-  "@pageN": {"placeholders": {"n": {"type": "int"}}}
+  "@pageN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tithi": "তিথি",
+  "nakshatra": "নক্ষত্র",
+  "sunrise": "সূর্যোদয়",
+  "sunset": "সূর্যাস্ত",
+  "moonrise": "চন্দ্রোদয়",
+  "moonset": "চন্দ্রাস্ত",
+  "rahuKaal": "রাহুকাল",
+  "untilTime": "{time} পর্যন্ত",
+  "@untilTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "festivalsTitle": "উৎসব",
+  "upcomingTitle": "আসন্ন",
+  "follow": "অনুসরণ করুন",
+  "following": "অনুসরণ করছেন",
+  "festivalReminders": "উৎসব রিমাইন্ডার",
+  "remindFestivals": "কোন উৎসবের রিমাইন্ডার",
+  "festivalsAll": "সব",
+  "festivalsFollowed": "অনুসৃত",
+  "festivalsNone": "কোনোটি নয়",
+  "ekadashi": "একাদশী",
+  "purnima": "পূর্ণিমা",
+  "amavasya": "অমাবস্যা",
+  "daysBeforeN": "{n} দিন আগে",
+  "@daysBeforeN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "onTheDay": "সেদিনই",
+  "reminderTime": "রিমাইন্ডারের সময়",
+  "reminderToday": "আজ",
+  "reminderInDays": "{n} দিন পর",
+  "@reminderInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "previousMonth": "আগের মাস",
+  "nextMonth": "পরের মাস",
+  "nextOn": "পরবর্তী: {date}",
+  "@nextOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dateNotAnnounced": "তারিখ ঘোষিত হয়নি",
+  "noPanjikaDay": "এই দিনের পঞ্জিকা নেই",
+  "localRemindersNote": "রিমাইন্ডার এই ডিভাইসে নির্ধারিত হয়",
+  "signInToFollow": "উৎসব অনুসরণ করতে সাইন ইন করুন",
+  "goToToday": "আজকের দিনে যান"
 }

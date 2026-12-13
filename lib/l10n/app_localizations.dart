@@ -1764,6 +1764,204 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'পৃষ্ঠা {n}'**
   String pageN(int n);
+
+  /// No description provided for @tithi.
+  ///
+  /// In bn, this message translates to:
+  /// **'তিথি'**
+  String get tithi;
+
+  /// No description provided for @nakshatra.
+  ///
+  /// In bn, this message translates to:
+  /// **'নক্ষত্র'**
+  String get nakshatra;
+
+  /// No description provided for @sunrise.
+  ///
+  /// In bn, this message translates to:
+  /// **'সূর্যোদয়'**
+  String get sunrise;
+
+  /// No description provided for @sunset.
+  ///
+  /// In bn, this message translates to:
+  /// **'সূর্যাস্ত'**
+  String get sunset;
+
+  /// No description provided for @moonrise.
+  ///
+  /// In bn, this message translates to:
+  /// **'চন্দ্রোদয়'**
+  String get moonrise;
+
+  /// No description provided for @moonset.
+  ///
+  /// In bn, this message translates to:
+  /// **'চন্দ্রাস্ত'**
+  String get moonset;
+
+  /// No description provided for @rahuKaal.
+  ///
+  /// In bn, this message translates to:
+  /// **'রাহুকাল'**
+  String get rahuKaal;
+
+  /// No description provided for @untilTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'{time} পর্যন্ত'**
+  String untilTime(String time);
+
+  /// No description provided for @festivalsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসব'**
+  String get festivalsTitle;
+
+  /// No description provided for @upcomingTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আসন্ন'**
+  String get upcomingTitle;
+
+  /// No description provided for @follow.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুসরণ করুন'**
+  String get follow;
+
+  /// No description provided for @following.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুসরণ করছেন'**
+  String get following;
+
+  /// No description provided for @festivalReminders.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসব রিমাইন্ডার'**
+  String get festivalReminders;
+
+  /// No description provided for @remindFestivals.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোন উৎসবের রিমাইন্ডার'**
+  String get remindFestivals;
+
+  /// No description provided for @festivalsAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব'**
+  String get festivalsAll;
+
+  /// No description provided for @festivalsFollowed.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুসৃত'**
+  String get festivalsFollowed;
+
+  /// No description provided for @festivalsNone.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনোটি নয়'**
+  String get festivalsNone;
+
+  /// No description provided for @ekadashi.
+  ///
+  /// In bn, this message translates to:
+  /// **'একাদশী'**
+  String get ekadashi;
+
+  /// No description provided for @purnima.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূর্ণিমা'**
+  String get purnima;
+
+  /// No description provided for @amavasya.
+  ///
+  /// In bn, this message translates to:
+  /// **'অমাবস্যা'**
+  String get amavasya;
+
+  /// No description provided for @daysBeforeN.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} দিন আগে'**
+  String daysBeforeN(int n);
+
+  /// No description provided for @onTheDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেদিনই'**
+  String get onTheDay;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিমাইন্ডারের সময়'**
+  String get reminderTime;
+
+  /// No description provided for @reminderToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ'**
+  String get reminderToday;
+
+  /// No description provided for @reminderInDays.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} দিন পর'**
+  String reminderInDays(int n);
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগের মাস'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরের মাস'**
+  String get nextMonth;
+
+  /// No description provided for @nextOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরবর্তী: {date}'**
+  String nextOn(String date);
+
+  /// No description provided for @dateNotAnnounced.
+  ///
+  /// In bn, this message translates to:
+  /// **'তারিখ ঘোষিত হয়নি'**
+  String get dateNotAnnounced;
+
+  /// No description provided for @noPanjikaDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই দিনের পঞ্জিকা নেই'**
+  String get noPanjikaDay;
+
+  /// No description provided for @localRemindersNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিমাইন্ডার এই ডিভাইসে নির্ধারিত হয়'**
+  String get localRemindersNote;
+
+  /// No description provided for @signInToFollow.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসব অনুসরণ করতে সাইন ইন করুন'**
+  String get signInToFollow;
+
+  /// No description provided for @goToToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের দিনে যান'**
+  String get goToToday;
 }
 
 class _AppLocalizationsDelegate

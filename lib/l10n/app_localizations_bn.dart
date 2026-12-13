@@ -913,4 +913,111 @@ class AppLocalizationsBn extends AppLocalizations {
   String pageN(int n) {
     return 'পৃষ্ঠা $n';
   }
+
+  @override
+  String get tithi => 'তিথি';
+
+  @override
+  String get nakshatra => 'নক্ষত্র';
+
+  @override
+  String get sunrise => 'সূর্যোদয়';
+
+  @override
+  String get sunset => 'সূর্যাস্ত';
+
+  @override
+  String get moonrise => 'চন্দ্রোদয়';
+
+  @override
+  String get moonset => 'চন্দ্রাস্ত';
+
+  @override
+  String get rahuKaal => 'রাহুকাল';
+
+  @override
+  String untilTime(String time) {
+    return '$time পর্যন্ত';
+  }
+
+  @override
+  String get festivalsTitle => 'উৎসব';
+
+  @override
+  String get upcomingTitle => 'আসন্ন';
+
+  @override
+  String get follow => 'অনুসরণ করুন';
+
+  @override
+  String get following => 'অনুসরণ করছেন';
+
+  @override
+  String get festivalReminders => 'উৎসব রিমাইন্ডার';
+
+  @override
+  String get remindFestivals => 'কোন উৎসবের রিমাইন্ডার';
+
+  @override
+  String get festivalsAll => 'সব';
+
+  @override
+  String get festivalsFollowed => 'অনুসৃত';
+
+  @override
+  String get festivalsNone => 'কোনোটি নয়';
+
+  @override
+  String get ekadashi => 'একাদশী';
+
+  @override
+  String get purnima => 'পূর্ণিমা';
+
+  @override
+  String get amavasya => 'অমাবস্যা';
+
+  @override
+  String daysBeforeN(int n) {
+    return '$n দিন আগে';
+  }
+
+  @override
+  String get onTheDay => 'সেদিনই';
+
+  @override
+  String get reminderTime => 'রিমাইন্ডারের সময়';
+
+  @override
+  String get reminderToday => 'আজ';
+
+  @override
+  String reminderInDays(int n) {
+    return '$n দিন পর';
+  }
+
+  @override
+  String get previousMonth => 'আগের মাস';
+
+  @override
+  String get nextMonth => 'পরের মাস';
+
+  @override
+  String nextOn(String date) {
+    return 'পরবর্তী: $date';
+  }
+
+  @override
+  String get dateNotAnnounced => 'তারিখ ঘোষিত হয়নি';
+
+  @override
+  String get noPanjikaDay => 'এই দিনের পঞ্জিকা নেই';
+
+  @override
+  String get localRemindersNote => 'রিমাইন্ডার এই ডিভাইসে নির্ধারিত হয়';
+
+  @override
+  String get signInToFollow => 'উৎসব অনুসরণ করতে সাইন ইন করুন';
+
+  @override
+  String get goToToday => 'আজকের দিনে যান';
 }
