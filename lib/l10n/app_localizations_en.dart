@@ -1021,4 +1021,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goToToday => 'Go to today';
+
+  @override
+  String get discover => 'Discover';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get playlists => 'Playlists';
+
+  @override
+  String get downloads => 'Downloads';
+
+  @override
+  String get popular => 'Popular';
+
+  @override
+  String get albums => 'Albums';
+
+  @override
+  String get recentlyPlayed => 'Recently played';
+
+  @override
+  String get playAll => 'Play all';
+
+  @override
+  String get addToFavorites => 'Add to favorites';
+
+  @override
+  String get removeFromFavorites => 'Remove from favorites';
+
+  @override
+  String get addToPlaylist => 'Add to playlist';
+
+  @override
+  String get newPlaylist => 'New playlist';
+
+  @override
+  String get renamePlaylist => 'Rename';
+
+  @override
+  String get removeFromPlaylist => 'Remove from playlist';
+
+  @override
+  String addedToPlaylist(String name) {
+    return 'Added to $name';
+  }
+
+  @override
+  String get trackDetails => 'Details';
+
+  @override
+  String get searchBhajans => 'Search bhajans';
+
+  @override
+  String tracksN(int n) {
+    return '$n tracks';
+  }
+
+  @override
+  String get signInForPlaylists => 'Sign in for favorites and playlists';
+
+  @override
+  String get downloadsUnsupported => 'Offline downloads aren\'t available here';
+
+  @override
+  String get moreActions => 'More';
 }

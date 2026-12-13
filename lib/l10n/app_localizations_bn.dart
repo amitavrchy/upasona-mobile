@@ -1020,4 +1020,71 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get goToToday => 'আজকের দিনে যান';
+
+  @override
+  String get discover => 'আবিষ্কার';
+
+  @override
+  String get favorites => 'প্রিয়';
+
+  @override
+  String get playlists => 'প্লেলিস্ট';
+
+  @override
+  String get downloads => 'ডাউনলোড';
+
+  @override
+  String get popular => 'জনপ্রিয়';
+
+  @override
+  String get albums => 'অ্যালবাম';
+
+  @override
+  String get recentlyPlayed => 'সম্প্রতি শোনা';
+
+  @override
+  String get playAll => 'সব বাজান';
+
+  @override
+  String get addToFavorites => 'প্রিয়তে যোগ করুন';
+
+  @override
+  String get removeFromFavorites => 'প্রিয় থেকে সরান';
+
+  @override
+  String get addToPlaylist => 'প্লেলিস্টে যোগ করুন';
+
+  @override
+  String get newPlaylist => 'নতুন প্লেলিস্ট';
+
+  @override
+  String get renamePlaylist => 'নাম বদলান';
+
+  @override
+  String get removeFromPlaylist => 'প্লেলিস্ট থেকে সরান';
+
+  @override
+  String addedToPlaylist(String name) {
+    return '$name-এ যোগ হয়েছে';
+  }
+
+  @override
+  String get trackDetails => 'বিস্তারিত';
+
+  @override
+  String get searchBhajans => 'ভজন খুঁজুন';
+
+  @override
+  String tracksN(int n) {
+    return '$nটি গান';
+  }
+
+  @override
+  String get signInForPlaylists => 'প্রিয় ও প্লেলিস্টের জন্য সাইন ইন করুন';
+
+  @override
+  String get downloadsUnsupported => 'এই ডিভাইসে অফলাইন ডাউনলোড নেই';
+
+  @override
+  String get moreActions => 'আরও';
 }

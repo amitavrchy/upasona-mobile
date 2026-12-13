@@ -1962,6 +1962,132 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আজকের দিনে যান'**
   String get goToToday;
+
+  /// No description provided for @discover.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবিষ্কার'**
+  String get discover;
+
+  /// No description provided for @favorites.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিয়'**
+  String get favorites;
+
+  /// No description provided for @playlists.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লেলিস্ট'**
+  String get playlists;
+
+  /// No description provided for @downloads.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডাউনলোড'**
+  String get downloads;
+
+  /// No description provided for @popular.
+  ///
+  /// In bn, this message translates to:
+  /// **'জনপ্রিয়'**
+  String get popular;
+
+  /// No description provided for @albums.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যালবাম'**
+  String get albums;
+
+  /// No description provided for @recentlyPlayed.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্প্রতি শোনা'**
+  String get recentlyPlayed;
+
+  /// No description provided for @playAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব বাজান'**
+  String get playAll;
+
+  /// No description provided for @addToFavorites.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিয়তে যোগ করুন'**
+  String get addToFavorites;
+
+  /// No description provided for @removeFromFavorites.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিয় থেকে সরান'**
+  String get removeFromFavorites;
+
+  /// No description provided for @addToPlaylist.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লেলিস্টে যোগ করুন'**
+  String get addToPlaylist;
+
+  /// No description provided for @newPlaylist.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন প্লেলিস্ট'**
+  String get newPlaylist;
+
+  /// No description provided for @renamePlaylist.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম বদলান'**
+  String get renamePlaylist;
+
+  /// No description provided for @removeFromPlaylist.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্লেলিস্ট থেকে সরান'**
+  String get removeFromPlaylist;
+
+  /// No description provided for @addedToPlaylist.
+  ///
+  /// In bn, this message translates to:
+  /// **'{name}-এ যোগ হয়েছে'**
+  String addedToPlaylist(String name);
+
+  /// No description provided for @trackDetails.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিস্তারিত'**
+  String get trackDetails;
+
+  /// No description provided for @searchBhajans.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভজন খুঁজুন'**
+  String get searchBhajans;
+
+  /// No description provided for @tracksN.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি গান'**
+  String tracksN(int n);
+
+  /// No description provided for @signInForPlaylists.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিয় ও প্লেলিস্টের জন্য সাইন ইন করুন'**
+  String get signInForPlaylists;
+
+  /// No description provided for @downloadsUnsupported.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ডিভাইসে অফলাইন ডাউনলোড নেই'**
+  String get downloadsUnsupported;
+
+  /// No description provided for @moreActions.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও'**
+  String get moreActions;
 }
 
 class _AppLocalizationsDelegate

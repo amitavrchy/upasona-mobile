@@ -546,5 +546,40 @@
   "noPanjikaDay": "এই দিনের পঞ্জিকা নেই",
   "localRemindersNote": "রিমাইন্ডার এই ডিভাইসে নির্ধারিত হয়",
   "signInToFollow": "উৎসব অনুসরণ করতে সাইন ইন করুন",
-  "goToToday": "আজকের দিনে যান"
+  "goToToday": "আজকের দিনে যান",
+  "discover": "আবিষ্কার",
+  "favorites": "প্রিয়",
+  "playlists": "প্লেলিস্ট",
+  "downloads": "ডাউনলোড",
+  "popular": "জনপ্রিয়",
+  "albums": "অ্যালবাম",
+  "recentlyPlayed": "সম্প্রতি শোনা",
+  "playAll": "সব বাজান",
+  "addToFavorites": "প্রিয়তে যোগ করুন",
+  "removeFromFavorites": "প্রিয় থেকে সরান",
+  "addToPlaylist": "প্লেলিস্টে যোগ করুন",
+  "newPlaylist": "নতুন প্লেলিস্ট",
+  "renamePlaylist": "নাম বদলান",
+  "removeFromPlaylist": "প্লেলিস্ট থেকে সরান",
+  "addedToPlaylist": "{name}-এ যোগ হয়েছে",
+  "@addedToPlaylist": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trackDetails": "বিস্তারিত",
+  "searchBhajans": "ভজন খুঁজুন",
+  "tracksN": "{n}টি গান",
+  "@tracksN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "signInForPlaylists": "প্রিয় ও প্লেলিস্টের জন্য সাইন ইন করুন",
+  "downloadsUnsupported": "এই ডিভাইসে অফলাইন ডাউনলোড নেই",
+  "moreActions": "আরও"
 }

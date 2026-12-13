@@ -27,7 +27,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.child_care, (l) => l.featKids),
   ];
   static final listen = [
-    FeatureEntry(Icons.music_note, (l) => l.featBhajan),
+    FeatureEntry(Icons.music_note, (l) => l.featBhajan, route: '/bhajan'),
     FeatureEntry(Icons.smart_display, (l) => l.featVideos),
   ];
   static final more = [

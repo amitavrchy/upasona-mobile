@@ -24,12 +24,22 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
 });
 
 /// Local records of one domain (mirror + unsent edits), refreshed whenever the domain changes.
-final syncRecordsProvider = StreamProvider.family<List<Map<String, dynamic>>, String>((ref, domain) async* {
+final syncRecordsProvider = StreamProvider.family<List<Map<String, dynamic>>, String>((ref, domain) {
   final engine = ref.watch(syncEngineProvider);
-  yield await engine.records(domain);
-  await for (final c in engine.changes) {
-    if (c.domains.contains(domain)) yield await engine.records(domain);
-  }
+  final out = StreamController<List<Map<String, dynamic>>>();
+  // Listen before the first load so an edit made meanwhile is not missed; loads run in order.
+  var chain = Future<void>.value();
+  void load() => chain = chain.then((_) async {
+        final rows = await engine.records(domain);
+        if (!out.isClosed) out.add(rows);
+      });
+  final sub = engine.changes.where((c) => c.domains.contains(domain)).listen((_) => load());
+  load();
+  ref.onDispose(() {
+    unawaited(sub.cancel());
+    unawaited(out.close());
+  });
+  return out.stream;
 });
 
 /// Runs sync when signed in: at start, on app resume, after local edits (debounced) and every 5 minutes.

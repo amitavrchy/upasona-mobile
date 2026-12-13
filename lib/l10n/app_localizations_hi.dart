@@ -1022,4 +1022,71 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get goToToday => 'आज पर जाएँ';
+
+  @override
+  String get discover => 'खोजें';
+
+  @override
+  String get favorites => 'पसंदीदा';
+
+  @override
+  String get playlists => 'प्लेलिस्ट';
+
+  @override
+  String get downloads => 'डाउनलोड';
+
+  @override
+  String get popular => 'लोकप्रिय';
+
+  @override
+  String get albums => 'एल्बम';
+
+  @override
+  String get recentlyPlayed => 'हाल में सुने';
+
+  @override
+  String get playAll => 'सभी चलाएँ';
+
+  @override
+  String get addToFavorites => 'पसंदीदा में जोड़ें';
+
+  @override
+  String get removeFromFavorites => 'पसंदीदा से हटाएँ';
+
+  @override
+  String get addToPlaylist => 'प्लेलिस्ट में जोड़ें';
+
+  @override
+  String get newPlaylist => 'नई प्लेलिस्ट';
+
+  @override
+  String get renamePlaylist => 'नाम बदलें';
+
+  @override
+  String get removeFromPlaylist => 'प्लेलिस्ट से हटाएँ';
+
+  @override
+  String addedToPlaylist(String name) {
+    return '$name में जोड़ा गया';
+  }
+
+  @override
+  String get trackDetails => 'विवरण';
+
+  @override
+  String get searchBhajans => 'भजन खोजें';
+
+  @override
+  String tracksN(int n) {
+    return '$n ट्रैक';
+  }
+
+  @override
+  String get signInForPlaylists => 'पसंदीदा और प्लेलिस्ट के लिए साइन इन करें';
+
+  @override
+  String get downloadsUnsupported => 'यहाँ ऑफ़लाइन डाउनलोड उपलब्ध नहीं';
+
+  @override
+  String get moreActions => 'और';
 }
