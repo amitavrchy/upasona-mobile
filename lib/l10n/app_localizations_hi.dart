@@ -579,4 +579,72 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get stopIfDiscomfort =>
       'असुविधा हो तो तुरंत रुकें और सामान्य साँस लें।';
+
+  @override
+  String get overallStreak => 'कुल क्रम';
+
+  @override
+  String get week => 'सप्ताह';
+
+  @override
+  String get month => 'महीना';
+
+  @override
+  String get balance => 'संतुलन';
+
+  @override
+  String get journal => 'दैनंदिनी';
+
+  @override
+  String get journalPrivate =>
+      'केवल आप पढ़ सकते हैं; एन्क्रिप्ट करके रखी जाती है';
+
+  @override
+  String get newEntry => 'नई प्रविष्टि';
+
+  @override
+  String get entryTitle => 'शीर्षक (वैकल्पिक)';
+
+  @override
+  String get entryBody => 'आज आपने क्या अनुभव किया?';
+
+  @override
+  String get todayPrompt => 'आज का प्रश्न';
+
+  @override
+  String get writeAboutIt => 'इस पर लिखें';
+
+  @override
+  String get startTimer => 'टाइमर शुरू करें';
+
+  @override
+  String timerMinutes(int n) {
+    return '$n मिनट';
+  }
+
+  @override
+  String get timerSaved => 'अभ्यास जोड़ा गया';
+
+  @override
+  String get autoFromPranayam => 'आपके प्राणायाम सत्रों से गिना गया';
+
+  @override
+  String get reflectedToday => 'आज मनन किया';
+
+  @override
+  String get allLimbs => 'सभी अंग';
+
+  @override
+  String streakDays(int n) {
+    return '$n दिन का क्रम';
+  }
+
+  @override
+  String get stopTimer => 'रोकें और सहेजें';
+
+  @override
+  String get previousPeriod => 'पिछली अवधि';
+
+  @override
+  String get minutesShort => 'मि';
 }

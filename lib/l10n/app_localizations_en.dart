@@ -579,4 +579,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stopIfDiscomfort =>
       'Stop at once and breathe normally if you feel discomfort.';
+
+  @override
+  String get overallStreak => 'Overall streak';
+
+  @override
+  String get week => 'Week';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get balance => 'Balance';
+
+  @override
+  String get journal => 'Journal';
+
+  @override
+  String get journalPrivate => 'Only you can read this; it is stored encrypted';
+
+  @override
+  String get newEntry => 'New entry';
+
+  @override
+  String get entryTitle => 'Title (optional)';
+
+  @override
+  String get entryBody => 'What did you notice today?';
+
+  @override
+  String get todayPrompt => 'Today\'s prompt';
+
+  @override
+  String get writeAboutIt => 'Write about it';
+
+  @override
+  String get startTimer => 'Start timer';
+
+  @override
+  String timerMinutes(int n) {
+    return '$n min';
+  }
+
+  @override
+  String get timerSaved => 'Practice added';
+
+  @override
+  String get autoFromPranayam => 'Counted from your pranayam sessions';
+
+  @override
+  String get reflectedToday => 'I reflected today';
+
+  @override
+  String get allLimbs => 'All limbs';
+
+  @override
+  String streakDays(int n) {
+    return '$n-day streak';
+  }
+
+  @override
+  String get stopTimer => 'Stop and save';
+
+  @override
+  String get previousPeriod => 'Previous period';
+
+  @override
+  String get minutesShort => 'min';
 }

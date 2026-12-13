@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/audio/player_widgets.dart';
 import '../core/settings/settings.dart';
+import '../features/ashtanga/ashtanga_screens.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
 import '../features/hub/feature_catalog.dart';
@@ -97,6 +98,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           rounds: (int.tryParse(s.uri.queryParameters['rounds'] ?? '') ?? 5).clamp(1, 60),
         ),
       ),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/ashtanga', builder: (_, _) => const AshtangaScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/ashtanga/journal', builder: (_, _) => const JournalScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
     ],
   );

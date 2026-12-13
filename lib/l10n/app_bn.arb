@@ -266,5 +266,40 @@
         "type": "int"
       }
     }
+  },
+  "overallStreak": "সামগ্রিক ধারা",
+  "week": "সপ্তাহ",
+  "month": "মাস",
+  "balance": "ভারসাম্য",
+  "journal": "দিনলিপি",
+  "journalPrivate": "শুধু আপনি দেখতে পাবেন, এনক্রিপ্ট করে রাখা হয়",
+  "newEntry": "নতুন লেখা",
+  "entryTitle": "শিরোনাম (ঐচ্ছিক)",
+  "entryBody": "আজ কী অনুভব করলেন?",
+  "todayPrompt": "আজকের প্রশ্ন",
+  "writeAboutIt": "এ নিয়ে লিখুন",
+  "startTimer": "টাইমার শুরু",
+  "timerMinutes": "{n} মিনিট",
+  "timerSaved": "অনুশীলন যোগ হয়েছে",
+  "autoFromPranayam": "প্রাণায়াম অনুশীলন থেকে স্বয়ংক্রিয়",
+  "reflectedToday": "আজ মনন করেছি",
+  "allLimbs": "সব অঙ্গ",
+  "streakDays": "{n} দিনের ধারা",
+  "stopTimer": "থামান ও সংরক্ষণ",
+  "previousPeriod": "আগের সময়কাল",
+  "minutesShort": "মি",
+  "@timerMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "@streakDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
   }
 }

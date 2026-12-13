@@ -1158,6 +1158,132 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'অস্বস্তি হলে সঙ্গে সঙ্গে থামুন ও স্বাভাবিক শ্বাস নিন।'**
   String get stopIfDiscomfort;
+
+  /// No description provided for @overallStreak.
+  ///
+  /// In bn, this message translates to:
+  /// **'সামগ্রিক ধারা'**
+  String get overallStreak;
+
+  /// No description provided for @week.
+  ///
+  /// In bn, this message translates to:
+  /// **'সপ্তাহ'**
+  String get week;
+
+  /// No description provided for @month.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাস'**
+  String get month;
+
+  /// No description provided for @balance.
+  ///
+  /// In bn, this message translates to:
+  /// **'ভারসাম্য'**
+  String get balance;
+
+  /// No description provided for @journal.
+  ///
+  /// In bn, this message translates to:
+  /// **'দিনলিপি'**
+  String get journal;
+
+  /// No description provided for @journalPrivate.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুধু আপনি দেখতে পাবেন, এনক্রিপ্ট করে রাখা হয়'**
+  String get journalPrivate;
+
+  /// No description provided for @newEntry.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন লেখা'**
+  String get newEntry;
+
+  /// No description provided for @entryTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'শিরোনাম (ঐচ্ছিক)'**
+  String get entryTitle;
+
+  /// No description provided for @entryBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ কী অনুভব করলেন?'**
+  String get entryBody;
+
+  /// No description provided for @todayPrompt.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের প্রশ্ন'**
+  String get todayPrompt;
+
+  /// No description provided for @writeAboutIt.
+  ///
+  /// In bn, this message translates to:
+  /// **'এ নিয়ে লিখুন'**
+  String get writeAboutIt;
+
+  /// No description provided for @startTimer.
+  ///
+  /// In bn, this message translates to:
+  /// **'টাইমার শুরু'**
+  String get startTimer;
+
+  /// No description provided for @timerMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট'**
+  String timerMinutes(int n);
+
+  /// No description provided for @timerSaved.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুশীলন যোগ হয়েছে'**
+  String get timerSaved;
+
+  /// No description provided for @autoFromPranayam.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাণায়াম অনুশীলন থেকে স্বয়ংক্রিয়'**
+  String get autoFromPranayam;
+
+  /// No description provided for @reflectedToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ মনন করেছি'**
+  String get reflectedToday;
+
+  /// No description provided for @allLimbs.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব অঙ্গ'**
+  String get allLimbs;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} দিনের ধারা'**
+  String streakDays(int n);
+
+  /// No description provided for @stopTimer.
+  ///
+  /// In bn, this message translates to:
+  /// **'থামান ও সংরক্ষণ'**
+  String get stopTimer;
+
+  /// No description provided for @previousPeriod.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগের সময়কাল'**
+  String get previousPeriod;
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In bn, this message translates to:
+  /// **'মি'**
+  String get minutesShort;
 }
 
 class _AppLocalizationsDelegate

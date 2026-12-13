@@ -578,4 +578,71 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get stopIfDiscomfort =>
       'অস্বস্তি হলে সঙ্গে সঙ্গে থামুন ও স্বাভাবিক শ্বাস নিন।';
+
+  @override
+  String get overallStreak => 'সামগ্রিক ধারা';
+
+  @override
+  String get week => 'সপ্তাহ';
+
+  @override
+  String get month => 'মাস';
+
+  @override
+  String get balance => 'ভারসাম্য';
+
+  @override
+  String get journal => 'দিনলিপি';
+
+  @override
+  String get journalPrivate => 'শুধু আপনি দেখতে পাবেন, এনক্রিপ্ট করে রাখা হয়';
+
+  @override
+  String get newEntry => 'নতুন লেখা';
+
+  @override
+  String get entryTitle => 'শিরোনাম (ঐচ্ছিক)';
+
+  @override
+  String get entryBody => 'আজ কী অনুভব করলেন?';
+
+  @override
+  String get todayPrompt => 'আজকের প্রশ্ন';
+
+  @override
+  String get writeAboutIt => 'এ নিয়ে লিখুন';
+
+  @override
+  String get startTimer => 'টাইমার শুরু';
+
+  @override
+  String timerMinutes(int n) {
+    return '$n মিনিট';
+  }
+
+  @override
+  String get timerSaved => 'অনুশীলন যোগ হয়েছে';
+
+  @override
+  String get autoFromPranayam => 'প্রাণায়াম অনুশীলন থেকে স্বয়ংক্রিয়';
+
+  @override
+  String get reflectedToday => 'আজ মনন করেছি';
+
+  @override
+  String get allLimbs => 'সব অঙ্গ';
+
+  @override
+  String streakDays(int n) {
+    return '$n দিনের ধারা';
+  }
+
+  @override
+  String get stopTimer => 'থামান ও সংরক্ষণ';
+
+  @override
+  String get previousPeriod => 'আগের সময়কাল';
+
+  @override
+  String get minutesShort => 'মি';
 }
