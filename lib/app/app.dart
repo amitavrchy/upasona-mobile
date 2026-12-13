@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/sync/sync_providers.dart';
 import 'router.dart';
 
 /// Saffron seed shared with the web client's accent colour.
@@ -17,6 +18,7 @@ class UpasonaApp extends ConsumerWidget {
       theme: ThemeData(colorScheme: .fromSeed(seedColor: seedColor)),
       darkTheme: ThemeData(colorScheme: .fromSeed(seedColor: seedColor, brightness: .dark)),
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => SyncScheduler(child: child ?? const SizedBox.shrink()),
     );
   }
 }
