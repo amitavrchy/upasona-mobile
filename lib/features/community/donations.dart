@@ -16,6 +16,7 @@ import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import 'common.dart';
+import 'membership.dart' show AppealsSection, appealsProvider;
 
 class Campaign {
   const Campaign({
@@ -115,10 +116,14 @@ class CampaignsScreen extends ConsumerWidget {
         if (signedIn) IconButton(tooltip: l.donateMine, icon: const Icon(Icons.receipt_long), onPressed: () => context.push('/donate/mine')),
       ]),
       body: switch (res) {
-        AsyncData(:final value) when value.isEmpty => emptyView(l.donateEmpty),
+        AsyncData(:final value) when value.isEmpty => ListView(padding: const EdgeInsets.all(12), children: [const AppealsSection(), emptyView(l.donateEmpty)]),
         AsyncData(:final value) => RefreshIndicator(
-            onRefresh: () => ref.refresh(campaignsProvider.future),
+            onRefresh: () {
+              ref.invalidate(appealsProvider);
+              return ref.refresh(campaignsProvider.future);
+            },
             child: ListView(padding: const EdgeInsets.all(12), children: [
+              const AppealsSection(),
               Text(l.donateSubtitle),
               for (final c in value)
                 Card(

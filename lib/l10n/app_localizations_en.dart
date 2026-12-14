@@ -2667,4 +2667,257 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopReading => 'Stop reading';
+
+  @override
+  String get featMembership => 'Membership';
+
+  @override
+  String get memberSubtitle =>
+      'Join the organisation and pay your monthly dues';
+
+  @override
+  String get memberSignIn => 'Sign in to apply for membership or pay dues';
+
+  @override
+  String get memberApply => 'Apply for membership';
+
+  @override
+  String get memberApplyIntro =>
+      'Choose a membership type. The committee reviews each application and you are notified.';
+
+  @override
+  String get memberClosed => 'Membership applications are closed right now.';
+
+  @override
+  String get memberType => 'Membership type';
+
+  @override
+  String memberPerMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String get memberNoDues => 'No monthly dues';
+
+  @override
+  String get memberFullName => 'Full name';
+
+  @override
+  String get memberPhone => 'Phone';
+
+  @override
+  String get memberAddress => 'Address';
+
+  @override
+  String get memberNote => 'Message to the committee';
+
+  @override
+  String get memberSubmit => 'Send application';
+
+  @override
+  String get memberApplied =>
+      'Application sent. You will be notified when it is reviewed.';
+
+  @override
+  String get memberPending => 'Your application is being reviewed.';
+
+  @override
+  String get memberWithdraw => 'Withdraw application';
+
+  @override
+  String get memberRejected => 'Your application was not accepted.';
+
+  @override
+  String get memberApplyAgain => 'Apply again';
+
+  @override
+  String get memberSuspended => 'Your membership is suspended.';
+
+  @override
+  String get memberCancelled => 'Your membership has ended.';
+
+  @override
+  String memberNo(String no) {
+    return 'Member no. $no';
+  }
+
+  @override
+  String memberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get memberCard => 'Membership card';
+
+  @override
+  String get memberStatusPending => 'Under review';
+
+  @override
+  String get memberStatusActive => 'Active';
+
+  @override
+  String get memberStatusRejected => 'Not accepted';
+
+  @override
+  String get memberStatusSuspended => 'Suspended';
+
+  @override
+  String get memberStatusCancelled => 'Ended';
+
+  @override
+  String get memberOwed => 'Dues owed';
+
+  @override
+  String memberOwedMonths(int n) {
+    return '$n months';
+  }
+
+  @override
+  String get memberAllPaid => 'All dues paid';
+
+  @override
+  String memberPaidThrough(String month) {
+    return 'Paid through $month';
+  }
+
+  @override
+  String memberAwaiting(String amount) {
+    return 'Awaiting verification: $amount';
+  }
+
+  @override
+  String get memberPay => 'Pay dues';
+
+  @override
+  String get memberDues => 'Monthly dues';
+
+  @override
+  String get memberPayments => 'Payments';
+
+  @override
+  String get memberReceipt => 'Receipt';
+
+  @override
+  String memberMonthlyFee(String amount) {
+    return 'Monthly dues: $amount';
+  }
+
+  @override
+  String memberDueBy(int day) {
+    return 'Due by day $day of each month';
+  }
+
+  @override
+  String get dueDue => 'Due';
+
+  @override
+  String get duePaid => 'Paid';
+
+  @override
+  String get dueWaived => 'Waived';
+
+  @override
+  String get payStatusSubmitted => 'Awaiting verification';
+
+  @override
+  String get payStatusVerified => 'Verified';
+
+  @override
+  String get payStatusRejected => 'Not matched';
+
+  @override
+  String get payTitle => 'Pay dues';
+
+  @override
+  String get paySteps =>
+      'Send the money to one of these accounts, then enter the transaction ID below. The committee checks it and sends you a receipt.';
+
+  @override
+  String get payWhere => 'Where to pay';
+
+  @override
+  String get payWhereNone => 'Ask the committee where to send your dues.';
+
+  @override
+  String get payCopy => 'Copy number';
+
+  @override
+  String get payCopied => 'Copied';
+
+  @override
+  String get payMonths => 'Months you are paying for';
+
+  @override
+  String get payAhead => 'in advance';
+
+  @override
+  String get payNothing => 'Nothing to pay right now.';
+
+  @override
+  String get payAmount => 'Amount paid';
+
+  @override
+  String payExpected(String amount) {
+    return 'The months you chose add up to $amount';
+  }
+
+  @override
+  String get payMethod => 'Paid with';
+
+  @override
+  String get payTrx => 'Transaction ID';
+
+  @override
+  String get payTrxHelp => 'From the confirmation SMS or app, e.g. 9AB3CD4EF5';
+
+  @override
+  String get payTrxInvalid =>
+      'Enter a valid transaction ID (4 or more letters/digits)';
+
+  @override
+  String get payPayer => 'Paid from (your number or account)';
+
+  @override
+  String get payPaidOn => 'Date paid';
+
+  @override
+  String get payNote => 'Note (optional)';
+
+  @override
+  String get paySubmit => 'Submit payment';
+
+  @override
+  String get paySent =>
+      'Thank you. The committee will verify your payment and send you a receipt.';
+
+  @override
+  String get payOnly => 'Only members can pay dues.';
+
+  @override
+  String get appealRecent => 'Appeals';
+
+  @override
+  String get appealTitle => 'Donation appeal';
+
+  @override
+  String appealSuggested(String amount) {
+    return 'Suggested: $amount';
+  }
+
+  @override
+  String appealDeadline(String date) {
+    return 'Please give by $date';
+  }
+
+  @override
+  String get appealGive => 'Give now';
+
+  @override
+  String get appealNoCampaign => 'Contact the committee to give.';
+
+  @override
+  String get catDonationAppeal => 'Donation appeals';
+
+  @override
+  String get catMembership => 'Membership and dues';
 }

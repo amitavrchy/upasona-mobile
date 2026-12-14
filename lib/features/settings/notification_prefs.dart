@@ -20,6 +20,8 @@ const notificationCategories = [
   'community',
   'pandit_booking',
   'donation',
+  'donation_appeal',
+  'membership',
   'campaign',
 ];
 
@@ -35,6 +37,8 @@ String categoryName(AppLocalizations l, String c) => switch (c) {
       'community' => l.catCommunity,
       'pandit_booking' => l.catPandit,
       'donation' => l.catDonation,
+      'donation_appeal' => l.catDonationAppeal,
+      'membership' => l.catMembership,
       _ => l.catCampaign,
     };
 
