@@ -1927,9 +1927,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get donateCurrency => 'मुद्रा';
 
   @override
-  String get donateGateway => 'भुगतान का तरीका';
-
-  @override
   String get donateAnonymous => 'गुमनाम रूप से दान करें';
 
   @override
@@ -1939,24 +1936,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get donateName => 'रसीद पर नाम';
 
   @override
-  String get donateGive => 'दान करें';
-
-  @override
-  String get donateNoGateway =>
-      'इस अभियान के लिए अभी ऑनलाइन भुगतान की व्यवस्था नहीं है।';
-
-  @override
   String get donateBeneficiary => 'लाभार्थी';
 
   @override
-  String get donateStatusPending => 'भुगतान की पुष्टि की प्रतीक्षा है…';
+  String get donateStatusPending =>
+      'आपकी ट्रांज़ैक्शन आईडी मिल गई। एक मॉडरेटर खाते के स्टेटमेंट से मिलाएगा, पुष्टि होने पर आपको सूचना मिलेगी।';
 
   @override
   String get donateStatusPaid => 'धन्यवाद। आपका दान प्राप्त हुआ।';
 
   @override
-  String get donateStatusFailed =>
-      'भुगतान नहीं हो पाया। आपसे कोई राशि नहीं ली गई।';
+  String get donateStatusFailed => 'इस दान की पुष्टि नहीं हो सकी।';
 
   @override
   String get donateStatusCancelled => 'भुगतान रद्द किया गया।';
@@ -2002,9 +1992,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get donateGuestHelp => 'रसीद भेजने के लिए ईमेल या फ़ोन दें।';
 
   @override
-  String get donateRedirecting => 'भुगतान पेज खुल रहा है…';
-
-  @override
   String get donateCheck => 'फिर से जाँचें';
 
   @override
@@ -2014,13 +2001,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get donateStatusRefunded => 'यह दान वापस कर दिया गया।';
 
   @override
-  String get donateStatePending => 'लंबित';
+  String get donateStatePending => 'जाँच चल रही है';
 
   @override
-  String get donateStateSucceeded => 'सफल';
+  String get donateStateSucceeded => 'प्राप्त';
 
   @override
-  String get donateStateFailed => 'विफल';
+  String get donateStateFailed => 'पुष्टि नहीं हुई';
 
   @override
   String get donateStateCancelled => 'रद्द';
@@ -3082,4 +3069,54 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noOrganisationsFound => 'कोई संगठन नहीं मिला';
+
+  @override
+  String get donateNoAccounts =>
+      'इस संस्था ने अभी दान के लिए कोई खाता नहीं जोड़ा है।';
+
+  @override
+  String get donateSteps =>
+      'इनमें से किसी एक खाते में राशि भेजें, फिर नीचे ट्रांज़ैक्शन आईडी डालें। एक मॉडरेटर जाँच कर आपको रसीद भेजेगा।';
+
+  @override
+  String get donateSend => 'विवरण भेजें';
+
+  @override
+  String donateReason(String reason) {
+    return 'कारण: $reason';
+  }
+
+  @override
+  String get donateAgain => 'फिर से भेजें';
+
+  @override
+  String get reviewPayments => 'जाँच के लिए भुगतान';
+
+  @override
+  String get reviewDues => 'सदस्यता शुल्क';
+
+  @override
+  String get reviewNone => 'जाँच के लिए कुछ भी बाकी नहीं है।';
+
+  @override
+  String get reviewHint =>
+      'प्राप्त चिह्नित करने से पहले bKash, Nagad या बैंक स्टेटमेंट में ट्रांज़ैक्शन आईडी ढूँढें।';
+
+  @override
+  String get reviewVerify => 'प्राप्त चिह्नित करें';
+
+  @override
+  String get reviewReject => 'अस्वीकार करें';
+
+  @override
+  String get reviewAmountReceived => 'प्राप्त राशि';
+
+  @override
+  String get reviewReason => 'कारण (वे इसे देखेंगे)';
+
+  @override
+  String get reviewVerified => 'प्राप्त चिह्नित; रसीद भेजी गई';
+
+  @override
+  String get reviewRejected => 'अस्वीकार; उन्हें कारण बताया गया';
 }

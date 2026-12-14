@@ -3598,12 +3598,6 @@ abstract class AppLocalizations {
   /// **'মুদ্রা'**
   String get donateCurrency;
 
-  /// No description provided for @donateGateway.
-  ///
-  /// In bn, this message translates to:
-  /// **'পেমেন্টের মাধ্যম'**
-  String get donateGateway;
-
   /// No description provided for @donateAnonymous.
   ///
   /// In bn, this message translates to:
@@ -3622,18 +3616,6 @@ abstract class AppLocalizations {
   /// **'রসিদে নাম'**
   String get donateName;
 
-  /// No description provided for @donateGive.
-  ///
-  /// In bn, this message translates to:
-  /// **'দান করুন'**
-  String get donateGive;
-
-  /// No description provided for @donateNoGateway.
-  ///
-  /// In bn, this message translates to:
-  /// **'এই ক্যাম্পেইনে এখনও অনলাইন পেমেন্ট চালু হয়নি।'**
-  String get donateNoGateway;
-
   /// No description provided for @donateBeneficiary.
   ///
   /// In bn, this message translates to:
@@ -3643,7 +3625,7 @@ abstract class AppLocalizations {
   /// No description provided for @donateStatusPending.
   ///
   /// In bn, this message translates to:
-  /// **'পেমেন্ট নিশ্চিত হওয়ার অপেক্ষা…'**
+  /// **'আপনার ট্রানজেকশন আইডি পেয়েছি। একজন মডারেটর অ্যাকাউন্টের স্টেটমেন্টের সঙ্গে মিলিয়ে দেখবেন, নিশ্চিত হলে আপনাকে জানানো হবে।'**
   String get donateStatusPending;
 
   /// No description provided for @donateStatusPaid.
@@ -3655,7 +3637,7 @@ abstract class AppLocalizations {
   /// No description provided for @donateStatusFailed.
   ///
   /// In bn, this message translates to:
-  /// **'পেমেন্ট সম্পন্ন হয়নি। কোনো টাকা কাটা হয়নি।'**
+  /// **'এই দানটি নিশ্চিত করা যায়নি।'**
   String get donateStatusFailed;
 
   /// No description provided for @donateStatusCancelled.
@@ -3736,12 +3718,6 @@ abstract class AppLocalizations {
   /// **'রসিদ পাঠাতে ইমেইল বা ফোন দিন।'**
   String get donateGuestHelp;
 
-  /// No description provided for @donateRedirecting.
-  ///
-  /// In bn, this message translates to:
-  /// **'পেমেন্ট পাতা খোলা হচ্ছে…'**
-  String get donateRedirecting;
-
   /// No description provided for @donateCheck.
   ///
   /// In bn, this message translates to:
@@ -3763,19 +3739,19 @@ abstract class AppLocalizations {
   /// No description provided for @donateStatePending.
   ///
   /// In bn, this message translates to:
-  /// **'অপেক্ষমাণ'**
+  /// **'যাচাই চলছে'**
   String get donateStatePending;
 
   /// No description provided for @donateStateSucceeded.
   ///
   /// In bn, this message translates to:
-  /// **'সম্পন্ন'**
+  /// **'প্রাপ্ত'**
   String get donateStateSucceeded;
 
   /// No description provided for @donateStateFailed.
   ///
   /// In bn, this message translates to:
-  /// **'ব্যর্থ'**
+  /// **'নিশ্চিত হয়নি'**
   String get donateStateFailed;
 
   /// No description provided for @donateStateCancelled.
@@ -5697,6 +5673,96 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'কোনো প্রতিষ্ঠান পাওয়া যায়নি'**
   String get noOrganisationsFound;
+
+  /// No description provided for @donateNoAccounts.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্রতিষ্ঠান এখনও দানের জন্য কোনো অ্যাকাউন্ট যোগ করেনি।'**
+  String get donateNoAccounts;
+
+  /// No description provided for @donateSteps.
+  ///
+  /// In bn, this message translates to:
+  /// **'এর যেকোনো একটি অ্যাকাউন্টে টাকা পাঠিয়ে নিচে ট্রানজেকশন আইডি লিখুন। একজন মডারেটর যাচাই করে আপনাকে রসিদ পাঠাবেন।'**
+  String get donateSteps;
+
+  /// No description provided for @donateSend.
+  ///
+  /// In bn, this message translates to:
+  /// **'তথ্য পাঠান'**
+  String get donateSend;
+
+  /// No description provided for @donateReason.
+  ///
+  /// In bn, this message translates to:
+  /// **'কারণ: {reason}'**
+  String donateReason(String reason);
+
+  /// No description provided for @donateAgain.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার পাঠান'**
+  String get donateAgain;
+
+  /// No description provided for @reviewPayments.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইয়ের অপেক্ষায় পেমেন্ট'**
+  String get reviewPayments;
+
+  /// No description provided for @reviewDues.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য চাঁদা'**
+  String get reviewDues;
+
+  /// No description provided for @reviewNone.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইয়ের অপেক্ষায় কিছু নেই।'**
+  String get reviewNone;
+
+  /// No description provided for @reviewHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাপ্ত চিহ্নিত করার আগে বিকাশ, নগদ বা ব্যাংকের স্টেটমেন্টে ট্রানজেকশন আইডিটি খুঁজে নিন।'**
+  String get reviewHint;
+
+  /// No description provided for @reviewVerify.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাপ্ত চিহ্নিত করুন'**
+  String get reviewVerify;
+
+  /// No description provided for @reviewReject.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাতিল করুন'**
+  String get reviewReject;
+
+  /// No description provided for @reviewAmountReceived.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাপ্ত পরিমাণ'**
+  String get reviewAmountReceived;
+
+  /// No description provided for @reviewReason.
+  ///
+  /// In bn, this message translates to:
+  /// **'কারণ (তিনি দেখতে পাবেন)'**
+  String get reviewReason;
+
+  /// No description provided for @reviewVerified.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রাপ্ত চিহ্নিত হয়েছে; রসিদ পাঠানো হয়েছে'**
+  String get reviewVerified;
+
+  /// No description provided for @reviewRejected.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাতিল হয়েছে; কারণ জানানো হয়েছে'**
+  String get reviewRejected;
 }
 
 class _AppLocalizationsDelegate

@@ -16,7 +16,7 @@ import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import 'common.dart';
-import 'membership.dart' show AppealsSection, appealsProvider;
+import 'membership.dart' show AppealsSection, PaymentAccount, PaymentAccountsSection, appealsProvider, trxPattern;
 
 class Campaign {
   const Campaign({
@@ -34,14 +34,13 @@ class Campaign {
     this.raised = 0,
     this.donors = 0,
     this.progress,
-    this.gateways = const [],
     this.recent = const [],
   });
   final String id, beneficiary, currency;
   final LocalizedText title;
   final LocalizedText? description;
   final String? registrationInfo, endsAt, coverUrl;
-  final List<String> currencies, gateways;
+  final List<String> currencies;
   final int? goal;
   final List<int> presets;
   final int raised, donors;
@@ -64,7 +63,6 @@ class Campaign {
         raised: (j['raised'] as num?)?.toInt() ?? 0,
         donors: (j['donors'] as num?)?.toInt() ?? 0,
         progress: (j['progress'] as num?)?.toDouble(),
-        gateways: [for (final g in j['gateways'] as List? ?? const []) g as String],
         recent: [
           for (final r in j['recentDonors'] as List? ?? const [])
             (name: (r as Map)['name'] as String?, amount: (r['amount'] as num).toInt(), currency: r['currency'] as String? ?? 'BDT'),
@@ -92,11 +90,22 @@ final campaignsProvider = FutureProvider<List<Campaign>>((ref) async => [
 
 final campaignProvider = FutureProvider.family<Campaign, String>((ref, id) async => Campaign.fromJson(await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/donations/campaigns/$id')));
 
-/// Gateways with a redirect checkout for a currency (SDK-only flows are web-only for now).
-final gatewaysProvider = FutureProvider.family<List<String>, String>((ref, currency) async => [
-      for (final g in await ref.watch(apiClientProvider).get<List<dynamic>>('/donations/gateways', query: {'currency': currency}))
-        if ((g as Map)['flow'] == 'redirect') g['name'] as String,
-    ]);
+/// Donors send money to the organisation's own account and report the transaction ID; a moderator checks it.
+const donationMethods = ['bkash', 'nagad', 'rocket', 'upay', 'bank', 'other'];
+const _methodNames = {'bkash': 'bKash', 'nagad': 'Nagad', 'rocket': 'Rocket', 'upay': 'Upay', 'bank': 'Bank', 'other': 'Other', 'sslcommerz': 'SSLCommerz', 'stripe': 'Stripe', 'razorpay': 'Razorpay'};
+String methodName(String? m) => m == null ? '—' : _methodNames[m] ?? m;
+
+/// Where to send the money, and the minimum per currency.
+final donationOptionsProvider = FutureProvider<({List<PaymentAccount> accounts, Map<String, int> minimum})>((ref) async {
+  final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/donations/payment-options');
+  return (
+    accounts: [
+      for (final a in j['accounts'] as List? ?? const [])
+        if (donationMethods.contains((a as Map)['method'])) PaymentAccount.fromJson(a),
+    ],
+    minimum: {for (final e in ((j['minimum'] as Map?) ?? const {}).entries) '${e.key}': (e.value as num).toInt()},
+  );
+});
 
 final myDonationsProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
   if (ref.watch(authProvider) is! SignedIn) return const [];
@@ -177,15 +186,21 @@ class CampaignScreen extends ConsumerStatefulWidget {
 }
 
 class _CampaignScreenState extends ConsumerState<CampaignScreen> {
-  String? _currency, _gateway;
+  String? _currency, _method;
   int? _preset;
-  final _custom = TextEditingController(), _name = TextEditingController(), _email = TextEditingController(), _message = TextEditingController();
+  final _custom = TextEditingController(),
+      _name = TextEditingController(),
+      _email = TextEditingController(),
+      _message = TextEditingController(),
+      _trx = TextEditingController(),
+      _payer = TextEditingController();
+  DateTime _paidOn = DateTime.now();
   bool _anonymous = false, _busy = false;
   final _key = const Uuid().v4();
 
   @override
   void dispose() {
-    for (final c in [_custom, _name, _email, _message]) {
+    for (final c in [_custom, _name, _email, _message, _trx, _payer]) {
       c.dispose();
     }
     super.dispose();
@@ -197,13 +212,14 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
     return v == null ? null : (v * minorFactor(currency)).round();
   }
 
-  Future<void> _donate(Campaign c, String currency, String gateway) async {
+  Future<void> _send(Campaign c, String currency, String method, int minimum) async {
     final l = context.l10n;
     final amount = _amount(currency);
     final lang = ref.read(settingsProvider).languageCode;
-    if (amount == null || amount < minimumMinor(currency)) return snack(context, l.donateMinimum(formatMoney(minimumMinor(currency), currency, lang)));
+    if (amount == null || amount < minimum) return snack(context, l.donateMinimum(formatMoney(minimum, currency, lang)));
+    if (!trxPattern.hasMatch(_trx.text.trim())) return snack(context, l.payTrxInvalid);
     final signedIn = ref.read(authProvider) is SignedIn;
-    if (!signedIn && _email.text.trim().isEmpty) return snack(context, l.donateGuestHelp);
+    if (!signedIn && (_name.text.trim().length < 2 || _email.text.trim().isEmpty)) return snack(context, l.donateGuestHelp);
     setState(() => _busy = true);
     Map<String, dynamic>? res;
     await guarded(context, () async {
@@ -211,7 +227,10 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
         'campaignId': c.id,
         'amount': amount,
         'currency': currency,
-        'gateway': gateway,
+        'method': method,
+        'transactionId': _trx.text.trim().toUpperCase(),
+        if (_payer.text.trim().isNotEmpty) 'payerAccount': _payer.text.trim(),
+        'paidOn': DateFormat('yyyy-MM-dd').format(_paidOn),
         'anonymous': _anonymous,
         if (_message.text.trim().isNotEmpty) 'message': _message.text.trim(),
         if (_name.text.trim().isNotEmpty) 'donorName': _name.text.trim(),
@@ -222,11 +241,8 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
     setState(() => _busy = false);
     final r = res;
     if (r == null) return;
-    final url = r['redirectUrl'] as String?;
-    if (url == null) return snack(context, l.donateNoGateway);
-    snack(context, l.donateRedirecting);
-    await ref.read(urlOpenerProvider)(Uri.parse(url), mode: LaunchMode.inAppBrowserView);
-    if (mounted) context.pushReplacement('/donate/status/${r['donationId']}?token=${Uri.encodeComponent(r['accessToken'] as String? ?? '')}');
+    ref.invalidate(myDonationsProvider);
+    context.pushReplacement('/donate/status/${r['donationId']}?token=${Uri.encodeComponent(r['accessToken'] as String? ?? '')}');
   }
 
   @override
@@ -234,6 +250,7 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
     final l = context.l10n;
     final lang = ref.watch(settingsProvider).languageCode;
     final res = ref.watch(campaignProvider(widget.id));
+    final opts = ref.watch(donationOptionsProvider);
     final signedIn = ref.watch(authProvider) is SignedIn;
     final t = Theme.of(context).textTheme;
     return Scaffold(
@@ -241,8 +258,9 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
       body: switch (res) {
         AsyncData(value: final c) => () {
             final currency = _currency ?? c.currency;
-            final gws = (ref.watch(gatewaysProvider(currency)).value ?? const <String>[]).where(c.gateways.contains).toList();
-            final gateway = gws.contains(_gateway) ? _gateway! : gws.firstOrNull;
+            final accounts = opts.value?.accounts ?? const <PaymentAccount>[];
+            final method = _method ?? accounts.firstOrNull?.method ?? 'bkash';
+            final minimum = opts.value?.minimum[currency] ?? minimumMinor(currency);
             final currencies = {c.currency, ...c.currencies}.toList();
             return ListView(padding: const EdgeInsets.all(16), children: [
               if (c.coverUrl != null)
@@ -256,9 +274,15 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
               const Divider(height: 32),
               if (c.closed)
                 Text(l.donateClosed)
-              else if (gws.isEmpty)
-                Text(l.donateNoGateway)
+              else if (opts is AsyncError)
+                retryView(context, opts.error!, () => ref.invalidate(donationOptionsProvider))
+              else if (!opts.hasValue)
+                spinner
+              else if (accounts.isEmpty)
+                Text(l.donateNoAccounts)
               else ...[
+                PaymentAccountsSection(accounts: accounts, steps: l.donateSteps, none: l.donateNoAccounts, onPick: (m) => setState(() => _method = m)),
+                const SizedBox(height: 12),
                 if (currencies.length > 1)
                   DropdownButtonFormField<String>(
                     initialValue: currency,
@@ -278,17 +302,46 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
                   controller: _custom,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[\d.]'))],
-                  decoration: InputDecoration(labelText: l.donateCustom, suffixText: currency, helperText: l.donateMinimum(formatMoney(minimumMinor(currency), currency, lang))),
+                  decoration: InputDecoration(labelText: l.donateCustom, suffixText: currency, helperText: l.donateMinimum(formatMoney(minimum, currency, lang))),
                   onChanged: (_) => setState(() => _preset = null),
                 ),
                 const SizedBox(height: 8),
-                Text(l.donateGateway, style: t.titleSmall),
-                Wrap(spacing: 6, children: [for (final g in gws) ChoiceChip(label: Text(g), selected: gateway == g, onSelected: (_) => setState(() => _gateway = g))]),
+                DropdownButtonFormField<String>(
+                  key: ValueKey(method),
+                  initialValue: method,
+                  decoration: InputDecoration(labelText: l.payMethod),
+                  items: [for (final m in donationMethods) DropdownMenuItem(value: m, child: Text(methodName(m)))],
+                  onChanged: (v) => setState(() => _method = v),
+                ),
+                TextField(
+                  key: const Key('donate-trx'),
+                  controller: _trx,
+                  textCapitalization: TextCapitalization.characters,
+                  autocorrect: false,
+                  inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9\-_/]')), LengthLimitingTextInputFormatter(60)],
+                  decoration: InputDecoration(labelText: '${l.payTrx} *', helperText: l.payTrxHelp),
+                ),
+                TextField(controller: _payer, keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: l.payPayer)),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.payPaidOn),
+                  subtitle: Text(DateFormat.yMMMd(lang).format(_paidOn)),
+                  trailing: const Icon(Icons.calendar_today),
+                  onTap: () async {
+                    final d = await showDatePicker(context: context, initialDate: _paidOn, firstDate: DateTime.now().subtract(const Duration(days: 365)), lastDate: DateTime.now());
+                    if (d != null) setState(() => _paidOn = d);
+                  },
+                ),
                 TextField(controller: _name, decoration: InputDecoration(labelText: l.donateName)),
                 if (!signedIn) TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: InputDecoration(labelText: l.donateEmail, helperText: l.donateGuestHelp)),
                 TextField(controller: _message, maxLength: 300, decoration: InputDecoration(labelText: l.donateMessage)),
                 CheckboxListTile(contentPadding: EdgeInsets.zero, title: Text(l.donateAnonymous), value: _anonymous, onChanged: (v) => setState(() => _anonymous = v ?? false)),
-                FilledButton.icon(icon: const Icon(Icons.volunteer_activism), label: Text(l.donateGive), onPressed: _busy || gateway == null ? null : () => _donate(c, currency, gateway)),
+                FilledButton.icon(
+                  key: const Key('donate-send'),
+                  icon: const Icon(Icons.send),
+                  label: Text(l.donateSend),
+                  onPressed: _busy ? null : () => _send(c, currency, method, minimum),
+                ),
               ],
               if (c.recent.isNotEmpty) ...[
                 const SizedBox(height: 24),
@@ -304,7 +357,7 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
   }
 }
 
-/// After checkout: polls the donation until it settles; offers the receipt.
+/// After sending: shows whether a moderator has confirmed it yet (looks again every minute while open), the reason if not, and the receipt once it has.
 class DonationStatusScreen extends ConsumerStatefulWidget {
   const DonationStatusScreen({super.key, required this.id, this.token});
   final String id;
@@ -340,7 +393,7 @@ class _DonationStatusScreenState extends ConsumerState<DonationStatusScreen> {
         _d = d;
         _error = null;
       });
-      if (d['status'] == 'pending' && ++_tries < 40) _poll = Timer(const Duration(seconds: 3), _load);
+      if (d['status'] == 'pending' && ++_tries < 30) _poll = Timer(const Duration(minutes: 1), _load);
       if (d['status'] != 'pending') ref.invalidate(myDonationsProvider);
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -377,10 +430,14 @@ class _DonationStatusScreenState extends ConsumerState<DonationStatusScreen> {
                         const SizedBox(height: 12),
                         Text(text, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
                         const SizedBox(height: 8),
+                        if (d['reason'] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(l.donateReason('${d['reason']}'), textAlign: TextAlign.center)),
+                        const SizedBox(height: 8),
                         Text(formatMoney((d['amount'] as num).toInt(), d['currency'] as String? ?? 'BDT', lang)),
+                        Text([methodName(d['method'] as String?), ?d['transactionId'] as String?].join(' · '), style: Theme.of(context).textTheme.bodySmall),
                         if (d['receiptNo'] != null) Text('${d['receiptNo']}', style: Theme.of(context).textTheme.bodySmall),
                         const SizedBox(height: 16),
                         if (status == 'pending') OutlinedButton(onPressed: _load, child: Text(l.donateCheck)),
+                        if (status == 'failed' && d['campaignId'] != null) OutlinedButton(onPressed: () => context.pushReplacement('/donate/${d['campaignId']}'), child: Text(l.donateAgain)),
                         if (status == 'succeeded')
                           FilledButton.icon(
                             icon: const Icon(Icons.download),
@@ -410,7 +467,12 @@ class MyDonationsScreen extends ConsumerWidget {
             for (final d in value)
               ListTile(
                 title: Text(LocalizedText.maybe(d['campaignTitle'])?.pick(lang) ?? ''),
-                subtitle: Text([formatMoney((d['amount'] as num).toInt(), d['currency'] as String? ?? 'BDT', lang), ?d['receiptNo'] as String?].join(' · ')),
+                subtitle: Text(
+                  [
+                    [formatMoney((d['amount'] as num).toInt(), d['currency'] as String? ?? 'BDT', lang), methodName(d['method'] as String?), ?d['transactionId'] as String?, ?d['receiptNo'] as String?].join(' · '),
+                    if (d['reason'] != null) l.donateReason('${d['reason']}'),
+                  ].join('\n'),
+                ),
                 trailing: Chip(label: Text(donationState(l, d['status'] as String? ?? 'pending'))),
                 onTap: () => context.push('/donate/status/${d['id']}'),
               ),

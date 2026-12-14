@@ -25,3 +25,11 @@ final canMessageProvider = Provider<bool>((ref) {
   final p = ref.watch(staffPermissionsProvider).value ?? const {};
   return p['messaging']?.contains('read') ?? false;
 });
+
+/// The person may check payments people reported (donations, membership dues) against the statement.
+final canReviewPaymentsProvider = Provider<bool>((ref) {
+  final on = ref.watch(featureOnProvider);
+  if (!on('donations') && !on('membership')) return false;
+  final p = ref.watch(staffPermissionsProvider).value ?? const {};
+  return p['payments']?.contains('review') ?? false;
+});

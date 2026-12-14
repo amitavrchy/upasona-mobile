@@ -503,6 +503,47 @@ class PayDuesScreen extends ConsumerWidget {
   }
 }
 
+/// The organisation's accounts to send money to; copying one also picks its method.
+class PaymentAccountsSection extends ConsumerWidget {
+  const PaymentAccountsSection({super.key, required this.accounts, required this.steps, required this.none, required this.onPick});
+  final List<PaymentAccount> accounts;
+  final String steps, none;
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final lang = ref.watch(settingsProvider).languageCode;
+    final t = Theme.of(context).textTheme;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text(l.payWhere, style: t.titleMedium),
+      if (accounts.isEmpty)
+        Text(none)
+      else ...[
+        Text(steps, style: t.bodySmall),
+        for (final a in accounts)
+          Card(
+            child: ListTile(
+              title: Text(a.label),
+              subtitle: Text([[a.account, ?a.accountType].join(' · '), ?a.instructions?.pick(lang)].join('\n')),
+              trailing: a.account.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: l.payCopy,
+                      icon: const Icon(Icons.copy),
+                      onPressed: () async {
+                        await Clipboard.setData(ClipboardData(text: a.account));
+                        onPick(a.method);
+                        if (context.mounted) snack(context, l.payCopied);
+                      },
+                    ),
+            ),
+          ),
+      ],
+    ]);
+  }
+}
+
 class _PayForm extends ConsumerStatefulWidget {
   const _PayForm({required this.data, required this.options});
   final MyMembership data;
@@ -574,30 +615,7 @@ class _PayFormState extends ConsumerState<_PayForm> {
     if (_months.isEmpty) return emptyView(l.payNothing);
     final accounts = widget.options.accounts;
     return ListView(padding: const EdgeInsets.all(16), children: [
-      Text(l.payWhere, style: t.titleMedium),
-      if (accounts.isEmpty)
-        Text(l.payWhereNone)
-      else ...[
-        Text(l.paySteps, style: t.bodySmall),
-        for (final a in accounts)
-          Card(
-            child: ListTile(
-              title: Text(a.label),
-              subtitle: Text([[a.account, ?a.accountType].join(' · '), ?a.instructions?.pick(lang)].join('\n')),
-              trailing: a.account.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: l.payCopy,
-                      icon: const Icon(Icons.copy),
-                      onPressed: () async {
-                        await Clipboard.setData(ClipboardData(text: a.account));
-                        setState(() => _method = a.method);
-                        if (context.mounted) snack(context, l.payCopied);
-                      },
-                    ),
-            ),
-          ),
-      ],
+      PaymentAccountsSection(accounts: accounts, steps: l.paySteps, none: l.payWhereNone, onPick: (m) => setState(() => _method = m)),
       const SizedBox(height: 12),
       Text(l.payMonths, style: t.titleMedium),
       for (final x in _months)

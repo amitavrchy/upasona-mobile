@@ -28,6 +28,7 @@ import '../features/quiz/quiz_screens.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
 import '../features/manage/messaging_screens.dart';
+import '../features/manage/payment_review.dart';
 import '../features/manage/staff_access.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
@@ -61,6 +62,7 @@ abstract final class Routes {
   static const about = '/about';
   static const messages = '/manage/messages';
   static const messageLog = '/manage/messages/log';
+  static const paymentReview = '/manage/payments';
 }
 
 /// Pure redirect rules (unit-tested).
@@ -211,6 +213,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.about, builder: (_, _) => const AboutOrganisationScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.messages, builder: (_, _) => const MessagingScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.messageLog, builder: (_, _) => const MessageLogScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.paymentReview, builder: (_, _) => const PaymentReviewScreen()),
     ],
   );
   ref.onDispose(() {
@@ -228,14 +231,16 @@ class _MoreScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final tenant = ref.watch(tenantProvider);
     final canMessage = ref.watch(canMessageProvider);
+    final canReview = ref.watch(canReviewPaymentsProvider);
     Widget link(IconData icon, String label, String route) =>
         ListTile(leading: Icon(icon), title: Text(label), trailing: const Icon(Icons.chevron_right), onTap: () => context.push(route));
     return HubScreen(
       title: l10n.navMore,
       sections: [(title: null, entries: FeatureCatalog.more), (title: l10n.sectionCommunity, entries: FeatureCatalog.community)],
       footer: [
+        if (canMessage || canReview) Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionManage, style: Theme.of(context).textTheme.titleMedium)),
+        if (canReview) link(Icons.fact_check_outlined, l10n.reviewPayments, Routes.paymentReview),
         if (canMessage) ...[
-          Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionManage, style: Theme.of(context).textTheme.titleMedium)),
           link(Icons.sms_outlined, l10n.messagePeople, Routes.messages),
           link(Icons.history, l10n.messageLog, Routes.messageLog),
         ],

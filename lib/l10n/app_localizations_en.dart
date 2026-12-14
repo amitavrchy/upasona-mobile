@@ -1931,9 +1931,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateCurrency => 'Currency';
 
   @override
-  String get donateGateway => 'Pay with';
-
-  @override
   String get donateAnonymous => 'Donate anonymously';
 
   @override
@@ -1943,24 +1940,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateName => 'Name on receipt';
 
   @override
-  String get donateGive => 'Donate';
-
-  @override
-  String get donateNoGateway =>
-      'Online payment is not set up for this campaign yet.';
-
-  @override
   String get donateBeneficiary => 'Beneficiary';
 
   @override
-  String get donateStatusPending => 'Waiting for the payment to be confirmed…';
+  String get donateStatusPending =>
+      'We got your transaction ID. A moderator will check it against the account statement, and you will be notified when it is confirmed.';
 
   @override
   String get donateStatusPaid => 'Thank you. Your donation was received.';
 
   @override
-  String get donateStatusFailed =>
-      'The payment did not go through. You were not charged.';
+  String get donateStatusFailed => 'This donation could not be confirmed.';
 
   @override
   String get donateStatusCancelled => 'The payment was cancelled.';
@@ -2007,9 +1997,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Give an email or phone so we can send the receipt.';
 
   @override
-  String get donateRedirecting => 'Opening the payment page…';
-
-  @override
   String get donateCheck => 'Check again';
 
   @override
@@ -2019,13 +2006,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateStatusRefunded => 'This donation was refunded.';
 
   @override
-  String get donateStatePending => 'Pending';
+  String get donateStatePending => 'Being checked';
 
   @override
-  String get donateStateSucceeded => 'Paid';
+  String get donateStateSucceeded => 'Received';
 
   @override
-  String get donateStateFailed => 'Failed';
+  String get donateStateFailed => 'Not confirmed';
 
   @override
   String get donateStateCancelled => 'Cancelled';
@@ -3089,4 +3076,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noOrganisationsFound => 'No organisations found';
+
+  @override
+  String get donateNoAccounts =>
+      'This organisation has not added an account to donate to yet.';
+
+  @override
+  String get donateSteps =>
+      'Send the amount to one of these accounts, then enter the transaction ID below. A moderator checks it and sends your receipt.';
+
+  @override
+  String get donateSend => 'Send details';
+
+  @override
+  String donateReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get donateAgain => 'Send again';
+
+  @override
+  String get reviewPayments => 'Payments to review';
+
+  @override
+  String get reviewDues => 'Membership dues';
+
+  @override
+  String get reviewNone => 'Nothing is waiting to be checked.';
+
+  @override
+  String get reviewHint =>
+      'Find the transaction ID in your bKash, Nagad or bank statement before marking it received.';
+
+  @override
+  String get reviewVerify => 'Mark received';
+
+  @override
+  String get reviewReject => 'Reject';
+
+  @override
+  String get reviewAmountReceived => 'Amount received';
+
+  @override
+  String get reviewReason => 'Reason (they will see it)';
+
+  @override
+  String get reviewVerified => 'Marked received; a receipt was sent';
+
+  @override
+  String get reviewRejected => 'Rejected; they were told why';
 }
