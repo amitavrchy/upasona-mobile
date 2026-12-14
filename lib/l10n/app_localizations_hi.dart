@@ -2913,4 +2913,173 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get catMembership => 'सदस्यता और शुल्क';
+
+  @override
+  String get sectionManage => 'प्रबंधन';
+
+  @override
+  String get messagePeople => 'लोगों को संदेश भेजें';
+
+  @override
+  String get messageLog => 'संदेश लॉग';
+
+  @override
+  String get aboutOrganisation => 'हमारे बारे में';
+
+  @override
+  String get noWhatsAppNumber => 'इस नंबर पर WhatsApp नहीं भेजा जा सकता';
+
+  @override
+  String get couldNotOpenSms => 'SMS ऐप नहीं खुल सका';
+
+  @override
+  String get couldNotOpenWhatsApp => 'WhatsApp नहीं खुल सका';
+
+  @override
+  String get couldNotOpenLink => 'यह नहीं खुल सका';
+
+  @override
+  String get audienceMembers => 'सदस्य';
+
+  @override
+  String get audienceOwing => 'बकाया है';
+
+  @override
+  String get audiencePending => 'स्वीकृति की प्रतीक्षा में';
+
+  @override
+  String get audienceStaff => 'स्टाफ़';
+
+  @override
+  String get audienceAll => 'सभी';
+
+  @override
+  String get messagingHowItWorks =>
+      'किसी व्यक्ति पर टैप करें: फ़ोन का SMS ऐप या WhatsApp उनके नंबर और लिखे संदेश के साथ खुलेगा। भेजें आप दबाएँ।';
+
+  @override
+  String get messageTo => 'किसे भेजें';
+
+  @override
+  String get searchPeople => 'नाम, फ़ोन या सदस्य संख्या';
+
+  @override
+  String get messagingOff => 'इस संगठन के लिए संदेश भेजना बंद है।';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
+  String get channelWhatsApp => 'WhatsApp';
+
+  @override
+  String get messageTemplate => 'टेम्पलेट';
+
+  @override
+  String get messageText => 'संदेश';
+
+  @override
+  String unknownPlaceholders(String list) {
+    return 'भरा नहीं जाएगा: $list';
+  }
+
+  @override
+  String signatureAdded(String signature) {
+    return 'अंत में जुड़ेगा: $signature';
+  }
+
+  @override
+  String groupSms(int count) {
+    return 'सभी को एक SMS ($count)';
+  }
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लोग',
+      one: '1 व्यक्ति',
+      zero: 'कोई नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openedCount(int count) {
+    return '$count खोले गए';
+  }
+
+  @override
+  String get noPeopleWithPhone => 'यहाँ किसी का फ़ोन नंबर सहेजा नहीं है';
+
+  @override
+  String owes(String amount) {
+    return 'बकाया $amount';
+  }
+
+  @override
+  String get sendSms => 'SMS भेजें';
+
+  @override
+  String get sendWhatsApp => 'WhatsApp पर भेजें';
+
+  @override
+  String get noMessagesYet => 'अभी कोई संदेश नहीं';
+
+  @override
+  String sentBy(String name) {
+    return '$name द्वारा';
+  }
+
+  @override
+  String get switchOrganisation => 'संगठन बदलें';
+
+  @override
+  String get switchOrganisationText =>
+      'आप साइन आउट हो जाएँगे और इस फ़ोन से इस संगठन का डेटा हट जाएगा।';
+
+  @override
+  String orgPausedTitle(String name) {
+    return '$name अभी रुका हुआ है';
+  }
+
+  @override
+  String get orgPausedText =>
+      'इस संगठन का ऐप अभी उपलब्ध नहीं है। कृपया उनसे संपर्क करें।';
+
+  @override
+  String get orgNotFoundTitle => 'संगठन नहीं मिला';
+
+  @override
+  String get orgNotFoundText => 'अपने संगठन से कोड की पुष्टि करें।';
+
+  @override
+  String get openMap => 'नक्शा खोलें';
+
+  @override
+  String get organisationCode => 'संगठन कोड';
+
+  @override
+  String get contactUs => 'संपर्क';
+
+  @override
+  String get orgCodeInvalid =>
+      'कोड में छोटे अक्षर, अंक और डैश होते हैं (कम से कम 3)';
+
+  @override
+  String get joinOrganisationTitle => 'आपका संगठन';
+
+  @override
+  String get joinOrganisationText =>
+      'अपने मंदिर या संगठन द्वारा दिया गया कोड दर्ज करें।';
+
+  @override
+  String get findOrganisation => 'या खोजें';
+
+  @override
+  String get searchByName => 'नाम से खोजें';
+
+  @override
+  String get noOrganisationsFound => 'कोई संगठन नहीं मिला';
 }

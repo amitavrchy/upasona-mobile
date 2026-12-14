@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/audio/player_widgets.dart';
 import '../core/settings/settings.dart';
+import '../core/tenant/tenant.dart';
+import '../core/tenant/tenant_screens.dart';
 import '../features/ashtanga/ashtanga_screens.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
@@ -25,6 +27,8 @@ import '../features/panjika/panjika_screens.dart';
 import '../features/quiz/quiz_screens.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
+import '../features/manage/messaging_screens.dart';
+import '../features/manage/staff_access.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
 import '../features/pranayam/pranayam_screens.dart';
@@ -54,11 +58,16 @@ abstract final class Routes {
   static const profile = '/profile';
   static const settings = '/settings';
   static const player = '/player';
+  static const about = '/about';
+  static const messages = '/manage/messages';
+  static const messageLog = '/manage/messages/log';
 }
 
 /// Pure redirect rules (unit-tested).
-String? redirectFor(String location, {required bool onboarded, required AuthState auth, bool kidMode = false}) {
+String? redirectFor(String location, {required bool onboarded, required AuthState auth, bool kidMode = false, bool Function(String? feature)? featureOn}) {
   if (!onboarded) return location == Routes.onboarding ? null : Routes.onboarding;
+  // A feature the organisation turned off can't be reached by a link or a notification either.
+  if (featureOn != null && !featureOn(featureOfLocation(location))) return Routes.today;
   // Kid mode keeps the device in the kids corner (the parents page inside it can leave).
   if (kidMode && !location.startsWith('/kids') && location != Routes.player) return '/kids';
   if (location == Routes.onboarding) return Routes.today;
@@ -73,12 +82,19 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(settingsProvider.select((s) => s.onboarded), (_, _) => refresh.value++);
   ref.listen(authProvider, (_, _) => refresh.value++);
   ref.listen(kidModeProvider, (_, _) => refresh.value++);
+  ref.listen(featureOnProvider, (_, _) => refresh.value++);
   GoRoute tab(String path, Widget Function(BuildContext) b) => GoRoute(path: path, builder: (c, _) => b(c));
   final router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.today,
     refreshListenable: refresh,
-    redirect: (context, state) => redirectFor(state.matchedLocation, onboarded: ref.read(settingsProvider).onboarded, auth: ref.read(authProvider), kidMode: ref.read(kidModeProvider)),
+    redirect: (context, state) => redirectFor(
+      state.matchedLocation,
+      onboarded: ref.read(settingsProvider).onboarded,
+      auth: ref.read(authProvider),
+      kidMode: ref.read(kidModeProvider),
+      featureOn: ref.read(featureOnProvider),
+    ),
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -192,6 +208,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/review', builder: (_, _) => const ReviewScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/certificates', builder: (_, _) => const CertificatesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.about, builder: (_, _) => const AboutOrganisationScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.messages, builder: (_, _) => const MessagingScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.messageLog, builder: (_, _) => const MessageLogScreen()),
     ],
   );
   ref.onDispose(() {
@@ -201,18 +220,29 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class _MoreScreen extends StatelessWidget {
+class _MoreScreen extends ConsumerWidget {
   const _MoreScreen();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final tenant = ref.watch(tenantProvider);
+    final canMessage = ref.watch(canMessageProvider);
     Widget link(IconData icon, String label, String route) =>
         ListTile(leading: Icon(icon), title: Text(label), trailing: const Icon(Icons.chevron_right), onTap: () => context.push(route));
     return HubScreen(
       title: l10n.navMore,
       sections: [(title: null, entries: FeatureCatalog.more), (title: l10n.sectionCommunity, entries: FeatureCatalog.community)],
       footer: [
+        if (canMessage) ...[
+          Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionManage, style: Theme.of(context).textTheme.titleMedium)),
+          link(Icons.sms_outlined, l10n.messagePeople, Routes.messages),
+          link(Icons.history, l10n.messageLog, Routes.messageLog),
+        ],
+        if (tenant != null) ...[
+          Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(tenant.name, style: Theme.of(context).textTheme.titleMedium)),
+          link(Icons.info_outline, l10n.aboutOrganisation, Routes.about),
+        ],
         Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionAccount, style: Theme.of(context).textTheme.titleMedium)),
         link(Icons.account_circle_outlined, l10n.profile, Routes.profile),
         link(Icons.notifications_none, l10n.inbox, Routes.inbox),

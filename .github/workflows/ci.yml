@@ -43,6 +43,11 @@ jobs:
         with:
           name: app-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
+      # The organisation app (built after the upload: it writes the same APK path).
+      - run: flutter build apk --debug -t lib/main_tenant.dart
+        env:
+          UPASONA_APP_ID: com.softvence.org_management_app.org
+          UPASONA_APP_NAME: Upasona Org
 
   # macOS minutes cost more: build iOS only on main and on demand.
   ios:

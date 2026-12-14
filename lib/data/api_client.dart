@@ -11,6 +11,7 @@ class ApiClient {
     required this.tokens,
     String Function()? locale,
     String? Function()? timezone,
+    String? Function()? tenant,
     void Function()? onSessionEnded,
     HttpClientAdapter? adapter,
   }) : dio = Dio(_options(baseUrl)) {
@@ -19,11 +20,23 @@ class ApiClient {
       dio.httpClientAdapter = adapter;
       refreshDio.httpClientAdapter = adapter;
     }
+    // The organisation (tenant app) goes on every call, token refreshes included: the server
+    // keeps each organisation's accounts and data apart and routes by this header.
+    void addTenant(RequestOptions o) {
+      final t = tenant?.call();
+      if (t != null && t.isNotEmpty) o.headers['X-Tenant'] = t;
+    }
+
     dio.interceptors.add(InterceptorsWrapper(onRequest: (o, h) {
       final l = locale?.call();
       final tz = timezone?.call();
       if (l != null) o.headers['Accept-Language'] = l;
       if (tz != null) o.headers['X-Timezone'] = tz;
+      addTenant(o);
+      h.next(o);
+    }));
+    refreshDio.interceptors.add(InterceptorsWrapper(onRequest: (o, h) {
+      addTenant(o);
       h.next(o);
     }));
     auth = AuthInterceptor(dio: dio, refreshDio: refreshDio, store: tokens, onSessionEnded: onSessionEnded);

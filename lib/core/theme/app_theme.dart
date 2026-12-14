@@ -3,8 +3,9 @@ import 'package:material_ui/material_ui.dart';
 /// Saffron seed shared with the web client's accent colour.
 const seedColor = Color(0xFFC2611F);
 
-ThemeData buildTheme(Brightness brightness) {
-  final scheme = ColorScheme.fromSeed(seedColor: seedColor, brightness: brightness);
+/// The app's theme; the tenant app passes the organisation's colour as [seed].
+ThemeData buildTheme(Brightness brightness, {Color seed = seedColor}) {
+  final scheme = ColorScheme.fromSeed(seedColor: seed, brightness: brightness);
   return ThemeData(
     colorScheme: scheme,
     visualDensity: VisualDensity.adaptivePlatformDensity,

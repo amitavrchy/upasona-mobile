@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/tenant/tenant.dart';
 import '../../l10n/app_localizations.dart';
 
 /// One app feature reachable from a hub. [route] is null until the feature screen exists.
@@ -8,6 +9,9 @@ class FeatureEntry {
   final IconData icon;
   final String Function(AppLocalizations) label;
   final String? route;
+
+  /// The organisation feature this belongs to (hidden when the organisation turns it off).
+  String? get feature => route == null ? null : featureOfLocation(route!);
 }
 
 /// Hub contents. Features register their route here as they are built.

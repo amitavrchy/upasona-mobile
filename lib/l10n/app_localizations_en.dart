@@ -2920,4 +2920,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catMembership => 'Membership and dues';
+
+  @override
+  String get sectionManage => 'Manage';
+
+  @override
+  String get messagePeople => 'Message people';
+
+  @override
+  String get messageLog => 'Message log';
+
+  @override
+  String get aboutOrganisation => 'About us';
+
+  @override
+  String get noWhatsAppNumber => 'This number can\'t be used on WhatsApp';
+
+  @override
+  String get couldNotOpenSms => 'Couldn\'t open the SMS app';
+
+  @override
+  String get couldNotOpenWhatsApp => 'Couldn\'t open WhatsApp';
+
+  @override
+  String get couldNotOpenLink => 'Couldn\'t open this';
+
+  @override
+  String get audienceMembers => 'Members';
+
+  @override
+  String get audienceOwing => 'Dues owed';
+
+  @override
+  String get audiencePending => 'Waiting for approval';
+
+  @override
+  String get audienceStaff => 'Staff';
+
+  @override
+  String get audienceAll => 'Everyone';
+
+  @override
+  String get messagingHowItWorks =>
+      'Tap a person: your phone\'s SMS app or WhatsApp opens with their number and the message typed in. You press send.';
+
+  @override
+  String get messageTo => 'Send to';
+
+  @override
+  String get searchPeople => 'Name, phone or member no.';
+
+  @override
+  String get messagingOff => 'Messaging is turned off for this organisation.';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
+  String get channelWhatsApp => 'WhatsApp';
+
+  @override
+  String get messageTemplate => 'Template';
+
+  @override
+  String get messageText => 'Message';
+
+  @override
+  String unknownPlaceholders(String list) {
+    return 'Not filled in: $list';
+  }
+
+  @override
+  String signatureAdded(String signature) {
+    return 'Added at the end: $signature';
+  }
+
+  @override
+  String groupSms(int count) {
+    return 'One SMS to all ($count)';
+  }
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: 'No one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openedCount(int count) {
+    return '$count opened';
+  }
+
+  @override
+  String get noPeopleWithPhone => 'No one here has a phone number saved';
+
+  @override
+  String owes(String amount) {
+    return 'owes $amount';
+  }
+
+  @override
+  String get sendSms => 'Send SMS';
+
+  @override
+  String get sendWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get noMessagesYet => 'No messages yet';
+
+  @override
+  String sentBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get switchOrganisation => 'Switch organisation';
+
+  @override
+  String get switchOrganisationText =>
+      'You will be signed out and this organisation\'s data removed from this phone.';
+
+  @override
+  String orgPausedTitle(String name) {
+    return '$name is paused';
+  }
+
+  @override
+  String get orgPausedText =>
+      'This organisation\'s app is not available right now. Please contact them.';
+
+  @override
+  String get orgNotFoundTitle => 'Organisation not found';
+
+  @override
+  String get orgNotFoundText => 'Check the code with your organisation.';
+
+  @override
+  String get openMap => 'Open map';
+
+  @override
+  String get organisationCode => 'Organisation code';
+
+  @override
+  String get contactUs => 'Contact';
+
+  @override
+  String get orgCodeInvalid =>
+      'Codes use small letters, digits and dashes (at least 3)';
+
+  @override
+  String get joinOrganisationTitle => 'Your organisation';
+
+  @override
+  String get joinOrganisationText =>
+      'Enter the code your temple or organisation gave you.';
+
+  @override
+  String get findOrganisation => 'Or find it';
+
+  @override
+  String get searchByName => 'Search by name';
+
+  @override
+  String get noOrganisationsFound => 'No organisations found';
 }

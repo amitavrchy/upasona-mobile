@@ -2913,4 +2913,172 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get catMembership => 'সদস্যপদ ও চাঁদা';
+
+  @override
+  String get sectionManage => 'পরিচালনা';
+
+  @override
+  String get messagePeople => 'সবাইকে বার্তা পাঠান';
+
+  @override
+  String get messageLog => 'বার্তার হিসাব';
+
+  @override
+  String get aboutOrganisation => 'আমাদের সম্পর্কে';
+
+  @override
+  String get noWhatsAppNumber => 'এই নম্বরে WhatsApp পাঠানো যাবে না';
+
+  @override
+  String get couldNotOpenSms => 'SMS অ্যাপ খোলা গেল না';
+
+  @override
+  String get couldNotOpenWhatsApp => 'WhatsApp খোলা গেল না';
+
+  @override
+  String get couldNotOpenLink => 'এটি খোলা গেল না';
+
+  @override
+  String get audienceMembers => 'সদস্য';
+
+  @override
+  String get audienceOwing => 'বকেয়া আছে';
+
+  @override
+  String get audiencePending => 'অনুমোদনের অপেক্ষায়';
+
+  @override
+  String get audienceStaff => 'কর্মী';
+
+  @override
+  String get audienceAll => 'সবাই';
+
+  @override
+  String get messagingHowItWorks =>
+      'কারও নামে চাপ দিন: ফোনের SMS অ্যাপ বা WhatsApp তার নম্বর আর বার্তা লেখা অবস্থায় খুলবে। পাঠান চাপবেন আপনি।';
+
+  @override
+  String get messageTo => 'কাকে পাঠাবেন';
+
+  @override
+  String get searchPeople => 'নাম, ফোন বা সদস্য নম্বর';
+
+  @override
+  String get messagingOff => 'এই প্রতিষ্ঠানে বার্তা পাঠানো বন্ধ আছে।';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
+  String get channelWhatsApp => 'WhatsApp';
+
+  @override
+  String get messageTemplate => 'টেমপ্লেট';
+
+  @override
+  String get messageText => 'বার্তা';
+
+  @override
+  String unknownPlaceholders(String list) {
+    return 'পূরণ হবে না: $list';
+  }
+
+  @override
+  String signatureAdded(String signature) {
+    return 'শেষে যোগ হবে: $signature';
+  }
+
+  @override
+  String groupSms(int count) {
+    return 'সবাইকে একটি SMS ($count)';
+  }
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন',
+      zero: 'কেউ নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openedCount(int count) {
+    return '$count জনের জন্য খোলা হয়েছে';
+  }
+
+  @override
+  String get noPeopleWithPhone => 'এখানে কারও ফোন নম্বর সংরক্ষিত নেই';
+
+  @override
+  String owes(String amount) {
+    return 'বকেয়া $amount';
+  }
+
+  @override
+  String get sendSms => 'SMS পাঠান';
+
+  @override
+  String get sendWhatsApp => 'WhatsApp-এ পাঠান';
+
+  @override
+  String get noMessagesYet => 'এখনও কোনো বার্তা নেই';
+
+  @override
+  String sentBy(String name) {
+    return 'পাঠিয়েছেন $name';
+  }
+
+  @override
+  String get switchOrganisation => 'প্রতিষ্ঠান বদলান';
+
+  @override
+  String get switchOrganisationText =>
+      'আপনি সাইন আউট হবেন এবং এই ফোন থেকে এই প্রতিষ্ঠানের তথ্য মুছে যাবে।';
+
+  @override
+  String orgPausedTitle(String name) {
+    return '$name সাময়িকভাবে বন্ধ';
+  }
+
+  @override
+  String get orgPausedText =>
+      'এই প্রতিষ্ঠানের অ্যাপ এখন চালু নেই। অনুগ্রহ করে তাদের সাথে যোগাযোগ করুন।';
+
+  @override
+  String get orgNotFoundTitle => 'প্রতিষ্ঠান পাওয়া যায়নি';
+
+  @override
+  String get orgNotFoundText => 'আপনার প্রতিষ্ঠানের কাছে কোডটি মিলিয়ে নিন।';
+
+  @override
+  String get openMap => 'ম্যাপ খুলুন';
+
+  @override
+  String get organisationCode => 'প্রতিষ্ঠানের কোড';
+
+  @override
+  String get contactUs => 'যোগাযোগ';
+
+  @override
+  String get orgCodeInvalid =>
+      'কোডে ছোট হাতের অক্ষর, সংখ্যা আর ড্যাশ থাকে (কমপক্ষে ৩টি)';
+
+  @override
+  String get joinOrganisationTitle => 'আপনার প্রতিষ্ঠান';
+
+  @override
+  String get joinOrganisationText =>
+      'আপনার মন্দির বা প্রতিষ্ঠান যে কোড দিয়েছে সেটি লিখুন।';
+
+  @override
+  String get findOrganisation => 'অথবা খুঁজে নিন';
+
+  @override
+  String get searchByName => 'নাম দিয়ে খুঁজুন';
+
+  @override
+  String get noOrganisationsFound => 'কোনো প্রতিষ্ঠান পাওয়া যায়নি';
 }

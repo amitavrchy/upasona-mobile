@@ -73,6 +73,45 @@ foreground media playback (bhajan/audio), microphone (Sanskrit pronunciation), l
    ```
 Usage descriptions already present: microphone, location when in use.
 
+## The organisation app (second app)
+The same code builds two apps that install side by side:
+
+| | Entry point | Android id / name | What it shows |
+|---|---|---|---|
+| Main app | `lib/main.dart` | `com.softvence.org_management_app` / Upasona | Upasona's own content, unchanged |
+| Organisation app | `lib/main_tenant.dart` | per organisation (`UPASONA_APP_ID` / `UPASONA_APP_NAME`) | One organisation's own data, name, colours, logo and features |
+
+Each organisation is created in the admin panel (Organisations → New). It has its own users,
+content, members, donations and so on (a separate database schema on the server). Name, title,
+tagline, about text, logo, colour, contact details and which features are on are all set there
+and loaded by the app at start, so changing them needs no new build. A paused organisation's app
+shows a notice with its contact details.
+
+Two ways to ship it:
+- **One app per organisation** (its own name and package on the store):
+  `API_BASE_URL=https://api.example.org tool/tenant_build.sh <code> appbundle`.
+  The script reads the name and Android package set under "Own app build" in the admin panel
+  (`GET /tenants/<code>/build`) and bakes in the code (`--dart-define=TENANT_CODE=<code>`).
+- **One shared organisation app**: `tool/tenant_build.sh --shared appbundle`. People enter their
+  organisation's code once (or find it by name, if the organisation is listed) and can switch
+  from "About us" (switching signs out and clears that organisation's data on the phone).
+
+Pass the other values as usual with `DEFINES=config/prod.json`. Notes:
+- **Android**: `UPASONA_APP_ID`/`UPASONA_APP_NAME` (environment or `-P`) set `applicationId` and the launcher
+  label; without them the main app's are used. The launcher icon is the main app's: replace
+  `android/app/src/main/res/mipmap-*` with the organisation's (the script prints its icon URL).
+- **Push**: register each organisation app's package in Firebase and pass its `FIREBASE_APP_ID`
+  (and the rest) for that build; without it the app works without push notifications.
+- **iOS**: set the organisation's bundle id (`PRODUCT_BUNDLE_IDENTIFIER`, also the widget
+  extension's `.UpasonaWidget` suffix) and display name (`CFBundleDisplayName`) in Xcode or a
+  per-organisation xcconfig, then `tool/tenant_build.sh <code> ipa`.
+
+Staff (moderators and admins the organisation allows) get "Message people" under More: pick
+members, people with dues, people waiting for approval or staff, write or pick a template, and
+tap a person — the phone's SMS app or WhatsApp opens with the number and text filled in, and they
+press send. A text with no personal placeholders can go as one group SMS. No SMS or WhatsApp API
+is used; the server only logs what was opened. The same screen works in the main app for its staff.
+
 ## Home-screen widget
 Shows the next (or open) upasona with a live countdown, whether morning and evening are done
 today, and the daily mantra. The app writes the data whenever Today is shown

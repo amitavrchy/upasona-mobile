@@ -5415,6 +5415,288 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'সদস্যপদ ও চাঁদা'**
   String get catMembership;
+
+  /// No description provided for @sectionManage.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিচালনা'**
+  String get sectionManage;
+
+  /// No description provided for @messagePeople.
+  ///
+  /// In bn, this message translates to:
+  /// **'সবাইকে বার্তা পাঠান'**
+  String get messagePeople;
+
+  /// No description provided for @messageLog.
+  ///
+  /// In bn, this message translates to:
+  /// **'বার্তার হিসাব'**
+  String get messageLog;
+
+  /// No description provided for @aboutOrganisation.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমাদের সম্পর্কে'**
+  String get aboutOrganisation;
+
+  /// No description provided for @noWhatsAppNumber.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই নম্বরে WhatsApp পাঠানো যাবে না'**
+  String get noWhatsAppNumber;
+
+  /// No description provided for @couldNotOpenSms.
+  ///
+  /// In bn, this message translates to:
+  /// **'SMS অ্যাপ খোলা গেল না'**
+  String get couldNotOpenSms;
+
+  /// No description provided for @couldNotOpenWhatsApp.
+  ///
+  /// In bn, this message translates to:
+  /// **'WhatsApp খোলা গেল না'**
+  String get couldNotOpenWhatsApp;
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In bn, this message translates to:
+  /// **'এটি খোলা গেল না'**
+  String get couldNotOpenLink;
+
+  /// No description provided for @audienceMembers.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য'**
+  String get audienceMembers;
+
+  /// No description provided for @audienceOwing.
+  ///
+  /// In bn, this message translates to:
+  /// **'বকেয়া আছে'**
+  String get audienceOwing;
+
+  /// No description provided for @audiencePending.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুমোদনের অপেক্ষায়'**
+  String get audiencePending;
+
+  /// No description provided for @audienceStaff.
+  ///
+  /// In bn, this message translates to:
+  /// **'কর্মী'**
+  String get audienceStaff;
+
+  /// No description provided for @audienceAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সবাই'**
+  String get audienceAll;
+
+  /// No description provided for @messagingHowItWorks.
+  ///
+  /// In bn, this message translates to:
+  /// **'কারও নামে চাপ দিন: ফোনের SMS অ্যাপ বা WhatsApp তার নম্বর আর বার্তা লেখা অবস্থায় খুলবে। পাঠান চাপবেন আপনি।'**
+  String get messagingHowItWorks;
+
+  /// No description provided for @messageTo.
+  ///
+  /// In bn, this message translates to:
+  /// **'কাকে পাঠাবেন'**
+  String get messageTo;
+
+  /// No description provided for @searchPeople.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম, ফোন বা সদস্য নম্বর'**
+  String get searchPeople;
+
+  /// No description provided for @messagingOff.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্রতিষ্ঠানে বার্তা পাঠানো বন্ধ আছে।'**
+  String get messagingOff;
+
+  /// No description provided for @channelSms.
+  ///
+  /// In bn, this message translates to:
+  /// **'SMS'**
+  String get channelSms;
+
+  /// No description provided for @channelWhatsApp.
+  ///
+  /// In bn, this message translates to:
+  /// **'WhatsApp'**
+  String get channelWhatsApp;
+
+  /// No description provided for @messageTemplate.
+  ///
+  /// In bn, this message translates to:
+  /// **'টেমপ্লেট'**
+  String get messageTemplate;
+
+  /// No description provided for @messageText.
+  ///
+  /// In bn, this message translates to:
+  /// **'বার্তা'**
+  String get messageText;
+
+  /// No description provided for @unknownPlaceholders.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূরণ হবে না: {list}'**
+  String unknownPlaceholders(String list);
+
+  /// No description provided for @signatureAdded.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষে যোগ হবে: {signature}'**
+  String signatureAdded(String signature);
+
+  /// No description provided for @groupSms.
+  ///
+  /// In bn, this message translates to:
+  /// **'সবাইকে একটি SMS ({count})'**
+  String groupSms(int count);
+
+  /// No description provided for @peopleCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count, plural, =0{কেউ নেই} other{{count} জন}}'**
+  String peopleCount(int count);
+
+  /// No description provided for @openedCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{count} জনের জন্য খোলা হয়েছে'**
+  String openedCount(int count);
+
+  /// No description provided for @noPeopleWithPhone.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখানে কারও ফোন নম্বর সংরক্ষিত নেই'**
+  String get noPeopleWithPhone;
+
+  /// No description provided for @owes.
+  ///
+  /// In bn, this message translates to:
+  /// **'বকেয়া {amount}'**
+  String owes(String amount);
+
+  /// No description provided for @sendSms.
+  ///
+  /// In bn, this message translates to:
+  /// **'SMS পাঠান'**
+  String get sendSms;
+
+  /// No description provided for @sendWhatsApp.
+  ///
+  /// In bn, this message translates to:
+  /// **'WhatsApp-এ পাঠান'**
+  String get sendWhatsApp;
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনও কোনো বার্তা নেই'**
+  String get noMessagesYet;
+
+  /// No description provided for @sentBy.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠিয়েছেন {name}'**
+  String sentBy(String name);
+
+  /// No description provided for @switchOrganisation.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিষ্ঠান বদলান'**
+  String get switchOrganisation;
+
+  /// No description provided for @switchOrganisationText.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি সাইন আউট হবেন এবং এই ফোন থেকে এই প্রতিষ্ঠানের তথ্য মুছে যাবে।'**
+  String get switchOrganisationText;
+
+  /// No description provided for @orgPausedTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'{name} সাময়িকভাবে বন্ধ'**
+  String orgPausedTitle(String name);
+
+  /// No description provided for @orgPausedText.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্রতিষ্ঠানের অ্যাপ এখন চালু নেই। অনুগ্রহ করে তাদের সাথে যোগাযোগ করুন।'**
+  String get orgPausedText;
+
+  /// No description provided for @orgNotFoundTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিষ্ঠান পাওয়া যায়নি'**
+  String get orgNotFoundTitle;
+
+  /// No description provided for @orgNotFoundText.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার প্রতিষ্ঠানের কাছে কোডটি মিলিয়ে নিন।'**
+  String get orgNotFoundText;
+
+  /// No description provided for @openMap.
+  ///
+  /// In bn, this message translates to:
+  /// **'ম্যাপ খুলুন'**
+  String get openMap;
+
+  /// No description provided for @organisationCode.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিষ্ঠানের কোড'**
+  String get organisationCode;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In bn, this message translates to:
+  /// **'যোগাযোগ'**
+  String get contactUs;
+
+  /// No description provided for @orgCodeInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোডে ছোট হাতের অক্ষর, সংখ্যা আর ড্যাশ থাকে (কমপক্ষে ৩টি)'**
+  String get orgCodeInvalid;
+
+  /// No description provided for @joinOrganisationTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার প্রতিষ্ঠান'**
+  String get joinOrganisationTitle;
+
+  /// No description provided for @joinOrganisationText.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার মন্দির বা প্রতিষ্ঠান যে কোড দিয়েছে সেটি লিখুন।'**
+  String get joinOrganisationText;
+
+  /// No description provided for @findOrganisation.
+  ///
+  /// In bn, this message translates to:
+  /// **'অথবা খুঁজে নিন'**
+  String get findOrganisation;
+
+  /// No description provided for @searchByName.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম দিয়ে খুঁজুন'**
+  String get searchByName;
+
+  /// No description provided for @noOrganisationsFound.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোনো প্রতিষ্ঠান পাওয়া যায়নি'**
+  String get noOrganisationsFound;
 }
 
 class _AppLocalizationsDelegate

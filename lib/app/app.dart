@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/notifications/notification_binder.dart';
 import '../core/settings/settings.dart';
+import '../core/tenant/tenant.dart';
+import '../core/tenant/tenant_screens.dart';
 import '../core/theme/app_theme.dart';
 import '../data/sync/sync_providers.dart';
 import '../l10n/app_localizations.dart';
@@ -26,11 +28,17 @@ class UpasonaApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    final tenant = ref.watch(tenantProvider);
+    // The organisation's preferred language, until the person picks one themselves.
+    ref.listen(tenantProvider, (_, t) {
+      if (t != null) applyTenantLanguage(ref, t);
+    });
+    final seed = tenant?.primaryColor ?? seedColor;
     return MaterialApp.router(
-      onGenerateTitle: (c) => AppLocalizations.of(c).appName,
+      onGenerateTitle: (c) => tenant?.appName ?? AppLocalizations.of(c).appName,
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light, seed: seed),
+      darkTheme: buildTheme(Brightness.dark, seed: seed),
       themeMode: settings.themeMode,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -41,7 +49,7 @@ class UpasonaApp extends ConsumerWidget {
         final mq = MediaQuery.of(context);
         return MediaQuery(
           data: mq.copyWith(textScaler: _ScaledTextScaler(mq.textScaler, settings.textScale)),
-          child: NotificationBinder(child: SyncScheduler(child: child ?? const SizedBox.shrink())),
+          child: TenantGate(child: NotificationBinder(child: SyncScheduler(child: child ?? const SizedBox.shrink()))),
         );
       },
     );
@@ -71,3 +79,6 @@ class _ScaledTextScaler extends TextScaler {
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
+
+/// The app's name as shown in app bars: the organisation's in the tenant app, else Upasona.
+String appTitle(BuildContext context, WidgetRef ref) => ref.watch(appTitleProvider) ?? context.l10n.appName;
