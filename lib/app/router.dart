@@ -12,6 +12,7 @@ import '../features/chat/chat_screens.dart';
 import '../features/community/donations.dart';
 import '../features/community/events.dart';
 import '../features/community/forum.dart';
+import '../features/community/membership.dart';
 import '../features/community/pandits_screens.dart';
 import '../features/community/temples_screens.dart';
 import '../features/daily/daily.dart';
@@ -151,6 +152,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate', builder: (_, _) => const CampaignsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/mine', builder: (_, _) => const MyDonationsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/status/:id', builder: (_, s) => DonationStatusScreen(id: s.pathParameters['id']!, token: s.uri.queryParameters['token'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/donate/appeals/:id', builder: (_, s) => AppealScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/membership', builder: (_, _) => const MembershipScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/membership/pay', builder: (_, _) => const PayDuesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/:id', builder: (_, s) => CampaignScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/pandits', builder: (_, _) => const PanditsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/pandits/bookings', builder: (_, _) => const MyBookingsScreen()),

@@ -1449,5 +1449,157 @@
   "zoomIn": "বড় করুন",
   "zoomOut": "ছোট করুন",
   "readAloud": "জোরে পড়ে শোনান",
-  "stopReading": "পড়া থামান"
+  "stopReading": "পড়া থামান",
+  "featMembership": "সদস্যপদ",
+  "memberSubtitle": "সংগঠনের সদস্য হোন ও মাসিক চাঁদা দিন",
+  "memberSignIn": "সদস্যপদের আবেদন বা চাঁদা দিতে সাইন ইন করুন",
+  "memberApply": "সদস্যপদের জন্য আবেদন",
+  "memberApplyIntro": "সদস্যপদের ধরন বেছে নিন। কমিটি প্রতিটি আবেদন দেখে আপনাকে জানাবে।",
+  "memberClosed": "এখন সদস্যপদের আবেদন বন্ধ আছে।",
+  "memberType": "সদস্যপদের ধরন",
+  "memberPerMonth": "মাসে {amount}",
+  "@memberPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberNoDues": "মাসিক চাঁদা নেই",
+  "memberFullName": "পূর্ণ নাম",
+  "memberPhone": "ফোন",
+  "memberAddress": "ঠিকানা",
+  "memberNote": "কমিটির জন্য বার্তা",
+  "memberSubmit": "আবেদন পাঠান",
+  "memberApplied": "আবেদন পাঠানো হয়েছে। পর্যালোচনার পর আপনাকে জানানো হবে।",
+  "memberPending": "আপনার আবেদন পর্যালোচনা চলছে।",
+  "memberWithdraw": "আবেদন প্রত্যাহার",
+  "memberRejected": "আপনার আবেদন গৃহীত হয়নি।",
+  "memberApplyAgain": "আবার আবেদন করুন",
+  "memberSuspended": "আপনার সদস্যপদ স্থগিত আছে।",
+  "memberCancelled": "আপনার সদস্যপদ শেষ হয়েছে।",
+  "memberNo": "সদস্য নং {no}",
+  "@memberNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "memberSince": "{date} থেকে সদস্য",
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "memberCard": "সদস্য কার্ড",
+  "memberStatusPending": "পর্যালোচনাধীন",
+  "memberStatusActive": "সক্রিয়",
+  "memberStatusRejected": "গৃহীত হয়নি",
+  "memberStatusSuspended": "স্থগিত",
+  "memberStatusCancelled": "শেষ",
+  "memberOwed": "বকেয়া চাঁদা",
+  "memberOwedMonths": "{n} মাস",
+  "@memberOwedMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "memberAllPaid": "সব চাঁদা পরিশোধিত",
+  "memberPaidThrough": "{month} পর্যন্ত পরিশোধিত",
+  "@memberPaidThrough": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "memberAwaiting": "যাচাইয়ের অপেক্ষায়: {amount}",
+  "@memberAwaiting": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberPay": "চাঁদা দিন",
+  "memberDues": "মাসিক চাঁদা",
+  "memberPayments": "পেমেন্ট",
+  "memberReceipt": "রসিদ",
+  "memberMonthlyFee": "মাসিক চাঁদা: {amount}",
+  "@memberMonthlyFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDueBy": "প্রতি মাসের {day} তারিখের মধ্যে",
+  "@memberDueBy": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDue": "বাকি",
+  "duePaid": "পরিশোধিত",
+  "dueWaived": "মওকুফ",
+  "payStatusSubmitted": "যাচাইয়ের অপেক্ষায়",
+  "payStatusVerified": "যাচাইকৃত",
+  "payStatusRejected": "মেলেনি",
+  "payTitle": "চাঁদা দিন",
+  "paySteps": "এই অ্যাকাউন্টগুলোর যেকোনো একটিতে টাকা পাঠান, তারপর নিচে ট্রানজেকশন আইডি দিন। কমিটি যাচাই করে রসিদ পাঠাবে।",
+  "payWhere": "কোথায় পাঠাবেন",
+  "payWhereNone": "চাঁদা কোথায় পাঠাবেন তা কমিটির কাছে জেনে নিন।",
+  "payCopy": "নম্বর কপি করুন",
+  "payCopied": "কপি হয়েছে",
+  "payMonths": "যে মাসগুলোর চাঁদা দিচ্ছেন",
+  "payAhead": "অগ্রিম",
+  "payNothing": "এখন দেওয়ার মতো কিছু নেই।",
+  "payAmount": "পাঠানো টাকা",
+  "payExpected": "বাছাই করা মাসগুলোর মোট {amount}",
+  "@payExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payMethod": "যেভাবে পাঠিয়েছেন",
+  "payTrx": "ট্রানজেকশন আইডি",
+  "payTrxHelp": "নিশ্চিতকরণ এসএমএস বা অ্যাপ থেকে, যেমন 9AB3CD4EF5",
+  "payTrxInvalid": "সঠিক ট্রানজেকশন আইডি দিন (৪টির বেশি অক্ষর/সংখ্যা)",
+  "payPayer": "যে নম্বর/অ্যাকাউন্ট থেকে পাঠিয়েছেন",
+  "payPaidOn": "পাঠানোর তারিখ",
+  "payNote": "নোট (ঐচ্ছিক)",
+  "paySubmit": "পেমেন্ট জমা দিন",
+  "paySent": "ধন্যবাদ। কমিটি আপনার পেমেন্ট যাচাই করে রসিদ পাঠাবে।",
+  "payOnly": "শুধু সদস্যরা চাঁদা দিতে পারেন।",
+  "appealRecent": "দানের আবেদন",
+  "appealTitle": "দানের আবেদন",
+  "appealSuggested": "প্রস্তাবিত: {amount}",
+  "@appealSuggested": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appealDeadline": "{date}-এর মধ্যে দান করুন",
+  "@appealDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appealGive": "এখন দান করুন",
+  "appealNoCampaign": "দান করতে কমিটির সাথে যোগাযোগ করুন।",
+  "catDonationAppeal": "দানের আবেদন",
+  "catMembership": "সদস্যপদ ও চাঁদা"
 }

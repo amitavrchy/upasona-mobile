@@ -4965,6 +4965,456 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'পড়া থামান'**
   String get stopReading;
+
+  /// No description provided for @featMembership.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদ'**
+  String get featMembership;
+
+  /// No description provided for @memberSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংগঠনের সদস্য হোন ও মাসিক চাঁদা দিন'**
+  String get memberSubtitle;
+
+  /// No description provided for @memberSignIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদের আবেদন বা চাঁদা দিতে সাইন ইন করুন'**
+  String get memberSignIn;
+
+  /// No description provided for @memberApply.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদের জন্য আবেদন'**
+  String get memberApply;
+
+  /// No description provided for @memberApplyIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদের ধরন বেছে নিন। কমিটি প্রতিটি আবেদন দেখে আপনাকে জানাবে।'**
+  String get memberApplyIntro;
+
+  /// No description provided for @memberClosed.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন সদস্যপদের আবেদন বন্ধ আছে।'**
+  String get memberClosed;
+
+  /// No description provided for @memberType.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদের ধরন'**
+  String get memberType;
+
+  /// No description provided for @memberPerMonth.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাসে {amount}'**
+  String memberPerMonth(String amount);
+
+  /// No description provided for @memberNoDues.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাসিক চাঁদা নেই'**
+  String get memberNoDues;
+
+  /// No description provided for @memberFullName.
+  ///
+  /// In bn, this message translates to:
+  /// **'পূর্ণ নাম'**
+  String get memberFullName;
+
+  /// No description provided for @memberPhone.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোন'**
+  String get memberPhone;
+
+  /// No description provided for @memberAddress.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিকানা'**
+  String get memberAddress;
+
+  /// No description provided for @memberNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'কমিটির জন্য বার্তা'**
+  String get memberNote;
+
+  /// No description provided for @memberSubmit.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবেদন পাঠান'**
+  String get memberSubmit;
+
+  /// No description provided for @memberApplied.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবেদন পাঠানো হয়েছে। পর্যালোচনার পর আপনাকে জানানো হবে।'**
+  String get memberApplied;
+
+  /// No description provided for @memberPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার আবেদন পর্যালোচনা চলছে।'**
+  String get memberPending;
+
+  /// No description provided for @memberWithdraw.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবেদন প্রত্যাহার'**
+  String get memberWithdraw;
+
+  /// No description provided for @memberRejected.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার আবেদন গৃহীত হয়নি।'**
+  String get memberRejected;
+
+  /// No description provided for @memberApplyAgain.
+  ///
+  /// In bn, this message translates to:
+  /// **'আবার আবেদন করুন'**
+  String get memberApplyAgain;
+
+  /// No description provided for @memberSuspended.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সদস্যপদ স্থগিত আছে।'**
+  String get memberSuspended;
+
+  /// No description provided for @memberCancelled.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সদস্যপদ শেষ হয়েছে।'**
+  String get memberCancelled;
+
+  /// No description provided for @memberNo.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য নং {no}'**
+  String memberNo(String no);
+
+  /// No description provided for @memberSince.
+  ///
+  /// In bn, this message translates to:
+  /// **'{date} থেকে সদস্য'**
+  String memberSince(String date);
+
+  /// No description provided for @memberCard.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য কার্ড'**
+  String get memberCard;
+
+  /// No description provided for @memberStatusPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'পর্যালোচনাধীন'**
+  String get memberStatusPending;
+
+  /// No description provided for @memberStatusActive.
+  ///
+  /// In bn, this message translates to:
+  /// **'সক্রিয়'**
+  String get memberStatusActive;
+
+  /// No description provided for @memberStatusRejected.
+  ///
+  /// In bn, this message translates to:
+  /// **'গৃহীত হয়নি'**
+  String get memberStatusRejected;
+
+  /// No description provided for @memberStatusSuspended.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্থগিত'**
+  String get memberStatusSuspended;
+
+  /// No description provided for @memberStatusCancelled.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ'**
+  String get memberStatusCancelled;
+
+  /// No description provided for @memberOwed.
+  ///
+  /// In bn, this message translates to:
+  /// **'বকেয়া চাঁদা'**
+  String get memberOwed;
+
+  /// No description provided for @memberOwedMonths.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মাস'**
+  String memberOwedMonths(int n);
+
+  /// No description provided for @memberAllPaid.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব চাঁদা পরিশোধিত'**
+  String get memberAllPaid;
+
+  /// No description provided for @memberPaidThrough.
+  ///
+  /// In bn, this message translates to:
+  /// **'{month} পর্যন্ত পরিশোধিত'**
+  String memberPaidThrough(String month);
+
+  /// No description provided for @memberAwaiting.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইয়ের অপেক্ষায়: {amount}'**
+  String memberAwaiting(String amount);
+
+  /// No description provided for @memberPay.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা দিন'**
+  String get memberPay;
+
+  /// No description provided for @memberDues.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাসিক চাঁদা'**
+  String get memberDues;
+
+  /// No description provided for @memberPayments.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট'**
+  String get memberPayments;
+
+  /// No description provided for @memberReceipt.
+  ///
+  /// In bn, this message translates to:
+  /// **'রসিদ'**
+  String get memberReceipt;
+
+  /// No description provided for @memberMonthlyFee.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাসিক চাঁদা: {amount}'**
+  String memberMonthlyFee(String amount);
+
+  /// No description provided for @memberDueBy.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতি মাসের {day} তারিখের মধ্যে'**
+  String memberDueBy(int day);
+
+  /// No description provided for @dueDue.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাকি'**
+  String get dueDue;
+
+  /// No description provided for @duePaid.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরিশোধিত'**
+  String get duePaid;
+
+  /// No description provided for @dueWaived.
+  ///
+  /// In bn, this message translates to:
+  /// **'মওকুফ'**
+  String get dueWaived;
+
+  /// No description provided for @payStatusSubmitted.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইয়ের অপেক্ষায়'**
+  String get payStatusSubmitted;
+
+  /// No description provided for @payStatusVerified.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাচাইকৃত'**
+  String get payStatusVerified;
+
+  /// No description provided for @payStatusRejected.
+  ///
+  /// In bn, this message translates to:
+  /// **'মেলেনি'**
+  String get payStatusRejected;
+
+  /// No description provided for @payTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা দিন'**
+  String get payTitle;
+
+  /// No description provided for @paySteps.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই অ্যাকাউন্টগুলোর যেকোনো একটিতে টাকা পাঠান, তারপর নিচে ট্রানজেকশন আইডি দিন। কমিটি যাচাই করে রসিদ পাঠাবে।'**
+  String get paySteps;
+
+  /// No description provided for @payWhere.
+  ///
+  /// In bn, this message translates to:
+  /// **'কোথায় পাঠাবেন'**
+  String get payWhere;
+
+  /// No description provided for @payWhereNone.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা কোথায় পাঠাবেন তা কমিটির কাছে জেনে নিন।'**
+  String get payWhereNone;
+
+  /// No description provided for @payCopy.
+  ///
+  /// In bn, this message translates to:
+  /// **'নম্বর কপি করুন'**
+  String get payCopy;
+
+  /// No description provided for @payCopied.
+  ///
+  /// In bn, this message translates to:
+  /// **'কপি হয়েছে'**
+  String get payCopied;
+
+  /// No description provided for @payMonths.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে মাসগুলোর চাঁদা দিচ্ছেন'**
+  String get payMonths;
+
+  /// No description provided for @payAhead.
+  ///
+  /// In bn, this message translates to:
+  /// **'অগ্রিম'**
+  String get payAhead;
+
+  /// No description provided for @payNothing.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন দেওয়ার মতো কিছু নেই।'**
+  String get payNothing;
+
+  /// No description provided for @payAmount.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠানো টাকা'**
+  String get payAmount;
+
+  /// No description provided for @payExpected.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাছাই করা মাসগুলোর মোট {amount}'**
+  String payExpected(String amount);
+
+  /// No description provided for @payMethod.
+  ///
+  /// In bn, this message translates to:
+  /// **'যেভাবে পাঠিয়েছেন'**
+  String get payMethod;
+
+  /// No description provided for @payTrx.
+  ///
+  /// In bn, this message translates to:
+  /// **'ট্রানজেকশন আইডি'**
+  String get payTrx;
+
+  /// No description provided for @payTrxHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'নিশ্চিতকরণ এসএমএস বা অ্যাপ থেকে, যেমন 9AB3CD4EF5'**
+  String get payTrxHelp;
+
+  /// No description provided for @payTrxInvalid.
+  ///
+  /// In bn, this message translates to:
+  /// **'সঠিক ট্রানজেকশন আইডি দিন (৪টির বেশি অক্ষর/সংখ্যা)'**
+  String get payTrxInvalid;
+
+  /// No description provided for @payPayer.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে নম্বর/অ্যাকাউন্ট থেকে পাঠিয়েছেন'**
+  String get payPayer;
+
+  /// No description provided for @payPaidOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠানোর তারিখ'**
+  String get payPaidOn;
+
+  /// No description provided for @payNote.
+  ///
+  /// In bn, this message translates to:
+  /// **'নোট (ঐচ্ছিক)'**
+  String get payNote;
+
+  /// No description provided for @paySubmit.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট জমা দিন'**
+  String get paySubmit;
+
+  /// No description provided for @paySent.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধন্যবাদ। কমিটি আপনার পেমেন্ট যাচাই করে রসিদ পাঠাবে।'**
+  String get paySent;
+
+  /// No description provided for @payOnly.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুধু সদস্যরা চাঁদা দিতে পারেন।'**
+  String get payOnly;
+
+  /// No description provided for @appealRecent.
+  ///
+  /// In bn, this message translates to:
+  /// **'দানের আবেদন'**
+  String get appealRecent;
+
+  /// No description provided for @appealTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'দানের আবেদন'**
+  String get appealTitle;
+
+  /// No description provided for @appealSuggested.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্তাবিত: {amount}'**
+  String appealSuggested(String amount);
+
+  /// No description provided for @appealDeadline.
+  ///
+  /// In bn, this message translates to:
+  /// **'{date}-এর মধ্যে দান করুন'**
+  String appealDeadline(String date);
+
+  /// No description provided for @appealGive.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন দান করুন'**
+  String get appealGive;
+
+  /// No description provided for @appealNoCampaign.
+  ///
+  /// In bn, this message translates to:
+  /// **'দান করতে কমিটির সাথে যোগাযোগ করুন।'**
+  String get appealNoCampaign;
+
+  /// No description provided for @catDonationAppeal.
+  ///
+  /// In bn, this message translates to:
+  /// **'দানের আবেদন'**
+  String get catDonationAppeal;
+
+  /// No description provided for @catMembership.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদ ও চাঁদা'**
+  String get catMembership;
 }
 
 class _AppLocalizationsDelegate

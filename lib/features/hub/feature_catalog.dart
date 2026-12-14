@@ -39,6 +39,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.person_outline, (l) => l.featPandits, route: '/pandits'),
     FeatureEntry(Icons.event, (l) => l.featEvents, route: '/events'),
     FeatureEntry(Icons.volunteer_activism, (l) => l.featDonations, route: '/donate'),
+    FeatureEntry(Icons.card_membership, (l) => l.featMembership, route: '/membership'),
     FeatureEntry(Icons.forum, (l) => l.featForum, route: '/forum'),
   ];
 }

@@ -2662,4 +2662,255 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stopReading => 'पढ़ना रोकें';
+
+  @override
+  String get featMembership => 'सदस्यता';
+
+  @override
+  String get memberSubtitle => 'संगठन के सदस्य बनें और मासिक शुल्क दें';
+
+  @override
+  String get memberSignIn => 'सदस्यता आवेदन या शुल्क के लिए साइन इन करें';
+
+  @override
+  String get memberApply => 'सदस्यता के लिए आवेदन';
+
+  @override
+  String get memberApplyIntro =>
+      'सदस्यता प्रकार चुनें। समिति हर आवेदन देखकर आपको सूचित करेगी।';
+
+  @override
+  String get memberClosed => 'अभी सदस्यता आवेदन बंद हैं।';
+
+  @override
+  String get memberType => 'सदस्यता प्रकार';
+
+  @override
+  String memberPerMonth(String amount) {
+    return '$amount प्रति माह';
+  }
+
+  @override
+  String get memberNoDues => 'कोई मासिक शुल्क नहीं';
+
+  @override
+  String get memberFullName => 'पूरा नाम';
+
+  @override
+  String get memberPhone => 'फ़ोन';
+
+  @override
+  String get memberAddress => 'पता';
+
+  @override
+  String get memberNote => 'समिति के लिए संदेश';
+
+  @override
+  String get memberSubmit => 'आवेदन भेजें';
+
+  @override
+  String get memberApplied =>
+      'आवेदन भेजा गया। समीक्षा के बाद आपको सूचित किया जाएगा।';
+
+  @override
+  String get memberPending => 'आपके आवेदन की समीक्षा हो रही है।';
+
+  @override
+  String get memberWithdraw => 'आवेदन वापस लें';
+
+  @override
+  String get memberRejected => 'आपका आवेदन स्वीकार नहीं हुआ।';
+
+  @override
+  String get memberApplyAgain => 'फिर से आवेदन करें';
+
+  @override
+  String get memberSuspended => 'आपकी सदस्यता निलंबित है।';
+
+  @override
+  String get memberCancelled => 'आपकी सदस्यता समाप्त हो गई है।';
+
+  @override
+  String memberNo(String no) {
+    return 'सदस्य संख्या $no';
+  }
+
+  @override
+  String memberSince(String date) {
+    return '$date से सदस्य';
+  }
+
+  @override
+  String get memberCard => 'सदस्यता कार्ड';
+
+  @override
+  String get memberStatusPending => 'समीक्षाधीन';
+
+  @override
+  String get memberStatusActive => 'सक्रिय';
+
+  @override
+  String get memberStatusRejected => 'स्वीकृत नहीं';
+
+  @override
+  String get memberStatusSuspended => 'निलंबित';
+
+  @override
+  String get memberStatusCancelled => 'समाप्त';
+
+  @override
+  String get memberOwed => 'बकाया शुल्क';
+
+  @override
+  String memberOwedMonths(int n) {
+    return '$n महीने';
+  }
+
+  @override
+  String get memberAllPaid => 'सारा शुल्क चुकाया गया';
+
+  @override
+  String memberPaidThrough(String month) {
+    return '$month तक चुकाया गया';
+  }
+
+  @override
+  String memberAwaiting(String amount) {
+    return 'सत्यापन की प्रतीक्षा: $amount';
+  }
+
+  @override
+  String get memberPay => 'शुल्क दें';
+
+  @override
+  String get memberDues => 'मासिक शुल्क';
+
+  @override
+  String get memberPayments => 'भुगतान';
+
+  @override
+  String get memberReceipt => 'रसीद';
+
+  @override
+  String memberMonthlyFee(String amount) {
+    return 'मासिक शुल्क: $amount';
+  }
+
+  @override
+  String memberDueBy(int day) {
+    return 'हर महीने की $day तारीख तक';
+  }
+
+  @override
+  String get dueDue => 'बकाया';
+
+  @override
+  String get duePaid => 'चुकाया';
+
+  @override
+  String get dueWaived => 'माफ़';
+
+  @override
+  String get payStatusSubmitted => 'सत्यापन की प्रतीक्षा';
+
+  @override
+  String get payStatusVerified => 'सत्यापित';
+
+  @override
+  String get payStatusRejected => 'मेल नहीं खाया';
+
+  @override
+  String get payTitle => 'शुल्क दें';
+
+  @override
+  String get paySteps =>
+      'इनमें से किसी खाते में राशि भेजें, फिर नीचे ट्रांज़ैक्शन आईडी दर्ज करें। समिति जाँच कर रसीद भेजेगी।';
+
+  @override
+  String get payWhere => 'कहाँ भेजें';
+
+  @override
+  String get payWhereNone => 'शुल्क कहाँ भेजें, समिति से पूछें।';
+
+  @override
+  String get payCopy => 'नंबर कॉपी करें';
+
+  @override
+  String get payCopied => 'कॉपी हुआ';
+
+  @override
+  String get payMonths => 'किन महीनों का भुगतान';
+
+  @override
+  String get payAhead => 'अग्रिम';
+
+  @override
+  String get payNothing => 'अभी कुछ देय नहीं है।';
+
+  @override
+  String get payAmount => 'भेजी गई राशि';
+
+  @override
+  String payExpected(String amount) {
+    return 'चुने गए महीनों का योग $amount';
+  }
+
+  @override
+  String get payMethod => 'किससे भेजा';
+
+  @override
+  String get payTrx => 'ट्रांज़ैक्शन आईडी';
+
+  @override
+  String get payTrxHelp => 'पुष्टि एसएमएस या ऐप से, जैसे 9AB3CD4EF5';
+
+  @override
+  String get payTrxInvalid =>
+      'मान्य ट्रांज़ैक्शन आईडी दर्ज करें (4 या अधिक अक्षर/अंक)';
+
+  @override
+  String get payPayer => 'किस नंबर/खाते से भेजा';
+
+  @override
+  String get payPaidOn => 'भुगतान की तारीख';
+
+  @override
+  String get payNote => 'नोट (वैकल्पिक)';
+
+  @override
+  String get paySubmit => 'भुगतान जमा करें';
+
+  @override
+  String get paySent => 'धन्यवाद। समिति आपका भुगतान सत्यापित करके रसीद भेजेगी।';
+
+  @override
+  String get payOnly => 'केवल सदस्य शुल्क दे सकते हैं।';
+
+  @override
+  String get appealRecent => 'अपीलें';
+
+  @override
+  String get appealTitle => 'दान अपील';
+
+  @override
+  String appealSuggested(String amount) {
+    return 'सुझाई गई राशि: $amount';
+  }
+
+  @override
+  String appealDeadline(String date) {
+    return '$date तक दान करें';
+  }
+
+  @override
+  String get appealGive => 'अभी दान करें';
+
+  @override
+  String get appealNoCampaign => 'दान के लिए समिति से संपर्क करें।';
+
+  @override
+  String get catDonationAppeal => 'दान अपीलें';
+
+  @override
+  String get catMembership => 'सदस्यता और शुल्क';
 }
