@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../theme/app_theme.dart';
+import 'audio_handler.dart';
 import 'audio_providers.dart';
 
 String formatDuration(Duration d) {
@@ -107,6 +108,8 @@ class PlayerScreen extends ConsumerWidget {
                     Text('${l10n.speed}:'),
                     for (final s in speeds) ChoiceChip(label: Text('${s}x'), selected: (state?.speed ?? 1) == s, onSelected: (_) => h.setSpeed(s)),
                   ]),
+                  const SizedBox(height: 8),
+                  SleepTimerButton(handler: h),
                   if (queue.length > 1) ...[
                     const SizedBox(height: 16),
                     for (var i = 0; i < queue.length; i++)
@@ -121,6 +124,69 @@ class PlayerScreen extends ConsumerWidget {
                 ]),
               ),
             ]),
+    );
+  }
+}
+
+/// Sleep timer: pick 5–60 minutes or the end of the track; shows what's set and lets you cancel.
+class SleepTimerButton extends StatelessWidget {
+  const SleepTimerButton({super.key, required this.handler});
+  final UpasonaAudioHandler handler;
+
+  static const minutes = [5, 10, 15, 30, 45, 60];
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return ValueListenableBuilder<SleepTimer?>(
+      valueListenable: handler.sleepTimer,
+      builder: (context, timer, _) {
+        final label = switch (timer) {
+          null => l.sleepTimer,
+          SleepTimer(endOfTrack: true) => l.sleepEndOfTrack,
+          SleepTimer(:final at?) => l.sleepUntil(TimeOfDay.fromDateTime(at).format(context)),
+          _ => l.sleepTimer,
+        };
+        return Center(
+          child: OutlinedButton.icon(
+            key: const Key('sleep-timer'),
+            icon: Icon(timer == null ? Icons.bedtime_outlined : Icons.bedtime),
+            label: Text(label),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              showDragHandle: true,
+              builder: (ctx) => SafeArea(
+                child: ListView(shrinkWrap: true, children: [
+                  for (final m in minutes)
+                    ListTile(
+                      title: Text(l.minutesCount(m)),
+                      onTap: () {
+                        handler.setSleepTimer(Duration(minutes: m));
+                        Navigator.pop(ctx);
+                      },
+                    ),
+                  ListTile(
+                    title: Text(l.sleepEndOfTrack),
+                    onTap: () {
+                      handler.setSleepTimer(null, endOfTrack: true);
+                      Navigator.pop(ctx);
+                    },
+                  ),
+                  if (timer != null)
+                    ListTile(
+                      leading: const Icon(Icons.close),
+                      title: Text(l.sleepOff),
+                      onTap: () {
+                        handler.setSleepTimer(null);
+                        Navigator.pop(ctx);
+                      },
+                    ),
+                ]),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

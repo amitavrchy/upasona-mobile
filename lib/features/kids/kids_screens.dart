@@ -10,6 +10,7 @@ import '../../core/audio/audio_handler.dart';
 import '../../core/audio/audio_providers.dart';
 import '../../core/settings/settings.dart';
 import '../../core/widgets/error_text.dart';
+import '../../core/tts/tts.dart';
 import '../../data/api_exception.dart';
 import '../../data/models/localized.dart';
 import '../auth/auth_controller.dart';
@@ -218,6 +219,7 @@ class _KidsStoryScreenState extends ConsumerState<KidsStoryScreen> with _KidsClo
     final narration = s?.narration(lang);
     return Scaffold(
       appBar: AppBar(title: Text(s?.summary.title.pick(lang) ?? l.kidsTitle), actions: [
+        if (s != null && !_end && _page < s.pages.length) SpeakButton(id: 'kids:${widget.id}:$_page', text: s.pages[_page].text.pick(lang), lang: lang),
         if (narration != null && !_end)
           IconButton(
             tooltip: l.kidsListen,

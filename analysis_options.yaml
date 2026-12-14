@@ -18,6 +18,8 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Rewritten by flutter gen-l10n on every pub get; its delegate list is unused (see lib/app/app.dart).
+    - lib/l10n/app_localizations.dart
 
 linter:
   # The lint rules applied to this project can be customized in the

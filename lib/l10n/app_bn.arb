@@ -1290,5 +1290,164 @@
   "videosCatBhajan": "ভজন",
   "videosCatFestival": "উৎসব",
   "videosCatKids": "শিশু",
-  "videosCatOther": "অন্যান্য"
+  "videosCatOther": "অন্যান্য",
+  "upasonaStatusTitle": "আজকের উপাসনা",
+  "statusStartsIn": "{slot} শুরু হতে বাকি",
+  "@statusStartsIn": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "statusEndsIn": "{slot} চলছে · শেষ হতে বাকি",
+  "@statusEndsIn": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "statusAllDone": "আজকের উপাসনা সম্পূর্ণ 🙏",
+  "statusDayOver": "আজকের উপাসনার সময় শেষ",
+  "statusNoSchedule": "আজ কোনো উপাসনার সময় নেই",
+  "statusNextAt": "পরবর্তী: {slot}, {time}",
+  "@statusNextAt": {
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusDoneCount": "{done}/{total} সম্পন্ন",
+  "@statusDoneCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statusDone": "সম্পন্ন",
+  "statusPending": "বাকি",
+  "hoursMinutes": "{h} ঘণ্টা {m} মিনিট",
+  "@hoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetStartsIn": "শুরু হতে বাকি",
+  "widgetEndsIn": "শেষ হতে বাকি",
+  "alarmSound": "অ্যালার্মের শব্দ",
+  "soundConch": "শঙ্খ",
+  "soundBell": "ঘণ্টা",
+  "soundTempleBell": "মন্দিরের ঘণ্টা",
+  "soundFlute": "বাঁশি",
+  "soundOm": "ওঁ",
+  "soundDefault": "ফোনের ডিফল্ট",
+  "alarmHelpTitle": "অ্যালার্ম ঠিকমতো বাজছে তো?",
+  "alarmHelpSubtitle": "ফোনের সেটিং ও সীমাবদ্ধতা",
+  "alarmHelpIntro": "উপাসনার অ্যালার্ম ফোনেই নির্ধারিত থাকে, তাই ইন্টারনেট ছাড়াও বাজে। নিচের সেটিংগুলো ঠিক থাকলে অ্যালার্ম সময়মতো বাজবে।",
+  "alarmHelpChecks": "এই ফোনে",
+  "alarmFullScreen": "লক স্ক্রিনে পূর্ণ পর্দায় অ্যালার্ম",
+  "alarmFullScreenHelp": "Android 14 থেকে এটি আলাদা করে চালু করতে হতে পারে",
+  "batteryTitle": "ব্যাটারি অপ্টিমাইজেশন",
+  "batteryExempt": "উপাসনা ব্যাটারি সীমার বাইরে আছে",
+  "batteryRestricted": "ফোন অ্যালার্ম দেরিতে দিতে পারে; \"Unrestricted\" করুন",
+  "batteryStepsTitle": "ব্যাটারি সেটিং যেভাবে বদলাবেন",
+  "batteryStepGeneric": "সেটিংস → অ্যাপস → উপাসনা → ব্যাটারি → \"Unrestricted\" বা \"Don't optimize\"",
+  "batteryStepSamsung": "Samsung: ব্যাটারি → \"Never sleeping apps\"-এ উপাসনা যোগ করুন",
+  "batteryStepXiaomi": "Xiaomi/Redmi/POCO: \"Autostart\" চালু করুন এবং Battery saver → \"No restrictions\"",
+  "batteryStepOppo": "Oppo/Vivo/Realme: \"Allow background activity\" ও \"Auto launch\" চালু করুন",
+  "batteryStepHuawei": "Huawei/Honor: App launch → উপাসনা → \"Manage manually\", সব চালু রাখুন",
+  "alarmLimitsTitle": "এই প্ল্যাটফর্মের সীমাবদ্ধতা",
+  "androidLimitExact": "\"সঠিক সময়ে রিমাইন্ডার\" বন্ধ থাকলে অ্যালার্ম কয়েক মিনিট দেরিতে বাজতে পারে",
+  "androidLimitForceStop": "সেটিংস থেকে \"Force stop\" করলে পরের বার অ্যাপ খোলা পর্যন্ত অ্যালার্ম বাজবে না",
+  "androidLimitReboot": "ফোন রিস্টার্টের পর অ্যালার্ম নিজে থেকেই আবার সেট হয়",
+  "iosLimitSound": "iPhone-এ অ্যালার্ম একটি নোটিফিকেশন; শব্দ একবার বাজে, সর্বোচ্চ ৩০ সেকেন্ড",
+  "iosLimitSilent": "সাইলেন্ট সুইচ চালু থাকলে শব্দ হবে না, শুধু ব্যানার দেখাবে",
+  "iosLimitFocus": "Focus/Do Not Disturb-এ \"Time Sensitive\" অনুমতি দিলে অ্যালার্ম তবুও দেখাবে",
+  "iosLimitPending": "iOS একসাথে সীমিত সংখ্যক অ্যালার্ম রাখে, তাই অ্যাপ এক সপ্তাহ আগে পর্যন্ত সেট করে; সপ্তাহে অন্তত একবার অ্যাপ খুলুন",
+  "iosLimitBackup": "ইন্টারনেট থাকলে সার্ভার থেকে পুশ নোটিফিকেশনও ব্যাকআপ হিসেবে আসে",
+  "textSize": "লেখার আকার",
+  "textSizeSmall": "ছোট",
+  "textSizeNormal": "সাধারণ",
+  "textSizeLarge": "বড়",
+  "textSizeXl": "আরও বড়",
+  "textSizePreview": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুৎসবঃ",
+  "notificationPrefs": "নোটিফিকেশন পছন্দ",
+  "notificationPrefsSubtitle": "বিষয়, নীরব সময় ও দৈনিক সীমা",
+  "privacy": "গোপনীয়তা",
+  "analyticsConsent": "অ্যাপ উন্নত করতে ব্যবহারের তথ্য পাঠান",
+  "analyticsConsentHelp": "নাম বা সাধনার বিবরণ যায় না; যেকোনো সময় বন্ধ করা যায়",
+  "pushEnabled": "পুশ নোটিফিকেশন",
+  "emailEnabled": "ইমেইল",
+  "notifCategories": "বিষয়",
+  "catUpasona": "উপাসনার রিমাইন্ডার",
+  "catPreReminder": "১০ মিনিট আগের রিমাইন্ডার",
+  "catMissedNudge": "মিস হলে মৃদু অনুস্মারক",
+  "catDailyMantra": "দৈনিক মন্ত্র",
+  "catStudy": "পাঠের রিমাইন্ডার",
+  "catSanskrit": "সংস্কৃত",
+  "catQuiz": "কুইজ",
+  "catFestival": "উৎসব ও পঞ্জিকা",
+  "catCommunity": "কমিউনিটি",
+  "catPandit": "পণ্ডিত বুকিং",
+  "catDonation": "দান",
+  "catCampaign": "ঘোষণা",
+  "quietHours": "নীরব সময়",
+  "quietHoursHelp": "এই সময়ে পুশ আসবে না (উপাসনার অ্যালার্ম ফোনেই বাজবে)",
+  "quietStart": "শুরু",
+  "quietEnd": "শেষ",
+  "deliveryWindows": "যে সময়ে নোটিফিকেশন চাই",
+  "deliveryWindowsHelp": "ফাঁকা রাখলে যেকোনো সময়",
+  "addWindow": "সময় যোগ করুন",
+  "scheduledPushes": "নির্দিষ্ট সময়ের নোটিফিকেশন",
+  "dailyMantraTime": "দৈনিক মন্ত্র পাঠানোর সময়",
+  "studyReminderTime": "পাঠের রিমাইন্ডারের সময়",
+  "maxPerDay": "দিনে সর্বোচ্চ {n}টি",
+  "@maxPerDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notSet": "নির্ধারিত নয়",
+  "clear": "মুছুন",
+  "refresh": "রিফ্রেশ",
+  "exportTitle": "আমার সব তথ্য",
+  "exportHelp": "আপনার সব ব্যক্তিগত তথ্যের একটি কপি তৈরি করা হবে; প্রস্তুত হলে এখান থেকে ডাউনলোড করুন",
+  "exportRequest": "কপি চান",
+  "exportRequested": "অনুরোধ নেওয়া হয়েছে; কিছুক্ষণ পর রিফ্রেশ করুন",
+  "exportPending": "প্রস্তুত হচ্ছে",
+  "exportReady": "প্রস্তুত",
+  "exportFailed": "ব্যর্থ, আবার চেষ্টা করুন",
+  "exportDownload": "ডাউনলোড",
+  "sleepTimer": "স্লিপ টাইমার",
+  "sleepEndOfTrack": "এই গান শেষে থামুন",
+  "sleepUntil": "{time}-এ থামবে",
+  "@sleepUntil": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepOff": "টাইমার বন্ধ",
+  "nightMode": "রাতের মোড",
+  "zoomIn": "বড় করুন",
+  "zoomOut": "ছোট করুন",
+  "readAloud": "জোরে পড়ে শোনান",
+  "stopReading": "পড়া থামান"
 }

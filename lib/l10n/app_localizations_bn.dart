@@ -2325,4 +2325,341 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get videosCatOther => 'অন্যান্য';
+
+  @override
+  String get upasonaStatusTitle => 'আজকের উপাসনা';
+
+  @override
+  String statusStartsIn(String slot) {
+    return '$slot শুরু হতে বাকি';
+  }
+
+  @override
+  String statusEndsIn(String slot) {
+    return '$slot চলছে · শেষ হতে বাকি';
+  }
+
+  @override
+  String get statusAllDone => 'আজকের উপাসনা সম্পূর্ণ 🙏';
+
+  @override
+  String get statusDayOver => 'আজকের উপাসনার সময় শেষ';
+
+  @override
+  String get statusNoSchedule => 'আজ কোনো উপাসনার সময় নেই';
+
+  @override
+  String statusNextAt(String slot, String time) {
+    return 'পরবর্তী: $slot, $time';
+  }
+
+  @override
+  String statusDoneCount(int done, int total) {
+    return '$done/$total সম্পন্ন';
+  }
+
+  @override
+  String get statusDone => 'সম্পন্ন';
+
+  @override
+  String get statusPending => 'বাকি';
+
+  @override
+  String hoursMinutes(int h, int m) {
+    return '$h ঘণ্টা $m মিনিট';
+  }
+
+  @override
+  String get widgetStartsIn => 'শুরু হতে বাকি';
+
+  @override
+  String get widgetEndsIn => 'শেষ হতে বাকি';
+
+  @override
+  String get alarmSound => 'অ্যালার্মের শব্দ';
+
+  @override
+  String get soundConch => 'শঙ্খ';
+
+  @override
+  String get soundBell => 'ঘণ্টা';
+
+  @override
+  String get soundTempleBell => 'মন্দিরের ঘণ্টা';
+
+  @override
+  String get soundFlute => 'বাঁশি';
+
+  @override
+  String get soundOm => 'ওঁ';
+
+  @override
+  String get soundDefault => 'ফোনের ডিফল্ট';
+
+  @override
+  String get alarmHelpTitle => 'অ্যালার্ম ঠিকমতো বাজছে তো?';
+
+  @override
+  String get alarmHelpSubtitle => 'ফোনের সেটিং ও সীমাবদ্ধতা';
+
+  @override
+  String get alarmHelpIntro =>
+      'উপাসনার অ্যালার্ম ফোনেই নির্ধারিত থাকে, তাই ইন্টারনেট ছাড়াও বাজে। নিচের সেটিংগুলো ঠিক থাকলে অ্যালার্ম সময়মতো বাজবে।';
+
+  @override
+  String get alarmHelpChecks => 'এই ফোনে';
+
+  @override
+  String get alarmFullScreen => 'লক স্ক্রিনে পূর্ণ পর্দায় অ্যালার্ম';
+
+  @override
+  String get alarmFullScreenHelp =>
+      'Android 14 থেকে এটি আলাদা করে চালু করতে হতে পারে';
+
+  @override
+  String get batteryTitle => 'ব্যাটারি অপ্টিমাইজেশন';
+
+  @override
+  String get batteryExempt => 'উপাসনা ব্যাটারি সীমার বাইরে আছে';
+
+  @override
+  String get batteryRestricted =>
+      'ফোন অ্যালার্ম দেরিতে দিতে পারে; \"Unrestricted\" করুন';
+
+  @override
+  String get batteryStepsTitle => 'ব্যাটারি সেটিং যেভাবে বদলাবেন';
+
+  @override
+  String get batteryStepGeneric =>
+      'সেটিংস → অ্যাপস → উপাসনা → ব্যাটারি → \"Unrestricted\" বা \"Don\'t optimize\"';
+
+  @override
+  String get batteryStepSamsung =>
+      'Samsung: ব্যাটারি → \"Never sleeping apps\"-এ উপাসনা যোগ করুন';
+
+  @override
+  String get batteryStepXiaomi =>
+      'Xiaomi/Redmi/POCO: \"Autostart\" চালু করুন এবং Battery saver → \"No restrictions\"';
+
+  @override
+  String get batteryStepOppo =>
+      'Oppo/Vivo/Realme: \"Allow background activity\" ও \"Auto launch\" চালু করুন';
+
+  @override
+  String get batteryStepHuawei =>
+      'Huawei/Honor: App launch → উপাসনা → \"Manage manually\", সব চালু রাখুন';
+
+  @override
+  String get alarmLimitsTitle => 'এই প্ল্যাটফর্মের সীমাবদ্ধতা';
+
+  @override
+  String get androidLimitExact =>
+      '\"সঠিক সময়ে রিমাইন্ডার\" বন্ধ থাকলে অ্যালার্ম কয়েক মিনিট দেরিতে বাজতে পারে';
+
+  @override
+  String get androidLimitForceStop =>
+      'সেটিংস থেকে \"Force stop\" করলে পরের বার অ্যাপ খোলা পর্যন্ত অ্যালার্ম বাজবে না';
+
+  @override
+  String get androidLimitReboot =>
+      'ফোন রিস্টার্টের পর অ্যালার্ম নিজে থেকেই আবার সেট হয়';
+
+  @override
+  String get iosLimitSound =>
+      'iPhone-এ অ্যালার্ম একটি নোটিফিকেশন; শব্দ একবার বাজে, সর্বোচ্চ ৩০ সেকেন্ড';
+
+  @override
+  String get iosLimitSilent =>
+      'সাইলেন্ট সুইচ চালু থাকলে শব্দ হবে না, শুধু ব্যানার দেখাবে';
+
+  @override
+  String get iosLimitFocus =>
+      'Focus/Do Not Disturb-এ \"Time Sensitive\" অনুমতি দিলে অ্যালার্ম তবুও দেখাবে';
+
+  @override
+  String get iosLimitPending =>
+      'iOS একসাথে সীমিত সংখ্যক অ্যালার্ম রাখে, তাই অ্যাপ এক সপ্তাহ আগে পর্যন্ত সেট করে; সপ্তাহে অন্তত একবার অ্যাপ খুলুন';
+
+  @override
+  String get iosLimitBackup =>
+      'ইন্টারনেট থাকলে সার্ভার থেকে পুশ নোটিফিকেশনও ব্যাকআপ হিসেবে আসে';
+
+  @override
+  String get textSize => 'লেখার আকার';
+
+  @override
+  String get textSizeSmall => 'ছোট';
+
+  @override
+  String get textSizeNormal => 'সাধারণ';
+
+  @override
+  String get textSizeLarge => 'বড়';
+
+  @override
+  String get textSizeXl => 'আরও বড়';
+
+  @override
+  String get textSizePreview => 'ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুৎসবঃ';
+
+  @override
+  String get notificationPrefs => 'নোটিফিকেশন পছন্দ';
+
+  @override
+  String get notificationPrefsSubtitle => 'বিষয়, নীরব সময় ও দৈনিক সীমা';
+
+  @override
+  String get privacy => 'গোপনীয়তা';
+
+  @override
+  String get analyticsConsent => 'অ্যাপ উন্নত করতে ব্যবহারের তথ্য পাঠান';
+
+  @override
+  String get analyticsConsentHelp =>
+      'নাম বা সাধনার বিবরণ যায় না; যেকোনো সময় বন্ধ করা যায়';
+
+  @override
+  String get pushEnabled => 'পুশ নোটিফিকেশন';
+
+  @override
+  String get emailEnabled => 'ইমেইল';
+
+  @override
+  String get notifCategories => 'বিষয়';
+
+  @override
+  String get catUpasona => 'উপাসনার রিমাইন্ডার';
+
+  @override
+  String get catPreReminder => '১০ মিনিট আগের রিমাইন্ডার';
+
+  @override
+  String get catMissedNudge => 'মিস হলে মৃদু অনুস্মারক';
+
+  @override
+  String get catDailyMantra => 'দৈনিক মন্ত্র';
+
+  @override
+  String get catStudy => 'পাঠের রিমাইন্ডার';
+
+  @override
+  String get catSanskrit => 'সংস্কৃত';
+
+  @override
+  String get catQuiz => 'কুইজ';
+
+  @override
+  String get catFestival => 'উৎসব ও পঞ্জিকা';
+
+  @override
+  String get catCommunity => 'কমিউনিটি';
+
+  @override
+  String get catPandit => 'পণ্ডিত বুকিং';
+
+  @override
+  String get catDonation => 'দান';
+
+  @override
+  String get catCampaign => 'ঘোষণা';
+
+  @override
+  String get quietHours => 'নীরব সময়';
+
+  @override
+  String get quietHoursHelp =>
+      'এই সময়ে পুশ আসবে না (উপাসনার অ্যালার্ম ফোনেই বাজবে)';
+
+  @override
+  String get quietStart => 'শুরু';
+
+  @override
+  String get quietEnd => 'শেষ';
+
+  @override
+  String get deliveryWindows => 'যে সময়ে নোটিফিকেশন চাই';
+
+  @override
+  String get deliveryWindowsHelp => 'ফাঁকা রাখলে যেকোনো সময়';
+
+  @override
+  String get addWindow => 'সময় যোগ করুন';
+
+  @override
+  String get scheduledPushes => 'নির্দিষ্ট সময়ের নোটিফিকেশন';
+
+  @override
+  String get dailyMantraTime => 'দৈনিক মন্ত্র পাঠানোর সময়';
+
+  @override
+  String get studyReminderTime => 'পাঠের রিমাইন্ডারের সময়';
+
+  @override
+  String maxPerDay(int n) {
+    return 'দিনে সর্বোচ্চ $nটি';
+  }
+
+  @override
+  String get notSet => 'নির্ধারিত নয়';
+
+  @override
+  String get clear => 'মুছুন';
+
+  @override
+  String get refresh => 'রিফ্রেশ';
+
+  @override
+  String get exportTitle => 'আমার সব তথ্য';
+
+  @override
+  String get exportHelp =>
+      'আপনার সব ব্যক্তিগত তথ্যের একটি কপি তৈরি করা হবে; প্রস্তুত হলে এখান থেকে ডাউনলোড করুন';
+
+  @override
+  String get exportRequest => 'কপি চান';
+
+  @override
+  String get exportRequested =>
+      'অনুরোধ নেওয়া হয়েছে; কিছুক্ষণ পর রিফ্রেশ করুন';
+
+  @override
+  String get exportPending => 'প্রস্তুত হচ্ছে';
+
+  @override
+  String get exportReady => 'প্রস্তুত';
+
+  @override
+  String get exportFailed => 'ব্যর্থ, আবার চেষ্টা করুন';
+
+  @override
+  String get exportDownload => 'ডাউনলোড';
+
+  @override
+  String get sleepTimer => 'স্লিপ টাইমার';
+
+  @override
+  String get sleepEndOfTrack => 'এই গান শেষে থামুন';
+
+  @override
+  String sleepUntil(String time) {
+    return '$time-এ থামবে';
+  }
+
+  @override
+  String get sleepOff => 'টাইমার বন্ধ';
+
+  @override
+  String get nightMode => 'রাতের মোড';
+
+  @override
+  String get zoomIn => 'বড় করুন';
+
+  @override
+  String get zoomOut => 'ছোট করুন';
+
+  @override
+  String get readAloud => 'জোরে পড়ে শোনান';
+
+  @override
+  String get stopReading => 'পড়া থামান';
 }

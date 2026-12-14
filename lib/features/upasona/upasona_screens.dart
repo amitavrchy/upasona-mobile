@@ -9,10 +9,12 @@ import '../../app/app.dart';
 import '../../core/audio/audio_handler.dart';
 import '../../core/audio/audio_providers.dart';
 import '../../core/audio/player_widgets.dart';
+import '../../core/notifications/local_notifications.dart' show alarmSounds;
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
 import '../auth/auth_controller.dart';
+import 'alarm_help.dart' show alarmSoundName;
 import 'upasona_data.dart';
 import 'upasona_models.dart';
 import 'upasona_widgets.dart';
@@ -325,6 +327,13 @@ class _UpasonaSettingsScreenState extends ConsumerState<UpasonaSettingsScreen> {
                       label: '${p.of(slot).offsetMinutes}',
                       onChanged: p.of(slot).enabled ? (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(offsetMinutes: v.round()))) : null,
                     ),
+                    DropdownButtonFormField<String>(
+                      key: Key('sound-${slot.name}'),
+                      initialValue: alarmSounds.contains(p.of(slot).sound) ? p.of(slot).sound : 'default',
+                      decoration: InputDecoration(labelText: l.alarmSound, prefixIcon: const Icon(Icons.music_note_outlined)),
+                      items: [for (final s in alarmSounds) DropdownMenuItem(value: s, child: Text(alarmSoundName(l, s)))],
+                      onChanged: p.of(slot).enabled ? (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(sound: v))) : null,
+                    ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(l.preReminder),
@@ -356,6 +365,14 @@ class _UpasonaSettingsScreenState extends ConsumerState<UpasonaSettingsScreen> {
                     title: Text(l.missedNudge),
                     value: p.missedNudge,
                     onChanged: (v) => setState(() => _draft = p.copyWith(missedNudge: v)),
+                  ),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.alarm_on),
+                    title: Text(l.alarmHelpTitle),
+                    subtitle: Text(l.alarmHelpSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/upasona/alarm-help'),
                   ),
                   const SizedBox(height: 16),
                   FilledButton(onPressed: _draft == null || _saving ? null : _save, child: Text(l.save)),

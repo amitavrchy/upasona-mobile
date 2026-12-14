@@ -18,14 +18,39 @@ enum NotifChannel {
   final Importance importance;
 }
 
+/// Alarm sounds bundled with the app (Android `res/raw/NAME.m4a`, iOS `Runner/NAME.caf`, ≤30 s).
+/// Matches UPASONA_SOUNDS on the server; `default` is the system sound.
+const alarmSounds = ['conch', 'bell', 'temple_bell', 'flute', 'om', 'default'];
+
+/// Android fixes a channel's sound when it is created, so each alarm sound has its own channel.
+String alarmChannelId(String sound) => 'upasona_alarm_${alarmSounds.contains(sound) ? sound : 'default'}';
+
+/// Android FLAG_INSISTENT: the alarm sound repeats until the notification is opened or dismissed.
+const _flagInsistent = 4;
+
 /// A one-shot local notification at an absolute instant.
 class ScheduledReminder {
-  const ScheduledReminder({required this.id, required this.at, required this.title, required this.body, this.channel = NotifChannel.reminders, this.payload});
+  const ScheduledReminder({
+    required this.id,
+    required this.at,
+    required this.title,
+    required this.body,
+    this.channel = NotifChannel.reminders,
+    this.payload,
+    this.alarm = false,
+    this.sound = 'default',
+  });
   final int id;
   final DateTime at;
   final String title;
   final String body;
   final NotifChannel channel;
+
+  /// An upasona alarm: its own sound, full-screen on a locked Android phone, time-sensitive on iOS.
+  final bool alarm;
+
+  /// One of [alarmSounds]; used when [alarm] is set.
+  final String sound;
 
   /// Route opened when tapped (e.g. `/practice/upasona`).
   final String? payload;
@@ -44,6 +69,10 @@ abstract class LocalNotifications {
   /// Android 12+: exact alarms need the user's permission (SCHEDULE_EXACT_ALARM).
   Future<bool> canScheduleExact();
   Future<bool> requestExact();
+
+  /// Android 14+: showing the alarm over the lock screen needs USE_FULL_SCREEN_INTENT, which the
+  /// user can turn off. Opens the system page for it; true when allowed (or not needed).
+  Future<bool> requestFullScreen();
 }
 
 class PluginLocalNotifications implements LocalNotifications {
@@ -81,6 +110,16 @@ class PluginLocalNotifications implements LocalNotifications {
       for (final c in NotifChannel.values) {
         await _android?.createNotificationChannel(AndroidNotificationChannel(c.id, c.title, importance: c.importance));
       }
+      for (final s in alarmSounds) {
+        await _android?.createNotificationChannel(AndroidNotificationChannel(
+          alarmChannelId(s),
+          'Upasona alarm ($s)',
+          description: 'Morning and evening upasona alarms',
+          importance: Importance.max,
+          sound: s == 'default' ? null : RawResourceAndroidNotificationSound(s),
+          audioAttributesUsage: AudioAttributesUsage.alarm,
+        ));
+      }
     } catch (e) {
       debugPrint('local notifications unavailable: $e');
     }
@@ -109,6 +148,25 @@ class PluginLocalNotifications implements LocalNotifications {
     }
   }
 
+  NotificationDetails _alarmDetails(String sound) => NotificationDetails(
+        android: AndroidNotificationDetails(
+          alarmChannelId(sound),
+          'Upasona alarm ($sound)',
+          importance: Importance.max,
+          priority: Priority.max,
+          category: AndroidNotificationCategory.alarm,
+          fullScreenIntent: true,
+          audioAttributesUsage: AudioAttributesUsage.alarm,
+          additionalFlags: Int32List.fromList([_flagInsistent]),
+          visibility: NotificationVisibility.public,
+        ),
+        iOS: DarwinNotificationDetails(
+          presentSound: true,
+          sound: sound == 'default' ? null : '$sound.caf',
+          interruptionLevel: InterruptionLevel.timeSensitive,
+        ),
+      );
+
   @override
   Future<void> schedule(ScheduledReminder r) async {
     if (!_schedules) return;
@@ -116,7 +174,7 @@ class PluginLocalNotifications implements LocalNotifications {
     await _plugin.zonedSchedule(
       id: r.id,
       scheduledDate: tz.TZDateTime.from(r.at.toUtc(), tz.UTC),
-      notificationDetails: _details(r.channel),
+      notificationDetails: r.alarm ? _alarmDetails(r.sound) : _details(r.channel),
       androidScheduleMode: await canScheduleExact() ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
       title: r.title,
       body: r.body,
@@ -143,6 +201,9 @@ class PluginLocalNotifications implements LocalNotifications {
 
   @override
   Future<bool> requestExact() async => defaultTargetPlatform != TargetPlatform.android || kIsWeb || (await _android?.requestExactAlarmsPermission() ?? false);
+
+  @override
+  Future<bool> requestFullScreen() async => defaultTargetPlatform != TargetPlatform.android || kIsWeb || (await _android?.requestFullScreenIntentPermission() ?? false);
 }
 
 /// Test double that records what would be shown/scheduled.
@@ -171,4 +232,7 @@ class MemoryLocalNotifications implements LocalNotifications {
   Future<bool> canScheduleExact() async => exact;
   @override
   Future<bool> requestExact() async => exact = true;
+  bool fullScreen = true;
+  @override
+  Future<bool> requestFullScreen() async => fullScreen = true;
 }

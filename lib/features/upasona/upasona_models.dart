@@ -203,12 +203,12 @@ class SlotPrefs {
         'days': days,
       };
 
-  SlotPrefs copyWith({bool? enabled, int? offsetMinutes, bool? preReminder, List<int>? days}) => SlotPrefs(
+  SlotPrefs copyWith({bool? enabled, int? offsetMinutes, bool? preReminder, List<int>? days, String? sound}) => SlotPrefs(
         enabled: enabled ?? this.enabled,
         offsetMinutes: offsetMinutes ?? this.offsetMinutes,
         windowStart: windowStart,
         windowEnd: windowEnd,
-        sound: sound,
+        sound: sound ?? this.sound,
         preReminder: preReminder ?? this.preReminder,
         days: days ?? this.days,
       );

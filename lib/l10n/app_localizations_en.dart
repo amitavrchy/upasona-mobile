@@ -2331,4 +2331,340 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get videosCatOther => 'Other';
+
+  @override
+  String get upasonaStatusTitle => 'Today\'s upasona';
+
+  @override
+  String statusStartsIn(String slot) {
+    return '$slot starts in';
+  }
+
+  @override
+  String statusEndsIn(String slot) {
+    return '$slot is open · ends in';
+  }
+
+  @override
+  String get statusAllDone => 'Today\'s upasona is complete 🙏';
+
+  @override
+  String get statusDayOver => 'Today\'s upasona time is over';
+
+  @override
+  String get statusNoSchedule => 'No upasona scheduled today';
+
+  @override
+  String statusNextAt(String slot, String time) {
+    return 'Next: $slot, $time';
+  }
+
+  @override
+  String statusDoneCount(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get statusDone => 'Done';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String hoursMinutes(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get widgetStartsIn => 'Starts in';
+
+  @override
+  String get widgetEndsIn => 'Ends in';
+
+  @override
+  String get alarmSound => 'Alarm sound';
+
+  @override
+  String get soundConch => 'Conch';
+
+  @override
+  String get soundBell => 'Bell';
+
+  @override
+  String get soundTempleBell => 'Temple bell';
+
+  @override
+  String get soundFlute => 'Flute';
+
+  @override
+  String get soundOm => 'Om';
+
+  @override
+  String get soundDefault => 'Phone default';
+
+  @override
+  String get alarmHelpTitle => 'Alarm reliability';
+
+  @override
+  String get alarmHelpSubtitle => 'Phone settings and limits';
+
+  @override
+  String get alarmHelpIntro =>
+      'Upasona alarms are set on this phone, so they ring without internet. With the settings below in place they ring on time.';
+
+  @override
+  String get alarmHelpChecks => 'On this phone';
+
+  @override
+  String get alarmFullScreen => 'Full-screen alarm on the lock screen';
+
+  @override
+  String get alarmFullScreenHelp =>
+      'Android 14 and later may ask you to allow this separately';
+
+  @override
+  String get batteryTitle => 'Battery optimization';
+
+  @override
+  String get batteryExempt => 'Upasona is not restricted';
+
+  @override
+  String get batteryRestricted =>
+      'The phone may delay alarms; set it to \"Unrestricted\"';
+
+  @override
+  String get batteryStepsTitle => 'How to change the battery setting';
+
+  @override
+  String get batteryStepGeneric =>
+      'Settings → Apps → Upasona → Battery → \"Unrestricted\" or \"Don\'t optimize\"';
+
+  @override
+  String get batteryStepSamsung =>
+      'Samsung: Battery → add Upasona to \"Never sleeping apps\"';
+
+  @override
+  String get batteryStepXiaomi =>
+      'Xiaomi/Redmi/POCO: turn on \"Autostart\" and set Battery saver to \"No restrictions\"';
+
+  @override
+  String get batteryStepOppo =>
+      'Oppo/Vivo/Realme: turn on \"Allow background activity\" and \"Auto launch\"';
+
+  @override
+  String get batteryStepHuawei =>
+      'Huawei/Honor: App launch → Upasona → \"Manage manually\", keep all on';
+
+  @override
+  String get alarmLimitsTitle => 'What this platform cannot do';
+
+  @override
+  String get androidLimitExact =>
+      'Without \"exact reminders\" an alarm can ring a few minutes late';
+
+  @override
+  String get androidLimitForceStop =>
+      'After \"Force stop\" in settings, alarms stay off until you open the app again';
+
+  @override
+  String get androidLimitReboot =>
+      'Alarms are set again by themselves after a restart';
+
+  @override
+  String get iosLimitSound =>
+      'On iPhone an alarm is a notification: its sound plays once, for up to 30 seconds';
+
+  @override
+  String get iosLimitSilent =>
+      'With the silent switch on there is no sound, only the banner';
+
+  @override
+  String get iosLimitFocus =>
+      'Allow \"Time Sensitive\" notifications in Focus / Do Not Disturb so alarms still show';
+
+  @override
+  String get iosLimitPending =>
+      'iOS keeps a limited number of pending alarms, so the app sets one week ahead; open it at least once a week';
+
+  @override
+  String get iosLimitBackup =>
+      'With internet, a push notification from the server also arrives as a backup';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get textSizeSmall => 'Small';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Large';
+
+  @override
+  String get textSizeXl => 'Larger';
+
+  @override
+  String get textSizePreview => 'Sample text at the chosen size';
+
+  @override
+  String get notificationPrefs => 'Notification preferences';
+
+  @override
+  String get notificationPrefsSubtitle => 'Topics, quiet hours and daily limit';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get analyticsConsent => 'Share usage data to improve the app';
+
+  @override
+  String get analyticsConsentHelp =>
+      'No name or practice details; you can turn it off any time';
+
+  @override
+  String get pushEnabled => 'Push notifications';
+
+  @override
+  String get emailEnabled => 'Email';
+
+  @override
+  String get notifCategories => 'Topics';
+
+  @override
+  String get catUpasona => 'Upasona reminders';
+
+  @override
+  String get catPreReminder => '10-minute pre-reminder';
+
+  @override
+  String get catMissedNudge => 'Gentle nudge when missed';
+
+  @override
+  String get catDailyMantra => 'Daily mantra';
+
+  @override
+  String get catStudy => 'Study reminders';
+
+  @override
+  String get catSanskrit => 'Sanskrit';
+
+  @override
+  String get catQuiz => 'Quiz';
+
+  @override
+  String get catFestival => 'Festivals and panjika';
+
+  @override
+  String get catCommunity => 'Community';
+
+  @override
+  String get catPandit => 'Pandit bookings';
+
+  @override
+  String get catDonation => 'Donations';
+
+  @override
+  String get catCampaign => 'Announcements';
+
+  @override
+  String get quietHours => 'Quiet hours';
+
+  @override
+  String get quietHoursHelp =>
+      'No pushes during this time (upasona alarms on the phone still ring)';
+
+  @override
+  String get quietStart => 'Starts';
+
+  @override
+  String get quietEnd => 'Ends';
+
+  @override
+  String get deliveryWindows => 'Delivery windows';
+
+  @override
+  String get deliveryWindowsHelp => 'Leave empty for any time';
+
+  @override
+  String get addWindow => 'Add a window';
+
+  @override
+  String get scheduledPushes => 'Timed notifications';
+
+  @override
+  String get dailyMantraTime => 'Daily mantra time';
+
+  @override
+  String get studyReminderTime => 'Study reminder time';
+
+  @override
+  String maxPerDay(int n) {
+    return 'At most $n a day';
+  }
+
+  @override
+  String get notSet => 'Not set';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get exportTitle => 'My data';
+
+  @override
+  String get exportHelp =>
+      'We prepare a copy of all your personal data; download it here when ready';
+
+  @override
+  String get exportRequest => 'Request a copy';
+
+  @override
+  String get exportRequested => 'Requested; refresh in a little while';
+
+  @override
+  String get exportPending => 'Being prepared';
+
+  @override
+  String get exportReady => 'Ready';
+
+  @override
+  String get exportFailed => 'Failed, try again';
+
+  @override
+  String get exportDownload => 'Download';
+
+  @override
+  String get sleepTimer => 'Sleep timer';
+
+  @override
+  String get sleepEndOfTrack => 'End of this track';
+
+  @override
+  String sleepUntil(String time) {
+    return 'Stops at $time';
+  }
+
+  @override
+  String get sleepOff => 'Turn off timer';
+
+  @override
+  String get nightMode => 'Night mode';
+
+  @override
+  String get zoomIn => 'Zoom in';
+
+  @override
+  String get zoomOut => 'Zoom out';
+
+  @override
+  String get readAloud => 'Read aloud';
+
+  @override
+  String get stopReading => 'Stop reading';
 }

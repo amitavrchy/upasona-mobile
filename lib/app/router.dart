@@ -30,8 +30,10 @@ import '../features/pranayam/pranayam_screens.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/sanskrit/sanskrit_screens.dart';
 import '../features/scripture/scripture_screens.dart';
+import '../features/settings/notification_prefs.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/upasona/alarm_help.dart';
 import '../features/upasona/upasona_models.dart';
 import '../features/upasona/upasona_screens.dart';
 import '../features/videos/videos.dart';
@@ -98,9 +100,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.inbox, builder: (_, _) => const InboxScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.profile, builder: (_, _) => const ProfileScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.settings, builder: (_, _) => const SettingsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/settings/notifications', builder: (_, _) => const NotificationPrefsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/upasona', builder: (_, _) => const UpasonaScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/upasona/history', builder: (_, _) => const UpasonaHistoryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/upasona/settings', builder: (_, _) => const UpasonaSettingsScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/upasona/alarm-help', builder: (_, _) => const AlarmHelpScreen()),
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: '/upasona/session/:slot',

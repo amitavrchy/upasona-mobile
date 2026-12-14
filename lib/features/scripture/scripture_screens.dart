@@ -10,6 +10,7 @@ import '../../core/audio/audio_providers.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
+import '../../core/tts/tts.dart';
 import '../auth/auth_controller.dart';
 import 'scripture_data.dart';
 import 'scripture_models.dart';
@@ -179,6 +180,12 @@ class VerseCard extends ConsumerWidget {
             Text(verse.ref, style: t.labelLarge),
             const Spacer(),
             if (verse.audioUrl != null && onPlay != null) IconButton(tooltip: l.play, icon: const Icon(Icons.play_circle_outline), onPressed: onPlay),
+            // Read the translation aloud (or the Sanskrit when there is none).
+            SpeakButton(
+              id: 'verse:${verse.id}',
+              text: verse.translation?.pick(lang) ?? verse.devanagari,
+              lang: verse.translation == null ? 'sa' : lang,
+            ),
             if (signedIn) ...[
               IconButton(
                 tooltip: marked ? l.removeBookmark : l.bookmark,
