@@ -8,6 +8,7 @@ import 'package:upasona/core/audio/audio_engine.dart';
 import 'package:upasona/core/audio/audio_handler.dart';
 import 'package:upasona/core/audio/audio_providers.dart';
 import 'package:upasona/core/audio/player_widgets.dart';
+import 'package:upasona/app/app.dart' show appLocalizationsDelegates;
 import 'package:upasona/l10n/app_localizations.dart';
 
 class FakeEngine implements AudioEngine {
@@ -139,7 +140,7 @@ void main() {
       overrides: [audioHandlerProvider.overrideWithValue(h)],
       child: MaterialApp(
         locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const Scaffold(bottomNavigationBar: MiniPlayer()),
       ),

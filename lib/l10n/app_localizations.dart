@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_bn.dart';
@@ -79,7 +79,8 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,7 +88,9 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -4356,6 +4359,612 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'অন্যান্য'**
   String get videosCatOther;
+
+  /// No description provided for @upasonaStatusTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের উপাসনা'**
+  String get upasonaStatusTitle;
+
+  /// No description provided for @statusStartsIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'{slot} শুরু হতে বাকি'**
+  String statusStartsIn(String slot);
+
+  /// No description provided for @statusEndsIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'{slot} চলছে · শেষ হতে বাকি'**
+  String statusEndsIn(String slot);
+
+  /// No description provided for @statusAllDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের উপাসনা সম্পূর্ণ 🙏'**
+  String get statusAllDone;
+
+  /// No description provided for @statusDayOver.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের উপাসনার সময় শেষ'**
+  String get statusDayOver;
+
+  /// No description provided for @statusNoSchedule.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ কোনো উপাসনার সময় নেই'**
+  String get statusNoSchedule;
+
+  /// No description provided for @statusNextAt.
+  ///
+  /// In bn, this message translates to:
+  /// **'পরবর্তী: {slot}, {time}'**
+  String statusNextAt(String slot, String time);
+
+  /// No description provided for @statusDoneCount.
+  ///
+  /// In bn, this message translates to:
+  /// **'{done}/{total} সম্পন্ন'**
+  String statusDoneCount(int done, int total);
+
+  /// No description provided for @statusDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পন্ন'**
+  String get statusDone;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাকি'**
+  String get statusPending;
+
+  /// No description provided for @hoursMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'{h} ঘণ্টা {m} মিনিট'**
+  String hoursMinutes(int h, int m);
+
+  /// No description provided for @widgetStartsIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু হতে বাকি'**
+  String get widgetStartsIn;
+
+  /// No description provided for @widgetEndsIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ হতে বাকি'**
+  String get widgetEndsIn;
+
+  /// No description provided for @alarmSound.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যালার্মের শব্দ'**
+  String get alarmSound;
+
+  /// No description provided for @soundConch.
+  ///
+  /// In bn, this message translates to:
+  /// **'শঙ্খ'**
+  String get soundConch;
+
+  /// No description provided for @soundBell.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘণ্টা'**
+  String get soundBell;
+
+  /// No description provided for @soundTempleBell.
+  ///
+  /// In bn, this message translates to:
+  /// **'মন্দিরের ঘণ্টা'**
+  String get soundTempleBell;
+
+  /// No description provided for @soundFlute.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাঁশি'**
+  String get soundFlute;
+
+  /// No description provided for @soundOm.
+  ///
+  /// In bn, this message translates to:
+  /// **'ওঁ'**
+  String get soundOm;
+
+  /// No description provided for @soundDefault.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোনের ডিফল্ট'**
+  String get soundDefault;
+
+  /// No description provided for @alarmHelpTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যালার্ম ঠিকমতো বাজছে তো?'**
+  String get alarmHelpTitle;
+
+  /// No description provided for @alarmHelpSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোনের সেটিং ও সীমাবদ্ধতা'**
+  String get alarmHelpSubtitle;
+
+  /// No description provided for @alarmHelpIntro.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনার অ্যালার্ম ফোনেই নির্ধারিত থাকে, তাই ইন্টারনেট ছাড়াও বাজে। নিচের সেটিংগুলো ঠিক থাকলে অ্যালার্ম সময়মতো বাজবে।'**
+  String get alarmHelpIntro;
+
+  /// No description provided for @alarmHelpChecks.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ফোনে'**
+  String get alarmHelpChecks;
+
+  /// No description provided for @alarmFullScreen.
+  ///
+  /// In bn, this message translates to:
+  /// **'লক স্ক্রিনে পূর্ণ পর্দায় অ্যালার্ম'**
+  String get alarmFullScreen;
+
+  /// No description provided for @alarmFullScreenHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'Android 14 থেকে এটি আলাদা করে চালু করতে হতে পারে'**
+  String get alarmFullScreenHelp;
+
+  /// No description provided for @batteryTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাটারি অপ্টিমাইজেশন'**
+  String get batteryTitle;
+
+  /// No description provided for @batteryExempt.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনা ব্যাটারি সীমার বাইরে আছে'**
+  String get batteryExempt;
+
+  /// No description provided for @batteryRestricted.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোন অ্যালার্ম দেরিতে দিতে পারে; \"Unrestricted\" করুন'**
+  String get batteryRestricted;
+
+  /// No description provided for @batteryStepsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যাটারি সেটিং যেভাবে বদলাবেন'**
+  String get batteryStepsTitle;
+
+  /// No description provided for @batteryStepGeneric.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেটিংস → অ্যাপস → উপাসনা → ব্যাটারি → \"Unrestricted\" বা \"Don\'t optimize\"'**
+  String get batteryStepGeneric;
+
+  /// No description provided for @batteryStepSamsung.
+  ///
+  /// In bn, this message translates to:
+  /// **'Samsung: ব্যাটারি → \"Never sleeping apps\"-এ উপাসনা যোগ করুন'**
+  String get batteryStepSamsung;
+
+  /// No description provided for @batteryStepXiaomi.
+  ///
+  /// In bn, this message translates to:
+  /// **'Xiaomi/Redmi/POCO: \"Autostart\" চালু করুন এবং Battery saver → \"No restrictions\"'**
+  String get batteryStepXiaomi;
+
+  /// No description provided for @batteryStepOppo.
+  ///
+  /// In bn, this message translates to:
+  /// **'Oppo/Vivo/Realme: \"Allow background activity\" ও \"Auto launch\" চালু করুন'**
+  String get batteryStepOppo;
+
+  /// No description provided for @batteryStepHuawei.
+  ///
+  /// In bn, this message translates to:
+  /// **'Huawei/Honor: App launch → উপাসনা → \"Manage manually\", সব চালু রাখুন'**
+  String get batteryStepHuawei;
+
+  /// No description provided for @alarmLimitsTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই প্ল্যাটফর্মের সীমাবদ্ধতা'**
+  String get alarmLimitsTitle;
+
+  /// No description provided for @androidLimitExact.
+  ///
+  /// In bn, this message translates to:
+  /// **'\"সঠিক সময়ে রিমাইন্ডার\" বন্ধ থাকলে অ্যালার্ম কয়েক মিনিট দেরিতে বাজতে পারে'**
+  String get androidLimitExact;
+
+  /// No description provided for @androidLimitForceStop.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেটিংস থেকে \"Force stop\" করলে পরের বার অ্যাপ খোলা পর্যন্ত অ্যালার্ম বাজবে না'**
+  String get androidLimitForceStop;
+
+  /// No description provided for @androidLimitReboot.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফোন রিস্টার্টের পর অ্যালার্ম নিজে থেকেই আবার সেট হয়'**
+  String get androidLimitReboot;
+
+  /// No description provided for @iosLimitSound.
+  ///
+  /// In bn, this message translates to:
+  /// **'iPhone-এ অ্যালার্ম একটি নোটিফিকেশন; শব্দ একবার বাজে, সর্বোচ্চ ৩০ সেকেন্ড'**
+  String get iosLimitSound;
+
+  /// No description provided for @iosLimitSilent.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাইলেন্ট সুইচ চালু থাকলে শব্দ হবে না, শুধু ব্যানার দেখাবে'**
+  String get iosLimitSilent;
+
+  /// No description provided for @iosLimitFocus.
+  ///
+  /// In bn, this message translates to:
+  /// **'Focus/Do Not Disturb-এ \"Time Sensitive\" অনুমতি দিলে অ্যালার্ম তবুও দেখাবে'**
+  String get iosLimitFocus;
+
+  /// No description provided for @iosLimitPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'iOS একসাথে সীমিত সংখ্যক অ্যালার্ম রাখে, তাই অ্যাপ এক সপ্তাহ আগে পর্যন্ত সেট করে; সপ্তাহে অন্তত একবার অ্যাপ খুলুন'**
+  String get iosLimitPending;
+
+  /// No description provided for @iosLimitBackup.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইন্টারনেট থাকলে সার্ভার থেকে পুশ নোটিফিকেশনও ব্যাকআপ হিসেবে আসে'**
+  String get iosLimitBackup;
+
+  /// No description provided for @textSize.
+  ///
+  /// In bn, this message translates to:
+  /// **'লেখার আকার'**
+  String get textSize;
+
+  /// No description provided for @textSizeSmall.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছোট'**
+  String get textSizeSmall;
+
+  /// No description provided for @textSizeNormal.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধারণ'**
+  String get textSizeNormal;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In bn, this message translates to:
+  /// **'বড়'**
+  String get textSizeLarge;
+
+  /// No description provided for @textSizeXl.
+  ///
+  /// In bn, this message translates to:
+  /// **'আরও বড়'**
+  String get textSizeXl;
+
+  /// No description provided for @textSizePreview.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুৎসবঃ'**
+  String get textSizePreview;
+
+  /// No description provided for @notificationPrefs.
+  ///
+  /// In bn, this message translates to:
+  /// **'নোটিফিকেশন পছন্দ'**
+  String get notificationPrefs;
+
+  /// No description provided for @notificationPrefsSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিষয়, নীরব সময় ও দৈনিক সীমা'**
+  String get notificationPrefsSubtitle;
+
+  /// No description provided for @privacy.
+  ///
+  /// In bn, this message translates to:
+  /// **'গোপনীয়তা'**
+  String get privacy;
+
+  /// No description provided for @analyticsConsent.
+  ///
+  /// In bn, this message translates to:
+  /// **'অ্যাপ উন্নত করতে ব্যবহারের তথ্য পাঠান'**
+  String get analyticsConsent;
+
+  /// No description provided for @analyticsConsentHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'নাম বা সাধনার বিবরণ যায় না; যেকোনো সময় বন্ধ করা যায়'**
+  String get analyticsConsentHelp;
+
+  /// No description provided for @pushEnabled.
+  ///
+  /// In bn, this message translates to:
+  /// **'পুশ নোটিফিকেশন'**
+  String get pushEnabled;
+
+  /// No description provided for @emailEnabled.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইমেইল'**
+  String get emailEnabled;
+
+  /// No description provided for @notifCategories.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিষয়'**
+  String get notifCategories;
+
+  /// No description provided for @catUpasona.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনার রিমাইন্ডার'**
+  String get catUpasona;
+
+  /// No description provided for @catPreReminder.
+  ///
+  /// In bn, this message translates to:
+  /// **'১০ মিনিট আগের রিমাইন্ডার'**
+  String get catPreReminder;
+
+  /// No description provided for @catMissedNudge.
+  ///
+  /// In bn, this message translates to:
+  /// **'মিস হলে মৃদু অনুস্মারক'**
+  String get catMissedNudge;
+
+  /// No description provided for @catDailyMantra.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈনিক মন্ত্র'**
+  String get catDailyMantra;
+
+  /// No description provided for @catStudy.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠের রিমাইন্ডার'**
+  String get catStudy;
+
+  /// No description provided for @catSanskrit.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংস্কৃত'**
+  String get catSanskrit;
+
+  /// No description provided for @catQuiz.
+  ///
+  /// In bn, this message translates to:
+  /// **'কুইজ'**
+  String get catQuiz;
+
+  /// No description provided for @catFestival.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎসব ও পঞ্জিকা'**
+  String get catFestival;
+
+  /// No description provided for @catCommunity.
+  ///
+  /// In bn, this message translates to:
+  /// **'কমিউনিটি'**
+  String get catCommunity;
+
+  /// No description provided for @catPandit.
+  ///
+  /// In bn, this message translates to:
+  /// **'পণ্ডিত বুকিং'**
+  String get catPandit;
+
+  /// No description provided for @catDonation.
+  ///
+  /// In bn, this message translates to:
+  /// **'দান'**
+  String get catDonation;
+
+  /// No description provided for @catCampaign.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘোষণা'**
+  String get catCampaign;
+
+  /// No description provided for @quietHours.
+  ///
+  /// In bn, this message translates to:
+  /// **'নীরব সময়'**
+  String get quietHours;
+
+  /// No description provided for @quietHoursHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই সময়ে পুশ আসবে না (উপাসনার অ্যালার্ম ফোনেই বাজবে)'**
+  String get quietHoursHelp;
+
+  /// No description provided for @quietStart.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু'**
+  String get quietStart;
+
+  /// No description provided for @quietEnd.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ'**
+  String get quietEnd;
+
+  /// No description provided for @deliveryWindows.
+  ///
+  /// In bn, this message translates to:
+  /// **'যে সময়ে নোটিফিকেশন চাই'**
+  String get deliveryWindows;
+
+  /// No description provided for @deliveryWindowsHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'ফাঁকা রাখলে যেকোনো সময়'**
+  String get deliveryWindowsHelp;
+
+  /// No description provided for @addWindow.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময় যোগ করুন'**
+  String get addWindow;
+
+  /// No description provided for @scheduledPushes.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্দিষ্ট সময়ের নোটিফিকেশন'**
+  String get scheduledPushes;
+
+  /// No description provided for @dailyMantraTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈনিক মন্ত্র পাঠানোর সময়'**
+  String get dailyMantraTime;
+
+  /// No description provided for @studyReminderTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'পাঠের রিমাইন্ডারের সময়'**
+  String get studyReminderTime;
+
+  /// No description provided for @maxPerDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'দিনে সর্বোচ্চ {n}টি'**
+  String maxPerDay(int n);
+
+  /// No description provided for @notSet.
+  ///
+  /// In bn, this message translates to:
+  /// **'নির্ধারিত নয়'**
+  String get notSet;
+
+  /// No description provided for @clear.
+  ///
+  /// In bn, this message translates to:
+  /// **'মুছুন'**
+  String get clear;
+
+  /// No description provided for @refresh.
+  ///
+  /// In bn, this message translates to:
+  /// **'রিফ্রেশ'**
+  String get refresh;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার সব তথ্য'**
+  String get exportTitle;
+
+  /// No description provided for @exportHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সব ব্যক্তিগত তথ্যের একটি কপি তৈরি করা হবে; প্রস্তুত হলে এখান থেকে ডাউনলোড করুন'**
+  String get exportHelp;
+
+  /// No description provided for @exportRequest.
+  ///
+  /// In bn, this message translates to:
+  /// **'কপি চান'**
+  String get exportRequest;
+
+  /// No description provided for @exportRequested.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুরোধ নেওয়া হয়েছে; কিছুক্ষণ পর রিফ্রেশ করুন'**
+  String get exportRequested;
+
+  /// No description provided for @exportPending.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্তুত হচ্ছে'**
+  String get exportPending;
+
+  /// No description provided for @exportReady.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রস্তুত'**
+  String get exportReady;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'ব্যর্থ, আবার চেষ্টা করুন'**
+  String get exportFailed;
+
+  /// No description provided for @exportDownload.
+  ///
+  /// In bn, this message translates to:
+  /// **'ডাউনলোড'**
+  String get exportDownload;
+
+  /// No description provided for @sleepTimer.
+  ///
+  /// In bn, this message translates to:
+  /// **'স্লিপ টাইমার'**
+  String get sleepTimer;
+
+  /// No description provided for @sleepEndOfTrack.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই গান শেষে থামুন'**
+  String get sleepEndOfTrack;
+
+  /// No description provided for @sleepUntil.
+  ///
+  /// In bn, this message translates to:
+  /// **'{time}-এ থামবে'**
+  String sleepUntil(String time);
+
+  /// No description provided for @sleepOff.
+  ///
+  /// In bn, this message translates to:
+  /// **'টাইমার বন্ধ'**
+  String get sleepOff;
+
+  /// No description provided for @nightMode.
+  ///
+  /// In bn, this message translates to:
+  /// **'রাতের মোড'**
+  String get nightMode;
+
+  /// No description provided for @zoomIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'বড় করুন'**
+  String get zoomIn;
+
+  /// No description provided for @zoomOut.
+  ///
+  /// In bn, this message translates to:
+  /// **'ছোট করুন'**
+  String get zoomOut;
+
+  /// No description provided for @readAloud.
+  ///
+  /// In bn, this message translates to:
+  /// **'জোরে পড়ে শোনান'**
+  String get readAloud;
+
+  /// No description provided for @stopReading.
+  ///
+  /// In bn, this message translates to:
+  /// **'পড়া থামান'**
+  String get stopReading;
 }
 
 class _AppLocalizationsDelegate

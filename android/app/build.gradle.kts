@@ -6,7 +6,9 @@ plugins {
 
 android {
     namespace = "com.softvence.org_management_app"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications, permission_handler and androidx.core 1.19 need API 37 to compile
+    // against (targetSdk, the runtime behaviour, is unchanged).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

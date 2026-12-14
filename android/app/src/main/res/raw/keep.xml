@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alarm sounds are looked up by name at run time (RawResourceAndroidNotificationSound), so the
+     resource shrinker must not drop them. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@raw/conch,@raw/bell,@raw/temple_bell,@raw/flute,@raw/om" />

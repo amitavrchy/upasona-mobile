@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/foundation.dart';
 
 import 'audio_engine.dart';
 
@@ -34,8 +35,20 @@ class UpasonaAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandle
   UpasonaAudioHandler(this.engine) {
     _subs
       ..add(engine.playingStream.listen((_) => _broadcast()))
-      ..add(engine.stateStream.listen((_) => _broadcast()))
+      ..add(engine.stateStream.listen((s) {
+        // The queue ran out: an end-of-track timer has nothing left to wait for.
+        if (s == EngineState.completed && _sleepAtTrackEnd) {
+          _sleepAtTrackEnd = false;
+          sleepTimer.value = null;
+        }
+        _broadcast();
+      }))
       ..add(engine.indexStream.listen((i) {
+        if (_sleepAtTrackEnd && i != _sleepIndex) {
+          _sleepAtTrackEnd = false;
+          sleepTimer.value = null;
+          unawaited(pause());
+        }
         final q = queue.value;
         if (i != null && i >= 0 && i < q.length) mediaItem.add(q[i]);
         _broadcast();
@@ -54,6 +67,31 @@ class UpasonaAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandle
 
   final AudioEngine engine;
   final _subs = <StreamSubscription<Object?>>[];
+
+  /// When playback will pause by itself: a time, or [SleepTimer.endOfTrack]. Null when off.
+  final sleepTimer = ValueNotifier<SleepTimer?>(null);
+  Timer? _sleep;
+  bool _sleepAtTrackEnd = false;
+  int? _sleepIndex;
+
+  /// Pause after [after], or at the end of the current track when [endOfTrack]; null cancels.
+  void setSleepTimer(Duration? after, {bool endOfTrack = false, DateTime Function() now = DateTime.now}) {
+    _sleep?.cancel();
+    _sleep = null;
+    _sleepAtTrackEnd = false;
+    sleepTimer.value = null;
+    if (endOfTrack) {
+      _sleepAtTrackEnd = true;
+      _sleepIndex = engine.index;
+      sleepTimer.value = const SleepTimer.endOfTrack();
+    } else if (after != null) {
+      sleepTimer.value = SleepTimer.at(now().add(after));
+      _sleep = Timer(after, () {
+        sleepTimer.value = null;
+        unawaited(pause());
+      });
+    }
+  }
 
   /// Replace the queue and start at [index].
   Future<void> playTracks(List<AudioTrack> tracks, {int index = 0, Duration? position, bool autoplay = true}) async {
@@ -114,6 +152,7 @@ class UpasonaAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandle
 
   @override
   Future<void> stop() async {
+    setSleepTimer(null);
     await engine.stop();
     mediaItem.add(null);
     queue.add(const []);
@@ -143,9 +182,22 @@ class UpasonaAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandle
   }
 
   Future<void> dispose() async {
+    _sleep?.cancel();
+    sleepTimer.dispose();
     for (final s in _subs) {
       await s.cancel();
     }
     await engine.dispose();
   }
+}
+
+/// A running sleep timer.
+@immutable
+class SleepTimer {
+  const SleepTimer.at(DateTime this.at) : endOfTrack = false;
+  const SleepTimer.endOfTrack()
+      : at = null,
+        endOfTrack = true;
+  final DateTime? at;
+  final bool endOfTrack;
 }

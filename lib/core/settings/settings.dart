@@ -6,9 +6,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Languages the app ships (bn is the default and the fallback for content).
 const supportedLanguages = ['bn', 'en', 'hi'];
 
+/// Text sizes offered in settings (the server's `fontScale` accepts 0.8–2; web uses the same steps).
+const textScales = [0.9, 1.0, 1.15, 1.3];
+
 /// Device-level preferences (kept across sign-out).
 class AppSettings {
-  const AppSettings({this.languageCode = 'bn', this.themeMode = ThemeMode.system, this.regionId, this.timezone, this.onboarded = false});
+  const AppSettings({this.languageCode = 'bn', this.themeMode = ThemeMode.system, this.regionId, this.timezone, this.onboarded = false, this.textScale = 1.0});
 
   final String languageCode;
   final ThemeMode themeMode;
@@ -20,14 +23,18 @@ class AppSettings {
   /// First-run onboarding finished.
   final bool onboarded;
 
+  /// Multiplies the system text size (one of [textScales]).
+  final double textScale;
+
   Locale get locale => Locale(languageCode);
 
-  AppSettings copyWith({String? languageCode, ThemeMode? themeMode, String? regionId, String? timezone, bool? onboarded}) => AppSettings(
+  AppSettings copyWith({String? languageCode, ThemeMode? themeMode, String? regionId, String? timezone, bool? onboarded, double? textScale}) => AppSettings(
     languageCode: languageCode ?? this.languageCode,
     themeMode: themeMode ?? this.themeMode,
     regionId: regionId ?? this.regionId,
     timezone: timezone ?? this.timezone,
     onboarded: onboarded ?? this.onboarded,
+    textScale: textScale ?? this.textScale,
   );
 }
 
@@ -36,7 +43,13 @@ final prefsProvider = Provider<SharedPreferences?>((ref) => null);
 
 class SettingsNotifier extends Notifier<AppSettings> {
   static const _kLang = 'settings.language', _kTheme = 'settings.theme', _kRegion = 'settings.region', _kTz = 'settings.timezone';
-  static const _kOnboarded = 'settings.onboarded';
+  static const _kOnboarded = 'settings.onboarded', _kTextScale = 'settings.textScale';
+
+  /// The nearest offered step, so values from the server or older builds map onto the picker.
+  static double nearestScale(double? v) {
+    if (v == null) return 1.0;
+    return textScales.reduce((a, b) => (a - v).abs() <= (b - v).abs() ? a : b);
+  }
 
   @override
   AppSettings build() {
@@ -49,6 +62,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
       regionId: p?.getString(_kRegion),
       timezone: p?.getString(_kTz),
       onboarded: p?.getBool(_kOnboarded) ?? false,
+      textScale: nearestScale(p?.getDouble(_kTextScale)),
     );
   }
 
@@ -77,6 +91,12 @@ class SettingsNotifier extends Notifier<AppSettings> {
     final p = ref.read(prefsProvider);
     await p?.setString(_kRegion, id);
     if (timezone != null) await p?.setString(_kTz, timezone);
+  }
+
+  Future<void> setTextScale(double scale) async {
+    final v = nearestScale(scale);
+    state = state.copyWith(textScale: v);
+    await ref.read(prefsProvider)?.setDouble(_kTextScale, v);
   }
 
   Future<void> completeOnboarding() async {

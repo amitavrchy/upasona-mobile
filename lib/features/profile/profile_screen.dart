@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
 import '../../data/models/region.dart';
+import '../../data/providers.dart';
 import '../auth/auth_controller.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -112,7 +115,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   const SizedBox(height: 16),
                   FilledButton(onPressed: _busy ? null : () => _save(regions), child: Text(l10n.save)),
                   if (_busy) const Padding(padding: EdgeInsets.only(top: 8), child: LinearProgressIndicator()),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 24),
+                  const DataExportTile(),
+                  const SizedBox(height: 16),
                   OutlinedButton.icon(
                     onPressed: _busy
                         ? null
@@ -147,6 +152,78 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
           ),
       },
+    );
+  }
+}
+
+/// `GET /me/exports`: newest first.
+final dataExportsProvider = FutureProvider.autoDispose<List<Map<String, dynamic>>>((ref) async {
+  final j = await ref.watch(apiClientProvider).get<Object?>('/me/exports');
+  final list = j is List ? j : (j is Map ? (j['items'] as List? ?? const []) : const []);
+  return [for (final e in list) (e as Map).cast<String, dynamic>()];
+});
+
+/// Request a copy of all personal data and download it once the server has prepared it.
+class DataExportTile extends ConsumerStatefulWidget {
+  const DataExportTile({super.key});
+  @override
+  ConsumerState<DataExportTile> createState() => _DataExportTileState();
+}
+
+class _DataExportTileState extends ConsumerState<DataExportTile> {
+  bool _busy = false;
+
+  Future<void> _request() async {
+    setState(() => _busy = true);
+    try {
+      await ref.read(apiClientProvider).post<Object?>('/me/export');
+      ref.invalidate(dataExportsProvider);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.exportRequested)));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorMessage(context, e))));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = ref.watch(settingsProvider).languageCode;
+    final latest = ref.watch(dataExportsProvider).value?.firstOrNull;
+    final status = latest?['status'] as String?;
+    final url = latest?['downloadUrl'] as String?;
+    final at = DateTime.tryParse('${latest?['createdAt']}');
+    return Card(
+      key: const Key('data-export'),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: .stretch, children: [
+          Text(l.exportTitle, style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 4),
+          Text(l.exportHelp),
+          if (latest != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                '${at == null ? '' : '${DateFormat.yMMMd(lang).add_jm().format(at.toLocal())} · '}'
+                '${switch (status) { 'ready' => l.exportReady, 'failed' => l.exportFailed, _ => l.exportPending }}',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          const SizedBox(height: 8),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            OutlinedButton.icon(onPressed: _busy || status == 'pending' ? null : _request, icon: const Icon(Icons.archive_outlined), label: Text(l.exportRequest)),
+            if (status == 'ready' && url != null)
+              FilledButton.icon(
+                onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+                icon: const Icon(Icons.download),
+                label: Text(l.exportDownload),
+              ),
+            if (status == 'pending') TextButton(onPressed: () => ref.invalidate(dataExportsProvider), child: Text(l.refresh)),
+          ]),
+        ]),
+      ),
     );
   }
 }

@@ -10,6 +10,16 @@ import 'router.dart';
 
 export '../core/theme/app_theme.dart' show seedColor;
 
+/// Localization delegates for the app. Kept here rather than using the generated
+/// `AppLocalizations.localizationsDelegates`: `flutter gen-l10n` (Flutter 3.50) writes that
+/// list with the deprecated `flutter_localizations` delegates, which do not supply the
+/// `material_ui` MaterialLocalizations, so bn and hi screens fail to build. `generate: true`
+/// rewrites the generated file on every `pub get`, so a hand edit there does not last.
+const List<LocalizationsDelegate<dynamic>> appLocalizationsDelegates = <LocalizationsDelegate<dynamic>>[
+  AppLocalizations.delegate,
+  ...GlobalMaterialLocalizations.delegates,
+];
+
 class UpasonaApp extends ConsumerWidget {
   const UpasonaApp({super.key});
 
@@ -24,11 +34,37 @@ class UpasonaApp extends ConsumerWidget {
       themeMode: settings.themeMode,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => NotificationBinder(child: SyncScheduler(child: child ?? const SizedBox.shrink())),
+      builder: (context, child) {
+        // The user's text size multiplies the system's (accessibility settings still apply).
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(textScaler: _ScaledTextScaler(mq.textScaler, settings.textScale)),
+          child: NotificationBinder(child: SyncScheduler(child: child ?? const SizedBox.shrink())),
+        );
+      },
     );
   }
+}
+
+class _ScaledTextScaler extends TextScaler {
+  const _ScaledTextScaler(this.base, this.factor);
+  final TextScaler base;
+  final double factor;
+
+  @override
+  double scale(double fontSize) => base.scale(fontSize) * factor;
+
+  @override
+  // ignore: deprecated_member_use
+  double get textScaleFactor => base.scale(14) / 14 * factor;
+
+  @override
+  bool operator ==(Object other) => other is _ScaledTextScaler && other.base == base && other.factor == factor;
+
+  @override
+  int get hashCode => Object.hash(base, factor);
 }
 
 /// Short access to the generated strings: `context.l10n.navToday`.

@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/sync/sync_providers.dart';
+import '../../core/widgets/error_text.dart';
 import '../auth/auth_controller.dart';
 import '../onboarding/onboarding_screen.dart' show languageNames;
 
@@ -49,6 +51,25 @@ class SettingsScreen extends ConsumerWidget {
               selected: {s.themeMode},
               onSelectionChanged: (v) => ref.read(settingsProvider.notifier).setThemeMode(v.first),
             ),
+            header(l10n.textSize),
+            SegmentedButton<double>(
+              key: const Key('text-size'),
+              segments: [
+                ButtonSegment(value: textScales[0], label: Text(l10n.textSizeSmall)),
+                ButtonSegment(value: textScales[1], label: Text(l10n.textSizeNormal)),
+                ButtonSegment(value: textScales[2], label: Text(l10n.textSizeLarge)),
+                ButtonSegment(value: textScales[3], label: Text(l10n.textSizeXl)),
+              ],
+              selected: {s.textScale},
+              onSelectionChanged: (v) async {
+                await ref.read(settingsProvider.notifier).setTextScale(v.first);
+                // Keep the account's preference in step so other devices and the web follow.
+                if (ref.read(authProvider) is SignedIn) {
+                  ref.read(authProvider.notifier).updateProfile({'fontScale': v.first}).ignore();
+                }
+              },
+            ),
+            Padding(padding: const EdgeInsets.only(top: 8), child: Text(l10n.textSizePreview, style: t.bodyMedium)),
             header(l10n.notifications),
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -88,6 +109,45 @@ class SettingsScreen extends ConsumerWidget {
                       : null,
                 );
               }),
+            ListTile(
+              key: const Key('alarm-help-link'),
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.alarm_on),
+              title: Text(l10n.alarmHelpTitle),
+              subtitle: Text(l10n.alarmHelpSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/upasona/alarm-help'),
+            ),
+            if (signedIn)
+              ListTile(
+                key: const Key('notif-prefs-link'),
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.tune),
+                title: Text(l10n.notificationPrefs),
+                subtitle: Text(l10n.notificationPrefsSubtitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/settings/notifications'),
+              ),
+            if (signedIn) ...[
+              header(l10n.privacy),
+              Builder(builder: (context) {
+                final me = (ref.watch(authProvider) as SignedIn).me;
+                return SwitchListTile(
+                  key: const Key('analytics-consent'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l10n.analyticsConsent),
+                  subtitle: Text(l10n.analyticsConsentHelp),
+                  value: me.analyticsConsent ?? false,
+                  onChanged: (v) async {
+                    try {
+                      await ref.read(authProvider.notifier).updateProfile({'analyticsConsent': v});
+                    } catch (e) {
+                      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(errorMessage(context, e))));
+                    }
+                  },
+                );
+              }),
+            ],
             if (signedIn && sync != null) ...[
               header(l10n.syncNow),
               ListTile(

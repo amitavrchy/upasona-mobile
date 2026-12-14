@@ -108,7 +108,15 @@ List<ScheduledReminder> planUpasonaAlarms(UpasonaSchedule schedule, UpasonaPrefs
       if (today != null && today.date == day.date && today.slots.any((s) => s.slot == slot && s.log != null)) continue;
       final at = alarmAt(e, p);
       final route = '/upasona/session/${slot.name}';
-      out.add(ScheduledReminder(id: reminderId(ReminderKind.upasona, '${day.date}:${slot.name}'), at: at, title: texts.title(slot), body: texts.body, payload: route));
+      out.add(ScheduledReminder(
+        id: reminderId(ReminderKind.upasona, '${day.date}:${slot.name}'),
+        at: at,
+        title: texts.title(slot),
+        body: texts.body,
+        payload: route,
+        alarm: true,
+        sound: p.sound,
+      ));
       if (p.preReminder) {
         out.add(ScheduledReminder(
           id: reminderId(ReminderKind.upasona, '${day.date}:${slot.name}:pre'),

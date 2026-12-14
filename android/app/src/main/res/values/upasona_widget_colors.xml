@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="upasona_widget_bg">#FFF6E7D8</color>
+    <color name="upasona_widget_fg">#FF3B2410</color>
+    <color name="upasona_widget_muted">#B33B2410</color>
+    <color name="upasona_widget_accent">#FFB45309</color>
+</resources>

@@ -5,12 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/app.dart';
 import '../../app/shell.dart';
 import '../../core/config/providers.dart';
+import '../../core/home_widget/home_widget_sync.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../auth/auth_controller.dart';
 import '../daily/daily.dart';
 import '../hub/feature_catalog.dart';
 import '../hub/hub_screen.dart';
+import '../upasona/upasona_status.dart';
 import '../upasona/upasona_widgets.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -25,6 +27,7 @@ class TodayScreen extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final name = auth is SignedIn ? auth.me.name : null;
     final cols = context.windowSize == WindowSize.compact ? 2 : 4;
+    ref.watch(homeWidgetSyncProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appName), actions: const [ShellActions()]),
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
@@ -36,6 +39,8 @@ class TodayScreen extends ConsumerWidget {
             if (name != null && name.isNotEmpty) Text(name, style: t.headlineSmall),
             if (!config.isProd) Text(config.apiBaseUrl, style: t.bodySmall),
             const SizedBox(height: 16),
+            const UpasonaStatusCard(),
+            const SizedBox(height: 8),
             const DailyMantraCard(),
             const SizedBox(height: 8),
             const TodaySlots(),

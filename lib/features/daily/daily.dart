@@ -12,6 +12,7 @@ import '../../core/audio/audio_providers.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
+import '../../core/tts/tts.dart';
 import '../../data/providers.dart';
 import '../../data/models/localized.dart';
 
@@ -209,6 +210,10 @@ class _DayBody extends ConsumerWidget {
               SelectableText(m.sanskrit, style: t.headlineSmall?.copyWith(height: 1.6), textAlign: TextAlign.center),
               if (m.transliteration != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(m.transliteration!.pick(lang), style: t.titleSmall?.copyWith(fontStyle: FontStyle.italic), textAlign: TextAlign.center)),
               if (m.meaning != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(m.meaning!.pick(lang), style: t.bodyLarge, textAlign: TextAlign.center)),
+              Row(mainAxisAlignment: .center, children: [
+                SpeakButton(id: 'mantra:${m.id}', text: m.sanskrit, lang: 'sa'),
+                if (m.meaning != null) SpeakButton(id: 'mantra-meaning:${m.id}', text: m.meaning!.pick(lang), lang: lang),
+              ]),
               if (m.audioUrl != null) Padding(padding: const EdgeInsets.only(top: 12), child: FilledButton.tonalIcon(onPressed: () => _play(ref, m), icon: const Icon(Icons.play_arrow), label: Text(l.listenTarget))),
               if (m.attribution != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(m.attribution!, style: t.bodySmall)),
             ]),
@@ -220,6 +225,7 @@ class _DayBody extends ConsumerWidget {
             leading: const Icon(Icons.format_quote),
             title: Text(m.body.pick(lang)),
             subtitle: m.author == null ? null : Text('— ${m.author}'),
+            trailing: SpeakButton(id: 'motivation:${d.date}', text: m.body.pick(lang), lang: lang),
           ),
         ),
     ]);

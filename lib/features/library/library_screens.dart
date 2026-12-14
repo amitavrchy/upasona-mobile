@@ -245,6 +245,19 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
   int? _saved;
   Timer? _save;
 
+  /// Reader-only display settings (kept for the next book in this app run).
+  static bool _night = false;
+  static double _zoom = 1;
+  static const _zoomSteps = [1.0, 1.25, 1.5, 2.0, 2.5, 3.0];
+
+  void _zoomBy(int dir) {
+    final i = _zoomSteps.indexOf(_zoom);
+    final next = _zoomSteps[(i + dir).clamp(0, _zoomSteps.length - 1)];
+    if (next == _zoom) return;
+    setState(() => _zoom = next);
+    _jumper.zoom?.call(next);
+  }
+
   Future<(Uint8List, int)> _open() async {
     final bytes = await _actions.loadBytes(widget.id);
     var start = 1;
@@ -341,6 +354,14 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis), actions: [
         IconButton(tooltip: l.searchInBook, icon: const Icon(Icons.search), onPressed: _searchSheet),
+        IconButton(
+          key: const Key('night-mode'),
+          tooltip: l.nightMode,
+          isSelected: _night,
+          icon: const Icon(Icons.dark_mode_outlined),
+          selectedIcon: const Icon(Icons.dark_mode),
+          onPressed: () => setState(() => _night = !_night),
+        ),
         if (signedIn) ...[
           IconButton(tooltip: l.addBookmark, icon: Icon(marked ? Icons.bookmark : Icons.bookmark_add_outlined), onPressed: _addBookmark),
           IconButton(tooltip: l.bookmarks, icon: const Icon(Icons.bookmarks_outlined), onPressed: _bookmarks),
@@ -360,13 +381,26 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
           final data = snap.data;
           if (data == null) return Center(child: CircularProgressIndicator(semanticsLabel: l.loading));
           return Column(children: [
-            Expanded(child: pane(data.$1, data.$2, _jumper, _onPage, (n) => setState(() => _total = n))),
+            Expanded(
+              child: ColorFiltered(
+                key: const Key('reader-filter'),
+                // Night mode: invert the page, then turn the hue back so images keep their colours.
+                colorFilter: ColorFilter.matrix(_night ? _nightMatrix : _identityMatrix),
+                child: pane(data.$1, data.$2, _jumper, _onPage, (n) {
+                  setState(() => _total = n);
+                  if (_zoom != 1) _jumper.zoom?.call(_zoom);
+                }),
+              ),
+            ),
             SafeArea(
               top: false,
-              child: Row(mainAxisAlignment: .center, children: [
+              child: Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 IconButton(tooltip: l.previousPage, icon: const Icon(Icons.chevron_left), onPressed: _page > 1 ? () => _go(_page - 1) : null),
                 TextButton(onPressed: _goToDialog, child: Text(l.pageOf(_page, _total == 0 ? _page : _total))),
                 IconButton(tooltip: l.nextPage, icon: const Icon(Icons.chevron_right), onPressed: _total == 0 || _page < _total ? () => _go(_page + 1) : null),
+                IconButton(key: const Key('zoom-out'), tooltip: l.zoomOut, icon: const Icon(Icons.zoom_out), onPressed: _zoom > _zoomSteps.first ? () => _zoomBy(-1) : null),
+                Text('${(_zoom * 100).round()}%', key: const Key('zoom-level')),
+                IconButton(key: const Key('zoom-in'), tooltip: l.zoomIn, icon: const Icon(Icons.zoom_in), onPressed: _zoom < _zoomSteps.last ? () => _zoomBy(1) : null),
               ]),
             ),
           ]);
@@ -447,3 +481,13 @@ class _PromptDialogState extends State<_PromptDialog> {
         ],
       );
 }
+
+const _identityMatrix = <double>[1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
+
+/// Inverts brightness and rotates the hue 180° (so colours stay close to the original).
+const _nightMatrix = <double>[
+  0.574, -1.43, -0.144, 0, 255, //
+  -0.426, -0.43, -0.144, 0, 255,
+  -0.426, -1.43, 0.856, 0, 255,
+  0, 0, 0, 1, 0,
+];
