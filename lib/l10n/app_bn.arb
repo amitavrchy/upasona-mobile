@@ -166,7 +166,7 @@
   "slotEnabled": "চালু",
   "offsetMinutes": "সময় সরানো: {n} মিনিট",
   "preReminder": "আগাম স্মরণ",
-  "preReminderHelp": "শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে",
+  "preReminderHelp": "অ্যালার্মের আগে একটি মৃদু স্মরণ",
   "reminderDays": "কোন দিন",
   "snoozeMinutes": "স্নুজ (মিনিট)",
   "missedNudge": "বাদ পড়লে মনে করিয়ে দিন",
@@ -1722,5 +1722,76 @@
   "reviewAmountReceived": "প্রাপ্ত পরিমাণ",
   "reviewReason": "কারণ (তিনি দেখতে পাবেন)",
   "reviewVerified": "প্রাপ্ত চিহ্নিত হয়েছে; রসিদ পাঠানো হয়েছে",
-  "reviewRejected": "বাতিল হয়েছে; কারণ জানানো হয়েছে"
+  "reviewRejected": "বাতিল হয়েছে; কারণ জানানো হয়েছে",
+  "navChat": "জিজ্ঞাসা",
+  "greetMorning": "শুভ প্রভাত",
+  "greetDay": "শুভ অপরাহ্ন",
+  "greetEvening": "শুভ সন্ধ্যা",
+  "greetNight": "শুভ রাত্রি",
+  "dailyBlessings": "তমসো মা জ্যোতির্গময় — অন্ধকার থেকে আলোয় নিয়ে চলো|সর্বে ভবন্তু সুখিনঃ — সকলে সুখী হোক|যোগঃ কর্মসু কৌশলম্ — কর্মে নৈপুণ্যই যোগ|অসতো মা সদ্গময় — অসত্য থেকে সত্যে নিয়ে চলো|ঈশাবাস্যমিদং সর্বম্ — এই সবকিছুই ঈশ্বরে পরিব্যাপ্ত|সত্যমেব জয়তে — সত্যেরই জয় হয়|একং সদ্ বিপ্রা বহুধা বদন্তি — সত্য এক, জ্ঞানীরা তাকে নানা নামে ডাকেন|উত্তিষ্ঠত জাগ্রত — ওঠো, জাগো, লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না|মৃত্যোর্মা অমৃতং গময় — মৃত্যু থেকে অমৃতে নিয়ে চলো",
+  "openingBlessing": "সর্বে ভবন্তু সুখিনঃ\nসকলে সুখী হোক",
+  "recordTitle": "সাধনার খাতা",
+  "recordUpasona": "উপাসনা, গত ২০ সপ্তাহ",
+  "recordAshtanga": "অষ্টাঙ্গ যোগ, গত ২০ সপ্তাহ",
+  "recordSignIn": "সাধনার খাতা রাখতে সাইন ইন করুন",
+  "recordBoth": "দুবেলাই",
+  "recordOne": "একবেলা",
+  "recordNone": "হয়নি",
+  "recordToday": "আজ এখনও বাকি",
+  "recordSummary": "টানা {streak} দিন · পূর্ণ {full} দিন",
+  "@recordSummary": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      },
+      "full": {
+        "type": "int"
+      }
+    }
+  },
+  "recordLimbs": "{total}টির মধ্যে {n}টি অঙ্গ",
+  "@recordLimbs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recordFullDay": "{n}টি অঙ্গ",
+  "@recordFullDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordSomeLimbs": "কিছু অঙ্গ",
+  "todaySessions": "আজকের উপাসনা",
+  "chatSuggestions": "ওঁ-এর অর্থ কী?|ভোরে ও সন্ধ্যায় সন্ধ্যা-উপাসনা কেন করি?|গীতায় কর্তব্য সম্পর্কে কী বলা আছে?|ধ্যান কীভাবে শুরু করব?",
+  "alarmWhen": "কখন বাজবে",
+  "alarmAtTime": "ঠিক সময়ে",
+  "alarmBefore": "{n} মিনিট আগে",
+  "@alarmBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "alarmAfter": "{n} মিনিট পরে",
+  "@alarmAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "preReminderLead": "মনে করাবে",
+  "toneHelp": "প্রতিষ্ঠানের দেওয়া সুর ফোনে নামিয়ে রাখা হয়",
+  "tonePreview": "শুনুন",
+  "toneUnsupported": "এই ফোনে এই সুর বাজানো যাবে না (Android 10 বা নতুন লাগে; iPhone-এ WAV লাগে)। অন্য সুর বেছে নিন।",
+  "toneDownloadFailed": "সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।"
 }

@@ -453,7 +453,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preReminder => 'Early reminder';
 
   @override
-  String get preReminderHelp => 'Reminds you 10 minutes before';
+  String get preReminderHelp => 'A gentle reminder before the alarm';
 
   @override
   String get reminderDays => 'Days';
@@ -3126,4 +3126,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewRejected => 'Rejected; they were told why';
+
+  @override
+  String get navChat => 'Ask';
+
+  @override
+  String get greetMorning => 'Good morning';
+
+  @override
+  String get greetDay => 'Good afternoon';
+
+  @override
+  String get greetEvening => 'Good evening';
+
+  @override
+  String get greetNight => 'Good night';
+
+  @override
+  String get dailyBlessings =>
+      'Tamaso mā jyotir gamaya — lead me from darkness to light|Sarve bhavantu sukhinaḥ — may all be happy|Yogaḥ karmasu kauśalam — yoga is skill in action|Asato mā sad gamaya — lead me from the unreal to the real|Īśāvāsyam idaṁ sarvam — all this is pervaded by the Lord|Satyam eva jayate — truth alone triumphs|Ekaṁ sat viprā bahudhā vadanti — truth is one, the wise call it by many names|Uttiṣṭhata jāgrata — arise, awake, and stop not till the goal is reached|Mṛtyor mā amṛtaṁ gamaya — lead me from death to immortality';
+
+  @override
+  String get openingBlessing => 'Sarve bhavantu sukhinaḥ\nMay all be happy';
+
+  @override
+  String get recordTitle => 'Practice record';
+
+  @override
+  String get recordUpasona => 'Upasona, last 20 weeks';
+
+  @override
+  String get recordAshtanga => 'Ashtanga yoga, last 20 weeks';
+
+  @override
+  String get recordSignIn => 'Sign in to keep a record of your practice';
+
+  @override
+  String get recordBoth => 'Both sessions';
+
+  @override
+  String get recordOne => 'One session';
+
+  @override
+  String get recordNone => 'Missed';
+
+  @override
+  String get recordToday => 'Not yet today';
+
+  @override
+  String recordSummary(int streak, int full) {
+    return 'Streak: $streak days · $full full days';
+  }
+
+  @override
+  String recordLimbs(int n, int total) {
+    return '$n of $total limbs';
+  }
+
+  @override
+  String recordFullDay(int n) {
+    return '$n limbs';
+  }
+
+  @override
+  String get recordSomeLimbs => 'Some limbs';
+
+  @override
+  String get todaySessions => 'Today\'s sessions';
+
+  @override
+  String get chatSuggestions =>
+      'What is the meaning of Om?|Why do we do sandhya at dawn and dusk?|What does the Gita say about duty?|How do I begin meditation?';
+
+  @override
+  String get alarmWhen => 'When to ring';
+
+  @override
+  String get alarmAtTime => 'At the time';
+
+  @override
+  String alarmBefore(int n) {
+    return '$n min before';
+  }
+
+  @override
+  String alarmAfter(int n) {
+    return '$n min after';
+  }
+
+  @override
+  String get preReminderLead => 'Remind me';
+
+  @override
+  String get toneHelp => 'Tones from your organisation download to the phone';
+
+  @override
+  String get tonePreview => 'Play';
+
+  @override
+  String get toneUnsupported =>
+      'This phone cannot ring this tone (Android 10 or newer is needed; iPhones need WAV). Pick another.';
+
+  @override
+  String get toneDownloadFailed =>
+      'Could not download the tone. Check the connection and try again.';
 }

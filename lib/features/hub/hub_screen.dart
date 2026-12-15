@@ -66,6 +66,7 @@ class FeatureTile extends StatelessWidget {
     final label = entry.label(context.l10n);
     final enabled = entry.route != null;
     return Card(
+      margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () {
@@ -78,10 +79,19 @@ class FeatureTile extends StatelessWidget {
             ..showSnackBar(SnackBar(content: Text('$label — ${context.l10n.comingSoon}')));
         },
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(14, 12, 12, 10),
           child: Column(crossAxisAlignment: .start, mainAxisAlignment: .spaceBetween, children: [
-            Icon(entry.icon, color: enabled ? scheme.primary : scheme.outline, size: 32),
-            Text(label, style: Theme.of(context).textTheme.titleSmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(colors: [scheme.primary.withValues(alpha: 0.22), scheme.tertiary.withValues(alpha: 0.10)]),
+                border: Border.all(color: scheme.tertiary.withValues(alpha: 0.55)),
+              ),
+              child: Icon(entry.icon, color: enabled ? scheme.primary : scheme.outline, size: 22),
+            ),
+            Flexible(child: Text(label, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis)),
           ]),
         ),
       ),

@@ -453,7 +453,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get preReminder => 'पूर्व-स्मरण';
 
   @override
-  String get preReminderHelp => 'शुरू होने से 10 मिनट पहले याद दिलाएगा';
+  String get preReminderHelp => 'अलार्म से पहले एक हल्की याद';
 
   @override
   String get reminderDays => 'दिन';
@@ -3119,4 +3119,108 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reviewRejected => 'अस्वीकार; उन्हें कारण बताया गया';
+
+  @override
+  String get navChat => 'प्रश्न';
+
+  @override
+  String get greetMorning => 'सुप्रभात';
+
+  @override
+  String get greetDay => 'शुभ दोपहर';
+
+  @override
+  String get greetEvening => 'शुभ संध्या';
+
+  @override
+  String get greetNight => 'शुभ रात्रि';
+
+  @override
+  String get dailyBlessings =>
+      'तमसो मा ज्योतिर्गमय — अंधकार से प्रकाश की ओर ले चलो|सर्वे भवन्तु सुखिनः — सभी सुखी हों|योगः कर्मसु कौशलम् — कर्म में कुशलता ही योग है|असतो मा सद्गमय — असत्य से सत्य की ओर ले चलो|ईशावास्यमिदं सर्वम् — यह सब ईश्वर से व्याप्त है|सत्यमेव जयते — सत्य की ही विजय होती है|एकं सद् विप्रा बहुधा वदन्ति — सत्य एक है, ज्ञानी उसे अनेक नामों से पुकारते हैं|उत्तिष्ठत जाग्रत — उठो, जागो और लक्ष्य तक रुको मत|मृत्योर्मा अमृतं गमय — मृत्यु से अमरता की ओर ले चलो';
+
+  @override
+  String get openingBlessing => 'सर्वे भवन्तु सुखिनः\nसभी सुखी हों';
+
+  @override
+  String get recordTitle => 'साधना का लेखा';
+
+  @override
+  String get recordUpasona => 'उपासना, पिछले 20 सप्ताह';
+
+  @override
+  String get recordAshtanga => 'अष्टांग योग, पिछले 20 सप्ताह';
+
+  @override
+  String get recordSignIn => 'साधना का लेखा रखने के लिए साइन इन करें';
+
+  @override
+  String get recordBoth => 'दोनों समय';
+
+  @override
+  String get recordOne => 'एक समय';
+
+  @override
+  String get recordNone => 'छूट गया';
+
+  @override
+  String get recordToday => 'आज अभी बाकी';
+
+  @override
+  String recordSummary(int streak, int full) {
+    return 'लगातार $streak दिन · पूर्ण $full दिन';
+  }
+
+  @override
+  String recordLimbs(int n, int total) {
+    return '$total में से $n अंग';
+  }
+
+  @override
+  String recordFullDay(int n) {
+    return '$n अंग';
+  }
+
+  @override
+  String get recordSomeLimbs => 'कुछ अंग';
+
+  @override
+  String get todaySessions => 'आज की उपासना';
+
+  @override
+  String get chatSuggestions =>
+      'ॐ का अर्थ क्या है?|सुबह और शाम संध्या-उपासना क्यों करते हैं?|गीता कर्तव्य के बारे में क्या कहती है?|ध्यान कैसे शुरू करें?';
+
+  @override
+  String get alarmWhen => 'कब बजे';
+
+  @override
+  String get alarmAtTime => 'ठीक समय पर';
+
+  @override
+  String alarmBefore(int n) {
+    return '$n मिनट पहले';
+  }
+
+  @override
+  String alarmAfter(int n) {
+    return '$n मिनट बाद';
+  }
+
+  @override
+  String get preReminderLead => 'याद दिलाएँ';
+
+  @override
+  String get toneHelp => 'संस्था की धुनें फ़ोन में डाउनलोड हो जाती हैं';
+
+  @override
+  String get tonePreview => 'सुनें';
+
+  @override
+  String get toneUnsupported =>
+      'यह फ़ोन यह धुन नहीं बजा सकता (Android 10 या नया चाहिए; iPhone पर WAV)। कोई दूसरी चुनें।';
+
+  @override
+  String get toneDownloadFailed =>
+      'धुन डाउनलोड नहीं हो सकी। कनेक्शन देखकर फिर कोशिश करें।';
 }

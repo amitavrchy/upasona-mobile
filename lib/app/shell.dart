@@ -3,37 +3,47 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/audio/player_widgets.dart';
+import '../core/tenant/tenant.dart';
 import '../core/theme/app_theme.dart';
+import '../core/widgets/vedic.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/inbox/inbox.dart';
 import 'app.dart';
 
 /// Bottom navigation on phones, a navigation rail on tablets.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
-  void _go(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
+  /// Branch order in the router: Today, Practice, Chat, Learn, More.
+  static const chatBranch = 2;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final chatOn = ref.watch(featureOnProvider)('chatbot');
     final items = [
-      (Icons.wb_sunny_outlined, Icons.wb_sunny, l10n.navToday),
-      (Icons.self_improvement_outlined, Icons.self_improvement, l10n.navPractice),
-      (Icons.menu_book_outlined, Icons.menu_book, l10n.navLearn),
-      (Icons.headphones_outlined, Icons.headphones, l10n.navListen),
-      (Icons.more_horiz, Icons.more_horiz, l10n.navMore),
+      (0, Icons.wb_sunny_outlined, Icons.wb_sunny, l10n.navToday),
+      (1, Icons.self_improvement_outlined, Icons.self_improvement, l10n.navPractice),
+      if (chatOn) (chatBranch, Icons.forum_outlined, Icons.forum, l10n.navChat),
+      (3, Icons.menu_book_outlined, Icons.menu_book, l10n.navLearn),
+      (4, Icons.more_horiz, Icons.more_horiz, l10n.navMore),
     ];
+    final selected = items.indexWhere((i) => i.$1 == shell.currentIndex).clamp(0, items.length - 1);
+    void go(int i) {
+      final branch = items[i].$1;
+      shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
+    }
+
     if (context.windowSize == WindowSize.compact) {
       return Scaffold(
         body: shell,
         bottomNavigationBar: Column(mainAxisSize: .min, children: [
           const MiniPlayer(),
           NavigationBar(
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: _go,
-            destinations: [for (final (o, s, l) in items) NavigationDestination(icon: Icon(o), selectedIcon: Icon(s), label: l)],
+            selectedIndex: selected,
+            onDestinationSelected: go,
+            destinations: [for (final (_, o, s, l) in items) NavigationDestination(icon: Icon(o), selectedIcon: Icon(s), label: l)],
           ),
         ]),
       );
@@ -42,10 +52,11 @@ class AppShell extends StatelessWidget {
       body: Row(children: [
         SafeArea(
           child: NavigationRail(
-            selectedIndex: shell.currentIndex,
-            onDestinationSelected: _go,
+            selectedIndex: selected,
+            onDestinationSelected: go,
             labelType: NavigationRailLabelType.all,
-            destinations: [for (final (o, s, l) in items) NavigationRailDestination(icon: Icon(o), selectedIcon: Icon(s), label: Text(l))],
+            leading: const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: OmMark(size: 36)),
+            destinations: [for (final (_, o, s, l) in items) NavigationRailDestination(icon: Icon(o), selectedIcon: Icon(s), label: Text(l))],
           ),
         ),
         const VerticalDivider(width: 1),

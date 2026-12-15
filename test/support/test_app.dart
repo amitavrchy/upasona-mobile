@@ -9,6 +9,7 @@ import 'package:upasona/core/audio/audio_providers.dart';
 import 'package:upasona/core/config/app_config.dart';
 import 'package:upasona/core/config/providers.dart';
 import 'package:upasona/core/home_widget/home_widget_sync.dart';
+import 'package:upasona/core/notifications/alarm_tones.dart';
 import 'package:upasona/core/notifications/local_notifications.dart';
 import 'package:upasona/core/notifications/notification_service.dart';
 import 'package:upasona/core/permissions/notification_permission.dart';
@@ -101,6 +102,7 @@ List testPlatformOverrides() => [
       homeWidgetProvider.overrideWithValue(MemoryHomeWidget()),
       speakerProvider.overrideWithValue(MemorySpeaker()),
       batteryOptimizationProvider.overrideWithValue(FakeBattery()),
+      alarmToneInstallerProvider.overrideWithValue(MemoryAlarmToneInstaller()),
     ];
 
 class RequestKey {
