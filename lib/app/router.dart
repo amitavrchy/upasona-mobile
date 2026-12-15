@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/audio/player_widgets.dart';
 import '../core/settings/settings.dart';
+import '../core/tenant/tenant.dart';
+import '../core/tenant/tenant_screens.dart';
 import '../features/ashtanga/ashtanga_screens.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/sign_in_screen.dart';
@@ -12,6 +14,7 @@ import '../features/chat/chat_screens.dart';
 import '../features/community/donations.dart';
 import '../features/community/events.dart';
 import '../features/community/forum.dart';
+import '../features/community/membership.dart';
 import '../features/community/pandits_screens.dart';
 import '../features/community/temples_screens.dart';
 import '../features/daily/daily.dart';
@@ -24,6 +27,9 @@ import '../features/panjika/panjika_screens.dart';
 import '../features/quiz/quiz_screens.dart';
 import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
+import '../features/manage/messaging_screens.dart';
+import '../features/manage/payment_review.dart';
+import '../features/manage/staff_access.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
 import '../features/pranayam/pranayam_screens.dart';
@@ -46,6 +52,7 @@ abstract final class Routes {
   static const practice = '/practice';
   static const learn = '/learn';
   static const listen = '/listen';
+  static const chat = '/chat';
   static const more = '/more';
   static const onboarding = '/onboarding';
   static const signIn = '/sign-in';
@@ -53,14 +60,22 @@ abstract final class Routes {
   static const profile = '/profile';
   static const settings = '/settings';
   static const player = '/player';
+  static const about = '/about';
+  static const messages = '/manage/messages';
+  static const messageLog = '/manage/messages/log';
+  static const paymentReview = '/manage/payments';
 }
 
 /// Pure redirect rules (unit-tested).
-String? redirectFor(String location, {required bool onboarded, required AuthState auth, bool kidMode = false}) {
+String? redirectFor(String location, {required bool onboarded, required AuthState auth, bool kidMode = false, bool Function(String? feature)? featureOn}) {
   if (!onboarded) return location == Routes.onboarding ? null : Routes.onboarding;
+  // A feature the organisation turned off can't be reached by a link or a notification either.
+  if (featureOn != null && !featureOn(featureOfLocation(location))) return Routes.today;
   // Kid mode keeps the device in the kids corner (the parents page inside it can leave).
   if (kidMode && !location.startsWith('/kids') && location != Routes.player) return '/kids';
   if (location == Routes.onboarding) return Routes.today;
+  // Listen became a section of Learn.
+  if (location == Routes.listen) return Routes.learn;
   if (location == Routes.signIn && auth is SignedIn) return Routes.today;
   return null;
 }
@@ -72,12 +87,19 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(settingsProvider.select((s) => s.onboarded), (_, _) => refresh.value++);
   ref.listen(authProvider, (_, _) => refresh.value++);
   ref.listen(kidModeProvider, (_, _) => refresh.value++);
+  ref.listen(featureOnProvider, (_, _) => refresh.value++);
   GoRoute tab(String path, Widget Function(BuildContext) b) => GoRoute(path: path, builder: (c, _) => b(c));
   final router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: Routes.today,
     refreshListenable: refresh,
-    redirect: (context, state) => redirectFor(state.matchedLocation, onboarded: ref.read(settingsProvider).onboarded, auth: ref.read(authProvider), kidMode: ref.read(kidModeProvider)),
+    redirect: (context, state) => redirectFor(
+      state.matchedLocation,
+      onboarded: ref.read(settingsProvider).onboarded,
+      auth: ref.read(authProvider),
+      kidMode: ref.read(kidModeProvider),
+      featureOn: ref.read(featureOnProvider),
+    ),
     routes: [
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
@@ -86,11 +108,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             tab(Routes.practice, (c) => HubScreen(title: c.l10n.navPractice, sections: [(title: null, entries: FeatureCatalog.practice)])),
           ]),
+          StatefulShellBranch(routes: [tab(Routes.chat, (_) => const ChatScreen(inTab: true))]),
           StatefulShellBranch(routes: [
-            tab(Routes.learn, (c) => HubScreen(title: c.l10n.navLearn, sections: [(title: null, entries: FeatureCatalog.learn)])),
-          ]),
-          StatefulShellBranch(routes: [
-            tab(Routes.listen, (c) => HubScreen(title: c.l10n.navListen, sections: [(title: null, entries: FeatureCatalog.listen)])),
+            tab(
+              Routes.learn,
+              (c) => HubScreen(title: c.l10n.navLearn, sections: [(title: null, entries: FeatureCatalog.learn), (title: c.l10n.navListen, entries: FeatureCatalog.listen)]),
+            ),
           ]),
           StatefulShellBranch(routes: [tab(Routes.more, (c) => const _MoreScreen())]),
         ],
@@ -151,6 +174,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate', builder: (_, _) => const CampaignsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/mine', builder: (_, _) => const MyDonationsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/status/:id', builder: (_, s) => DonationStatusScreen(id: s.pathParameters['id']!, token: s.uri.queryParameters['token'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/donate/appeals/:id', builder: (_, s) => AppealScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/membership', builder: (_, _) => const MembershipScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/membership/pay', builder: (_, _) => const PayDuesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/:id', builder: (_, s) => CampaignScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/pandits', builder: (_, _) => const PanditsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/pandits/bookings', builder: (_, _) => const MyBookingsScreen()),
@@ -173,7 +199,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/favorites', builder: (_, _) => const NameFavoritesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/shared/:token', builder: (_, s) => SharedNamesScreen(token: s.pathParameters['token']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/:id', builder: (_, s) => NameScreen(id: s.pathParameters['id']!)),
-      GoRoute(parentNavigatorKey: _rootKey, path: '/chat', builder: (_, _) => const ChatScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/chat/history', builder: (_, _) => const ChatHistoryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan', builder: (_, _) => const BhajanScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan/album/:id', builder: (_, s) => AlbumScreen(id: s.pathParameters['id']!)),
@@ -188,6 +213,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/review', builder: (_, _) => const ReviewScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/certificates', builder: (_, _) => const CertificatesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.player, builder: (_, _) => const PlayerScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.about, builder: (_, _) => const AboutOrganisationScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.messages, builder: (_, _) => const MessagingScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.messageLog, builder: (_, _) => const MessageLogScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.paymentReview, builder: (_, _) => const PaymentReviewScreen()),
     ],
   );
   ref.onDispose(() {
@@ -197,18 +226,31 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-class _MoreScreen extends StatelessWidget {
+class _MoreScreen extends ConsumerWidget {
   const _MoreScreen();
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final tenant = ref.watch(tenantProvider);
+    final canMessage = ref.watch(canMessageProvider);
+    final canReview = ref.watch(canReviewPaymentsProvider);
     Widget link(IconData icon, String label, String route) =>
         ListTile(leading: Icon(icon), title: Text(label), trailing: const Icon(Icons.chevron_right), onTap: () => context.push(route));
     return HubScreen(
       title: l10n.navMore,
       sections: [(title: null, entries: FeatureCatalog.more), (title: l10n.sectionCommunity, entries: FeatureCatalog.community)],
       footer: [
+        if (canMessage || canReview) Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionManage, style: Theme.of(context).textTheme.titleMedium)),
+        if (canReview) link(Icons.fact_check_outlined, l10n.reviewPayments, Routes.paymentReview),
+        if (canMessage) ...[
+          link(Icons.sms_outlined, l10n.messagePeople, Routes.messages),
+          link(Icons.history, l10n.messageLog, Routes.messageLog),
+        ],
+        if (tenant != null) ...[
+          Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(tenant.name, style: Theme.of(context).textTheme.titleMedium)),
+          link(Icons.info_outline, l10n.aboutOrganisation, Routes.about),
+        ],
         Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionAccount, style: Theme.of(context).textTheme.titleMedium)),
         link(Icons.account_circle_outlined, l10n.profile, Routes.profile),
         link(Icons.notifications_none, l10n.inbox, Routes.inbox),

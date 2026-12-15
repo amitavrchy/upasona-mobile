@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/tenant/tenant.dart';
 import '../../l10n/app_localizations.dart';
 
 /// One app feature reachable from a hub. [route] is null until the feature screen exists.
@@ -8,6 +9,9 @@ class FeatureEntry {
   final IconData icon;
   final String Function(AppLocalizations) label;
   final String? route;
+
+  /// The organisation feature this belongs to (hidden when the organisation turns it off).
+  String? get feature => route == null ? null : featureOfLocation(route!);
 }
 
 /// Hub contents. Features register their route here as they are built.
@@ -23,7 +27,6 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.translate, (l) => l.featSanskrit, route: '/sanskrit'),
     FeatureEntry(Icons.local_library, (l) => l.featLibrary, route: '/library'),
     FeatureEntry(Icons.quiz, (l) => l.featQuiz, route: '/quiz'),
-    FeatureEntry(Icons.forum_outlined, (l) => l.featChatbot, route: '/chat'),
     FeatureEntry(Icons.child_care, (l) => l.featKids, route: '/kids'),
   ];
   static final listen = [
@@ -39,6 +42,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.person_outline, (l) => l.featPandits, route: '/pandits'),
     FeatureEntry(Icons.event, (l) => l.featEvents, route: '/events'),
     FeatureEntry(Icons.volunteer_activism, (l) => l.featDonations, route: '/donate'),
+    FeatureEntry(Icons.card_membership, (l) => l.featMembership, route: '/membership'),
     FeatureEntry(Icons.forum, (l) => l.featForum, route: '/forum'),
   ];
 }

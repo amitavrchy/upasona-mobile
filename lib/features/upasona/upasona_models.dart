@@ -172,13 +172,27 @@ class UpasonaSchedule {
 }
 
 class SlotPrefs {
-  const SlotPrefs({this.enabled = true, this.offsetMinutes = 0, this.windowStart, this.windowEnd, this.sound = 'default', this.preReminder = false, this.days = const [0, 1, 2, 3, 4, 5, 6]});
+  const SlotPrefs({
+    this.enabled = true,
+    this.offsetMinutes = 0,
+    this.windowStart,
+    this.windowEnd,
+    this.sound = 'default',
+    this.preReminder = false,
+    this.preReminderMinutes,
+    this.days = const [0, 1, 2, 3, 4, 5, 6],
+  });
   final bool enabled;
+
+  /// Minutes from the scheduled time; negative rings early (up to three hours).
   final int offsetMinutes;
   final String? windowStart;
   final String? windowEnd;
   final String sound;
   final bool preReminder;
+
+  /// How long before the alarm the early reminder comes; null uses the organisation's setting.
+  final int? preReminderMinutes;
   final List<int> days; // 0 = Sunday
 
   factory SlotPrefs.fromJson(Map<String, dynamic> j) {
@@ -190,6 +204,7 @@ class SlotPrefs {
       windowEnd: (w?['end'] as String?)?.substring(0, 5),
       sound: j['sound'] as String? ?? 'default',
       preReminder: j['preReminder'] as bool? ?? false,
+      preReminderMinutes: (j['preReminderMinutes'] as num?)?.toInt(),
       days: [for (final d in (j['days'] as List? ?? const [0, 1, 2, 3, 4, 5, 6])) (d as num).toInt()],
     );
   }
@@ -200,16 +215,18 @@ class SlotPrefs {
         'window': windowStart != null && windowEnd != null ? {'start': windowStart, 'end': windowEnd} : null,
         'sound': sound,
         'preReminder': preReminder,
+        'preReminderMinutes': preReminderMinutes,
         'days': days,
       };
 
-  SlotPrefs copyWith({bool? enabled, int? offsetMinutes, bool? preReminder, List<int>? days, String? sound}) => SlotPrefs(
+  SlotPrefs copyWith({bool? enabled, int? offsetMinutes, bool? preReminder, int? preReminderMinutes, List<int>? days, String? sound}) => SlotPrefs(
         enabled: enabled ?? this.enabled,
         offsetMinutes: offsetMinutes ?? this.offsetMinutes,
         windowStart: windowStart,
         windowEnd: windowEnd,
         sound: sound ?? this.sound,
         preReminder: preReminder ?? this.preReminder,
+        preReminderMinutes: preReminderMinutes ?? this.preReminderMinutes,
         days: days ?? this.days,
       );
 }

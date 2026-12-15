@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/config/providers.dart';
 import '../core/settings/settings.dart';
+import '../core/tenant/tenant.dart';
 import 'api_client.dart';
 import 'token_store.dart';
 
@@ -35,6 +36,7 @@ final apiClientProvider = Provider<ApiClient>((ref) {
     tokens: ref.watch(tokenStoreProvider),
     locale: () => ref.read(apiLocaleProvider),
     timezone: () => ref.read(apiTimezoneProvider),
+    tenant: () => ref.read(tenantCodeProvider),
     onSessionEnded: () {
       final n = ref.read(sessionEndedProvider.notifier);
       n.set(ref.read(sessionEndedProvider) + 1);

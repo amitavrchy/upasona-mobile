@@ -166,7 +166,7 @@
   "slotEnabled": "চালু",
   "offsetMinutes": "সময় সরানো: {n} মিনিট",
   "preReminder": "আগাম স্মরণ",
-  "preReminderHelp": "শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে",
+  "preReminderHelp": "অ্যালার্মের আগে একটি মৃদু স্মরণ",
   "reminderDays": "কোন দিন",
   "snoozeMinutes": "স্নুজ (মিনিট)",
   "missedNudge": "বাদ পড়লে মনে করিয়ে দিন",
@@ -1101,16 +1101,13 @@
   },
   "donateAmount": "পরিমাণ",
   "donateCurrency": "মুদ্রা",
-  "donateGateway": "পেমেন্টের মাধ্যম",
   "donateAnonymous": "নাম গোপন রেখে দান",
   "donateMessage": "বার্তা",
   "donateName": "রসিদে নাম",
-  "donateGive": "দান করুন",
-  "donateNoGateway": "এই ক্যাম্পেইনে এখনও অনলাইন পেমেন্ট চালু হয়নি।",
   "donateBeneficiary": "প্রাপক",
-  "donateStatusPending": "পেমেন্ট নিশ্চিত হওয়ার অপেক্ষা…",
+  "donateStatusPending": "আপনার ট্রানজেকশন আইডি পেয়েছি। একজন মডারেটর অ্যাকাউন্টের স্টেটমেন্টের সঙ্গে মিলিয়ে দেখবেন, নিশ্চিত হলে আপনাকে জানানো হবে।",
   "donateStatusPaid": "ধন্যবাদ। আপনার দান পৌঁছেছে।",
-  "donateStatusFailed": "পেমেন্ট সম্পন্ন হয়নি। কোনো টাকা কাটা হয়নি।",
+  "donateStatusFailed": "এই দানটি নিশ্চিত করা যায়নি।",
   "donateStatusCancelled": "পেমেন্ট বাতিল হয়েছে।",
   "donateReceipt": "রসিদ ডাউনলোড",
   "donateMine": "আমার দান",
@@ -1138,13 +1135,12 @@
   },
   "donateEmail": "ইমেইল",
   "donateGuestHelp": "রসিদ পাঠাতে ইমেইল বা ফোন দিন।",
-  "donateRedirecting": "পেমেন্ট পাতা খোলা হচ্ছে…",
   "donateCheck": "আবার দেখুন",
   "donateNoDonations": "এখনো কোনো দান নেই।",
   "donateStatusRefunded": "এই দান ফেরত দেওয়া হয়েছে।",
-  "donateStatePending": "অপেক্ষমাণ",
-  "donateStateSucceeded": "সম্পন্ন",
-  "donateStateFailed": "ব্যর্থ",
+  "donateStatePending": "যাচাই চলছে",
+  "donateStateSucceeded": "প্রাপ্ত",
+  "donateStateFailed": "নিশ্চিত হয়নি",
   "donateStateCancelled": "বাতিল",
   "donateStateRefunded": "ফেরত",
   "eventsTitle": "অনুষ্ঠান",
@@ -1449,5 +1445,353 @@
   "zoomIn": "বড় করুন",
   "zoomOut": "ছোট করুন",
   "readAloud": "জোরে পড়ে শোনান",
-  "stopReading": "পড়া থামান"
+  "stopReading": "পড়া থামান",
+  "featMembership": "সদস্যপদ",
+  "memberSubtitle": "সংগঠনের সদস্য হোন ও মাসিক চাঁদা দিন",
+  "memberSignIn": "সদস্যপদের আবেদন বা চাঁদা দিতে সাইন ইন করুন",
+  "memberApply": "সদস্যপদের জন্য আবেদন",
+  "memberApplyIntro": "সদস্যপদের ধরন বেছে নিন। কমিটি প্রতিটি আবেদন দেখে আপনাকে জানাবে।",
+  "memberClosed": "এখন সদস্যপদের আবেদন বন্ধ আছে।",
+  "memberType": "সদস্যপদের ধরন",
+  "memberPerMonth": "মাসে {amount}",
+  "@memberPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberNoDues": "মাসিক চাঁদা নেই",
+  "memberFullName": "পূর্ণ নাম",
+  "memberPhone": "ফোন",
+  "memberAddress": "ঠিকানা",
+  "memberNote": "কমিটির জন্য বার্তা",
+  "memberSubmit": "আবেদন পাঠান",
+  "memberApplied": "আবেদন পাঠানো হয়েছে। পর্যালোচনার পর আপনাকে জানানো হবে।",
+  "memberPending": "আপনার আবেদন পর্যালোচনা চলছে।",
+  "memberWithdraw": "আবেদন প্রত্যাহার",
+  "memberRejected": "আপনার আবেদন গৃহীত হয়নি।",
+  "memberApplyAgain": "আবার আবেদন করুন",
+  "memberSuspended": "আপনার সদস্যপদ স্থগিত আছে।",
+  "memberCancelled": "আপনার সদস্যপদ শেষ হয়েছে।",
+  "memberNo": "সদস্য নং {no}",
+  "@memberNo": {
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "memberSince": "{date} থেকে সদস্য",
+  "@memberSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "memberCard": "সদস্য কার্ড",
+  "memberStatusPending": "পর্যালোচনাধীন",
+  "memberStatusActive": "সক্রিয়",
+  "memberStatusRejected": "গৃহীত হয়নি",
+  "memberStatusSuspended": "স্থগিত",
+  "memberStatusCancelled": "শেষ",
+  "memberOwed": "বকেয়া চাঁদা",
+  "memberOwedMonths": "{n} মাস",
+  "@memberOwedMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "memberAllPaid": "সব চাঁদা পরিশোধিত",
+  "memberPaidThrough": "{month} পর্যন্ত পরিশোধিত",
+  "@memberPaidThrough": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "memberAwaiting": "যাচাইয়ের অপেক্ষায়: {amount}",
+  "@memberAwaiting": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberPay": "চাঁদা দিন",
+  "memberDues": "মাসিক চাঁদা",
+  "memberPayments": "পেমেন্ট",
+  "memberReceipt": "রসিদ",
+  "memberMonthlyFee": "মাসিক চাঁদা: {amount}",
+  "@memberMonthlyFee": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDueBy": "প্রতি মাসের {day} তারিখের মধ্যে",
+  "@memberDueBy": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDue": "বাকি",
+  "duePaid": "পরিশোধিত",
+  "dueWaived": "মওকুফ",
+  "payStatusSubmitted": "যাচাইয়ের অপেক্ষায়",
+  "payStatusVerified": "যাচাইকৃত",
+  "payStatusRejected": "মেলেনি",
+  "payTitle": "চাঁদা দিন",
+  "paySteps": "এই অ্যাকাউন্টগুলোর যেকোনো একটিতে টাকা পাঠান, তারপর নিচে ট্রানজেকশন আইডি দিন। কমিটি যাচাই করে রসিদ পাঠাবে।",
+  "payWhere": "কোথায় পাঠাবেন",
+  "payWhereNone": "চাঁদা কোথায় পাঠাবেন তা কমিটির কাছে জেনে নিন।",
+  "payCopy": "নম্বর কপি করুন",
+  "payCopied": "কপি হয়েছে",
+  "payMonths": "যে মাসগুলোর চাঁদা দিচ্ছেন",
+  "payAhead": "অগ্রিম",
+  "payNothing": "এখন দেওয়ার মতো কিছু নেই।",
+  "payAmount": "পাঠানো টাকা",
+  "payExpected": "বাছাই করা মাসগুলোর মোট {amount}",
+  "@payExpected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payMethod": "যেভাবে পাঠিয়েছেন",
+  "payTrx": "ট্রানজেকশন আইডি",
+  "payTrxHelp": "নিশ্চিতকরণ এসএমএস বা অ্যাপ থেকে, যেমন 9AB3CD4EF5",
+  "payTrxInvalid": "সঠিক ট্রানজেকশন আইডি দিন (৪টির বেশি অক্ষর/সংখ্যা)",
+  "payPayer": "যে নম্বর/অ্যাকাউন্ট থেকে পাঠিয়েছেন",
+  "payPaidOn": "পাঠানোর তারিখ",
+  "payNote": "নোট (ঐচ্ছিক)",
+  "paySubmit": "পেমেন্ট জমা দিন",
+  "paySent": "ধন্যবাদ। কমিটি আপনার পেমেন্ট যাচাই করে রসিদ পাঠাবে।",
+  "payOnly": "শুধু সদস্যরা চাঁদা দিতে পারেন।",
+  "appealRecent": "দানের আবেদন",
+  "appealTitle": "দানের আবেদন",
+  "appealSuggested": "প্রস্তাবিত: {amount}",
+  "@appealSuggested": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "appealDeadline": "{date}-এর মধ্যে দান করুন",
+  "@appealDeadline": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "appealGive": "এখন দান করুন",
+  "appealNoCampaign": "দান করতে কমিটির সাথে যোগাযোগ করুন।",
+  "catDonationAppeal": "দানের আবেদন",
+  "catMembership": "সদস্যপদ ও চাঁদা",
+  "sectionManage": "পরিচালনা",
+  "messagePeople": "সবাইকে বার্তা পাঠান",
+  "messageLog": "বার্তার হিসাব",
+  "aboutOrganisation": "আমাদের সম্পর্কে",
+  "noWhatsAppNumber": "এই নম্বরে WhatsApp পাঠানো যাবে না",
+  "couldNotOpenSms": "SMS অ্যাপ খোলা গেল না",
+  "couldNotOpenWhatsApp": "WhatsApp খোলা গেল না",
+  "couldNotOpenLink": "এটি খোলা গেল না",
+  "audienceMembers": "সদস্য",
+  "audienceOwing": "বকেয়া আছে",
+  "audiencePending": "অনুমোদনের অপেক্ষায়",
+  "audienceStaff": "কর্মী",
+  "audienceAll": "সবাই",
+  "messagingHowItWorks": "কারও নামে চাপ দিন: ফোনের SMS অ্যাপ বা WhatsApp তার নম্বর আর বার্তা লেখা অবস্থায় খুলবে। পাঠান চাপবেন আপনি।",
+  "messageTo": "কাকে পাঠাবেন",
+  "searchPeople": "নাম, ফোন বা সদস্য নম্বর",
+  "messagingOff": "এই প্রতিষ্ঠানে বার্তা পাঠানো বন্ধ আছে।",
+  "channelSms": "SMS",
+  "channelWhatsApp": "WhatsApp",
+  "messageTemplate": "টেমপ্লেট",
+  "messageText": "বার্তা",
+  "unknownPlaceholders": "পূরণ হবে না: {list}",
+  "@unknownPlaceholders": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "signatureAdded": "শেষে যোগ হবে: {signature}",
+  "@signatureAdded": {
+    "placeholders": {
+      "signature": {
+        "type": "String"
+      }
+    }
+  },
+  "groupSms": "সবাইকে একটি SMS ({count})",
+  "@groupSms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleCount": "{count, plural, =0{কেউ নেই} other{{count} জন}}",
+  "@peopleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openedCount": "{count} জনের জন্য খোলা হয়েছে",
+  "@openedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noPeopleWithPhone": "এখানে কারও ফোন নম্বর সংরক্ষিত নেই",
+  "owes": "বকেয়া {amount}",
+  "@owes": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sendSms": "SMS পাঠান",
+  "sendWhatsApp": "WhatsApp-এ পাঠান",
+  "noMessagesYet": "এখনও কোনো বার্তা নেই",
+  "sentBy": "পাঠিয়েছেন {name}",
+  "@sentBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "switchOrganisation": "প্রতিষ্ঠান বদলান",
+  "switchOrganisationText": "আপনি সাইন আউট হবেন এবং এই ফোন থেকে এই প্রতিষ্ঠানের তথ্য মুছে যাবে।",
+  "orgPausedTitle": "{name} সাময়িকভাবে বন্ধ",
+  "@orgPausedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "orgPausedText": "এই প্রতিষ্ঠানের অ্যাপ এখন চালু নেই। অনুগ্রহ করে তাদের সাথে যোগাযোগ করুন।",
+  "orgNotFoundTitle": "প্রতিষ্ঠান পাওয়া যায়নি",
+  "orgNotFoundText": "আপনার প্রতিষ্ঠানের কাছে কোডটি মিলিয়ে নিন।",
+  "openMap": "ম্যাপ খুলুন",
+  "organisationCode": "প্রতিষ্ঠানের কোড",
+  "contactUs": "যোগাযোগ",
+  "orgCodeInvalid": "কোডে ছোট হাতের অক্ষর, সংখ্যা আর ড্যাশ থাকে (কমপক্ষে ৩টি)",
+  "joinOrganisationTitle": "আপনার প্রতিষ্ঠান",
+  "joinOrganisationText": "আপনার মন্দির বা প্রতিষ্ঠান যে কোড দিয়েছে সেটি লিখুন।",
+  "findOrganisation": "অথবা খুঁজে নিন",
+  "searchByName": "নাম দিয়ে খুঁজুন",
+  "noOrganisationsFound": "কোনো প্রতিষ্ঠান পাওয়া যায়নি",
+  "donateNoAccounts": "এই প্রতিষ্ঠান এখনও দানের জন্য কোনো অ্যাকাউন্ট যোগ করেনি।",
+  "donateSteps": "এর যেকোনো একটি অ্যাকাউন্টে টাকা পাঠিয়ে নিচে ট্রানজেকশন আইডি লিখুন। একজন মডারেটর যাচাই করে আপনাকে রসিদ পাঠাবেন।",
+  "donateSend": "তথ্য পাঠান",
+  "donateReason": "কারণ: {reason}",
+  "@donateReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "donateAgain": "আবার পাঠান",
+  "reviewPayments": "যাচাইয়ের অপেক্ষায় পেমেন্ট",
+  "reviewDues": "সদস্য চাঁদা",
+  "reviewNone": "যাচাইয়ের অপেক্ষায় কিছু নেই।",
+  "reviewHint": "প্রাপ্ত চিহ্নিত করার আগে বিকাশ, নগদ বা ব্যাংকের স্টেটমেন্টে ট্রানজেকশন আইডিটি খুঁজে নিন।",
+  "reviewVerify": "প্রাপ্ত চিহ্নিত করুন",
+  "reviewReject": "বাতিল করুন",
+  "reviewAmountReceived": "প্রাপ্ত পরিমাণ",
+  "reviewReason": "কারণ (তিনি দেখতে পাবেন)",
+  "reviewVerified": "প্রাপ্ত চিহ্নিত হয়েছে; রসিদ পাঠানো হয়েছে",
+  "reviewRejected": "বাতিল হয়েছে; কারণ জানানো হয়েছে",
+  "navChat": "জিজ্ঞাসা",
+  "greetMorning": "শুভ প্রভাত",
+  "greetDay": "শুভ অপরাহ্ন",
+  "greetEvening": "শুভ সন্ধ্যা",
+  "greetNight": "শুভ রাত্রি",
+  "dailyBlessings": "তমসো মা জ্যোতির্গময় — অন্ধকার থেকে আলোয় নিয়ে চলো|সর্বে ভবন্তু সুখিনঃ — সকলে সুখী হোক|যোগঃ কর্মসু কৌশলম্ — কর্মে নৈপুণ্যই যোগ|অসতো মা সদ্গময় — অসত্য থেকে সত্যে নিয়ে চলো|ঈশাবাস্যমিদং সর্বম্ — এই সবকিছুই ঈশ্বরে পরিব্যাপ্ত|সত্যমেব জয়তে — সত্যেরই জয় হয়|একং সদ্ বিপ্রা বহুধা বদন্তি — সত্য এক, জ্ঞানীরা তাকে নানা নামে ডাকেন|উত্তিষ্ঠত জাগ্রত — ওঠো, জাগো, লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না|মৃত্যোর্মা অমৃতং গময় — মৃত্যু থেকে অমৃতে নিয়ে চলো",
+  "openingBlessing": "সর্বে ভবন্তু সুখিনঃ\nসকলে সুখী হোক",
+  "recordTitle": "সাধনার খাতা",
+  "recordUpasona": "উপাসনা, গত ২০ সপ্তাহ",
+  "recordAshtanga": "অষ্টাঙ্গ যোগ, গত ২০ সপ্তাহ",
+  "recordSignIn": "সাধনার খাতা রাখতে সাইন ইন করুন",
+  "recordBoth": "দুবেলাই",
+  "recordOne": "একবেলা",
+  "recordNone": "হয়নি",
+  "recordToday": "আজ এখনও বাকি",
+  "recordSummary": "টানা {streak} দিন · পূর্ণ {full} দিন",
+  "@recordSummary": {
+    "placeholders": {
+      "streak": {
+        "type": "int"
+      },
+      "full": {
+        "type": "int"
+      }
+    }
+  },
+  "recordLimbs": "{total}টির মধ্যে {n}টি অঙ্গ",
+  "@recordLimbs": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "recordFullDay": "{n}টি অঙ্গ",
+  "@recordFullDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "recordSomeLimbs": "কিছু অঙ্গ",
+  "todaySessions": "আজকের উপাসনা",
+  "chatSuggestions": "ওঁ-এর অর্থ কী?|ভোরে ও সন্ধ্যায় সন্ধ্যা-উপাসনা কেন করি?|গীতায় কর্তব্য সম্পর্কে কী বলা আছে?|ধ্যান কীভাবে শুরু করব?",
+  "alarmWhen": "কখন বাজবে",
+  "alarmAtTime": "ঠিক সময়ে",
+  "alarmBefore": "{n} মিনিট আগে",
+  "@alarmBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "alarmAfter": "{n} মিনিট পরে",
+  "@alarmAfter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "preReminderLead": "মনে করাবে",
+  "toneHelp": "প্রতিষ্ঠানের দেওয়া সুর ফোনে নামিয়ে রাখা হয়",
+  "tonePreview": "শুনুন",
+  "toneUnsupported": "এই ফোনে এই সুর বাজানো যাবে না (Android 10 বা নতুন লাগে; iPhone-এ WAV লাগে)। অন্য সুর বেছে নিন।",
+  "toneDownloadFailed": "সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।"
 }

@@ -452,7 +452,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get preReminder => 'আগাম স্মরণ';
 
   @override
-  String get preReminderHelp => 'শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে';
+  String get preReminderHelp => 'অ্যালার্মের আগে একটি মৃদু স্মরণ';
 
   @override
   String get reminderDays => 'কোন দিন';
@@ -1925,9 +1925,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get donateCurrency => 'মুদ্রা';
 
   @override
-  String get donateGateway => 'পেমেন্টের মাধ্যম';
-
-  @override
   String get donateAnonymous => 'নাম গোপন রেখে দান';
 
   @override
@@ -1937,24 +1934,17 @@ class AppLocalizationsBn extends AppLocalizations {
   String get donateName => 'রসিদে নাম';
 
   @override
-  String get donateGive => 'দান করুন';
-
-  @override
-  String get donateNoGateway =>
-      'এই ক্যাম্পেইনে এখনও অনলাইন পেমেন্ট চালু হয়নি।';
-
-  @override
   String get donateBeneficiary => 'প্রাপক';
 
   @override
-  String get donateStatusPending => 'পেমেন্ট নিশ্চিত হওয়ার অপেক্ষা…';
+  String get donateStatusPending =>
+      'আপনার ট্রানজেকশন আইডি পেয়েছি। একজন মডারেটর অ্যাকাউন্টের স্টেটমেন্টের সঙ্গে মিলিয়ে দেখবেন, নিশ্চিত হলে আপনাকে জানানো হবে।';
 
   @override
   String get donateStatusPaid => 'ধন্যবাদ। আপনার দান পৌঁছেছে।';
 
   @override
-  String get donateStatusFailed =>
-      'পেমেন্ট সম্পন্ন হয়নি। কোনো টাকা কাটা হয়নি।';
+  String get donateStatusFailed => 'এই দানটি নিশ্চিত করা যায়নি।';
 
   @override
   String get donateStatusCancelled => 'পেমেন্ট বাতিল হয়েছে।';
@@ -2000,9 +1990,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get donateGuestHelp => 'রসিদ পাঠাতে ইমেইল বা ফোন দিন।';
 
   @override
-  String get donateRedirecting => 'পেমেন্ট পাতা খোলা হচ্ছে…';
-
-  @override
   String get donateCheck => 'আবার দেখুন';
 
   @override
@@ -2012,13 +1999,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get donateStatusRefunded => 'এই দান ফেরত দেওয়া হয়েছে।';
 
   @override
-  String get donateStatePending => 'অপেক্ষমাণ';
+  String get donateStatePending => 'যাচাই চলছে';
 
   @override
-  String get donateStateSucceeded => 'সম্পন্ন';
+  String get donateStateSucceeded => 'প্রাপ্ত';
 
   @override
-  String get donateStateFailed => 'ব্যর্থ';
+  String get donateStateFailed => 'নিশ্চিত হয়নি';
 
   @override
   String get donateStateCancelled => 'বাতিল';
@@ -2662,4 +2649,577 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get stopReading => 'পড়া থামান';
+
+  @override
+  String get featMembership => 'সদস্যপদ';
+
+  @override
+  String get memberSubtitle => 'সংগঠনের সদস্য হোন ও মাসিক চাঁদা দিন';
+
+  @override
+  String get memberSignIn => 'সদস্যপদের আবেদন বা চাঁদা দিতে সাইন ইন করুন';
+
+  @override
+  String get memberApply => 'সদস্যপদের জন্য আবেদন';
+
+  @override
+  String get memberApplyIntro =>
+      'সদস্যপদের ধরন বেছে নিন। কমিটি প্রতিটি আবেদন দেখে আপনাকে জানাবে।';
+
+  @override
+  String get memberClosed => 'এখন সদস্যপদের আবেদন বন্ধ আছে।';
+
+  @override
+  String get memberType => 'সদস্যপদের ধরন';
+
+  @override
+  String memberPerMonth(String amount) {
+    return 'মাসে $amount';
+  }
+
+  @override
+  String get memberNoDues => 'মাসিক চাঁদা নেই';
+
+  @override
+  String get memberFullName => 'পূর্ণ নাম';
+
+  @override
+  String get memberPhone => 'ফোন';
+
+  @override
+  String get memberAddress => 'ঠিকানা';
+
+  @override
+  String get memberNote => 'কমিটির জন্য বার্তা';
+
+  @override
+  String get memberSubmit => 'আবেদন পাঠান';
+
+  @override
+  String get memberApplied =>
+      'আবেদন পাঠানো হয়েছে। পর্যালোচনার পর আপনাকে জানানো হবে।';
+
+  @override
+  String get memberPending => 'আপনার আবেদন পর্যালোচনা চলছে।';
+
+  @override
+  String get memberWithdraw => 'আবেদন প্রত্যাহার';
+
+  @override
+  String get memberRejected => 'আপনার আবেদন গৃহীত হয়নি।';
+
+  @override
+  String get memberApplyAgain => 'আবার আবেদন করুন';
+
+  @override
+  String get memberSuspended => 'আপনার সদস্যপদ স্থগিত আছে।';
+
+  @override
+  String get memberCancelled => 'আপনার সদস্যপদ শেষ হয়েছে।';
+
+  @override
+  String memberNo(String no) {
+    return 'সদস্য নং $no';
+  }
+
+  @override
+  String memberSince(String date) {
+    return '$date থেকে সদস্য';
+  }
+
+  @override
+  String get memberCard => 'সদস্য কার্ড';
+
+  @override
+  String get memberStatusPending => 'পর্যালোচনাধীন';
+
+  @override
+  String get memberStatusActive => 'সক্রিয়';
+
+  @override
+  String get memberStatusRejected => 'গৃহীত হয়নি';
+
+  @override
+  String get memberStatusSuspended => 'স্থগিত';
+
+  @override
+  String get memberStatusCancelled => 'শেষ';
+
+  @override
+  String get memberOwed => 'বকেয়া চাঁদা';
+
+  @override
+  String memberOwedMonths(int n) {
+    return '$n মাস';
+  }
+
+  @override
+  String get memberAllPaid => 'সব চাঁদা পরিশোধিত';
+
+  @override
+  String memberPaidThrough(String month) {
+    return '$month পর্যন্ত পরিশোধিত';
+  }
+
+  @override
+  String memberAwaiting(String amount) {
+    return 'যাচাইয়ের অপেক্ষায়: $amount';
+  }
+
+  @override
+  String get memberPay => 'চাঁদা দিন';
+
+  @override
+  String get memberDues => 'মাসিক চাঁদা';
+
+  @override
+  String get memberPayments => 'পেমেন্ট';
+
+  @override
+  String get memberReceipt => 'রসিদ';
+
+  @override
+  String memberMonthlyFee(String amount) {
+    return 'মাসিক চাঁদা: $amount';
+  }
+
+  @override
+  String memberDueBy(int day) {
+    return 'প্রতি মাসের $day তারিখের মধ্যে';
+  }
+
+  @override
+  String get dueDue => 'বাকি';
+
+  @override
+  String get duePaid => 'পরিশোধিত';
+
+  @override
+  String get dueWaived => 'মওকুফ';
+
+  @override
+  String get payStatusSubmitted => 'যাচাইয়ের অপেক্ষায়';
+
+  @override
+  String get payStatusVerified => 'যাচাইকৃত';
+
+  @override
+  String get payStatusRejected => 'মেলেনি';
+
+  @override
+  String get payTitle => 'চাঁদা দিন';
+
+  @override
+  String get paySteps =>
+      'এই অ্যাকাউন্টগুলোর যেকোনো একটিতে টাকা পাঠান, তারপর নিচে ট্রানজেকশন আইডি দিন। কমিটি যাচাই করে রসিদ পাঠাবে।';
+
+  @override
+  String get payWhere => 'কোথায় পাঠাবেন';
+
+  @override
+  String get payWhereNone => 'চাঁদা কোথায় পাঠাবেন তা কমিটির কাছে জেনে নিন।';
+
+  @override
+  String get payCopy => 'নম্বর কপি করুন';
+
+  @override
+  String get payCopied => 'কপি হয়েছে';
+
+  @override
+  String get payMonths => 'যে মাসগুলোর চাঁদা দিচ্ছেন';
+
+  @override
+  String get payAhead => 'অগ্রিম';
+
+  @override
+  String get payNothing => 'এখন দেওয়ার মতো কিছু নেই।';
+
+  @override
+  String get payAmount => 'পাঠানো টাকা';
+
+  @override
+  String payExpected(String amount) {
+    return 'বাছাই করা মাসগুলোর মোট $amount';
+  }
+
+  @override
+  String get payMethod => 'যেভাবে পাঠিয়েছেন';
+
+  @override
+  String get payTrx => 'ট্রানজেকশন আইডি';
+
+  @override
+  String get payTrxHelp => 'নিশ্চিতকরণ এসএমএস বা অ্যাপ থেকে, যেমন 9AB3CD4EF5';
+
+  @override
+  String get payTrxInvalid =>
+      'সঠিক ট্রানজেকশন আইডি দিন (৪টির বেশি অক্ষর/সংখ্যা)';
+
+  @override
+  String get payPayer => 'যে নম্বর/অ্যাকাউন্ট থেকে পাঠিয়েছেন';
+
+  @override
+  String get payPaidOn => 'পাঠানোর তারিখ';
+
+  @override
+  String get payNote => 'নোট (ঐচ্ছিক)';
+
+  @override
+  String get paySubmit => 'পেমেন্ট জমা দিন';
+
+  @override
+  String get paySent => 'ধন্যবাদ। কমিটি আপনার পেমেন্ট যাচাই করে রসিদ পাঠাবে।';
+
+  @override
+  String get payOnly => 'শুধু সদস্যরা চাঁদা দিতে পারেন।';
+
+  @override
+  String get appealRecent => 'দানের আবেদন';
+
+  @override
+  String get appealTitle => 'দানের আবেদন';
+
+  @override
+  String appealSuggested(String amount) {
+    return 'প্রস্তাবিত: $amount';
+  }
+
+  @override
+  String appealDeadline(String date) {
+    return '$date-এর মধ্যে দান করুন';
+  }
+
+  @override
+  String get appealGive => 'এখন দান করুন';
+
+  @override
+  String get appealNoCampaign => 'দান করতে কমিটির সাথে যোগাযোগ করুন।';
+
+  @override
+  String get catDonationAppeal => 'দানের আবেদন';
+
+  @override
+  String get catMembership => 'সদস্যপদ ও চাঁদা';
+
+  @override
+  String get sectionManage => 'পরিচালনা';
+
+  @override
+  String get messagePeople => 'সবাইকে বার্তা পাঠান';
+
+  @override
+  String get messageLog => 'বার্তার হিসাব';
+
+  @override
+  String get aboutOrganisation => 'আমাদের সম্পর্কে';
+
+  @override
+  String get noWhatsAppNumber => 'এই নম্বরে WhatsApp পাঠানো যাবে না';
+
+  @override
+  String get couldNotOpenSms => 'SMS অ্যাপ খোলা গেল না';
+
+  @override
+  String get couldNotOpenWhatsApp => 'WhatsApp খোলা গেল না';
+
+  @override
+  String get couldNotOpenLink => 'এটি খোলা গেল না';
+
+  @override
+  String get audienceMembers => 'সদস্য';
+
+  @override
+  String get audienceOwing => 'বকেয়া আছে';
+
+  @override
+  String get audiencePending => 'অনুমোদনের অপেক্ষায়';
+
+  @override
+  String get audienceStaff => 'কর্মী';
+
+  @override
+  String get audienceAll => 'সবাই';
+
+  @override
+  String get messagingHowItWorks =>
+      'কারও নামে চাপ দিন: ফোনের SMS অ্যাপ বা WhatsApp তার নম্বর আর বার্তা লেখা অবস্থায় খুলবে। পাঠান চাপবেন আপনি।';
+
+  @override
+  String get messageTo => 'কাকে পাঠাবেন';
+
+  @override
+  String get searchPeople => 'নাম, ফোন বা সদস্য নম্বর';
+
+  @override
+  String get messagingOff => 'এই প্রতিষ্ঠানে বার্তা পাঠানো বন্ধ আছে।';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
+  String get channelWhatsApp => 'WhatsApp';
+
+  @override
+  String get messageTemplate => 'টেমপ্লেট';
+
+  @override
+  String get messageText => 'বার্তা';
+
+  @override
+  String unknownPlaceholders(String list) {
+    return 'পূরণ হবে না: $list';
+  }
+
+  @override
+  String signatureAdded(String signature) {
+    return 'শেষে যোগ হবে: $signature';
+  }
+
+  @override
+  String groupSms(int count) {
+    return 'সবাইকে একটি SMS ($count)';
+  }
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count জন',
+      zero: 'কেউ নেই',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openedCount(int count) {
+    return '$count জনের জন্য খোলা হয়েছে';
+  }
+
+  @override
+  String get noPeopleWithPhone => 'এখানে কারও ফোন নম্বর সংরক্ষিত নেই';
+
+  @override
+  String owes(String amount) {
+    return 'বকেয়া $amount';
+  }
+
+  @override
+  String get sendSms => 'SMS পাঠান';
+
+  @override
+  String get sendWhatsApp => 'WhatsApp-এ পাঠান';
+
+  @override
+  String get noMessagesYet => 'এখনও কোনো বার্তা নেই';
+
+  @override
+  String sentBy(String name) {
+    return 'পাঠিয়েছেন $name';
+  }
+
+  @override
+  String get switchOrganisation => 'প্রতিষ্ঠান বদলান';
+
+  @override
+  String get switchOrganisationText =>
+      'আপনি সাইন আউট হবেন এবং এই ফোন থেকে এই প্রতিষ্ঠানের তথ্য মুছে যাবে।';
+
+  @override
+  String orgPausedTitle(String name) {
+    return '$name সাময়িকভাবে বন্ধ';
+  }
+
+  @override
+  String get orgPausedText =>
+      'এই প্রতিষ্ঠানের অ্যাপ এখন চালু নেই। অনুগ্রহ করে তাদের সাথে যোগাযোগ করুন।';
+
+  @override
+  String get orgNotFoundTitle => 'প্রতিষ্ঠান পাওয়া যায়নি';
+
+  @override
+  String get orgNotFoundText => 'আপনার প্রতিষ্ঠানের কাছে কোডটি মিলিয়ে নিন।';
+
+  @override
+  String get openMap => 'ম্যাপ খুলুন';
+
+  @override
+  String get organisationCode => 'প্রতিষ্ঠানের কোড';
+
+  @override
+  String get contactUs => 'যোগাযোগ';
+
+  @override
+  String get orgCodeInvalid =>
+      'কোডে ছোট হাতের অক্ষর, সংখ্যা আর ড্যাশ থাকে (কমপক্ষে ৩টি)';
+
+  @override
+  String get joinOrganisationTitle => 'আপনার প্রতিষ্ঠান';
+
+  @override
+  String get joinOrganisationText =>
+      'আপনার মন্দির বা প্রতিষ্ঠান যে কোড দিয়েছে সেটি লিখুন।';
+
+  @override
+  String get findOrganisation => 'অথবা খুঁজে নিন';
+
+  @override
+  String get searchByName => 'নাম দিয়ে খুঁজুন';
+
+  @override
+  String get noOrganisationsFound => 'কোনো প্রতিষ্ঠান পাওয়া যায়নি';
+
+  @override
+  String get donateNoAccounts =>
+      'এই প্রতিষ্ঠান এখনও দানের জন্য কোনো অ্যাকাউন্ট যোগ করেনি।';
+
+  @override
+  String get donateSteps =>
+      'এর যেকোনো একটি অ্যাকাউন্টে টাকা পাঠিয়ে নিচে ট্রানজেকশন আইডি লিখুন। একজন মডারেটর যাচাই করে আপনাকে রসিদ পাঠাবেন।';
+
+  @override
+  String get donateSend => 'তথ্য পাঠান';
+
+  @override
+  String donateReason(String reason) {
+    return 'কারণ: $reason';
+  }
+
+  @override
+  String get donateAgain => 'আবার পাঠান';
+
+  @override
+  String get reviewPayments => 'যাচাইয়ের অপেক্ষায় পেমেন্ট';
+
+  @override
+  String get reviewDues => 'সদস্য চাঁদা';
+
+  @override
+  String get reviewNone => 'যাচাইয়ের অপেক্ষায় কিছু নেই।';
+
+  @override
+  String get reviewHint =>
+      'প্রাপ্ত চিহ্নিত করার আগে বিকাশ, নগদ বা ব্যাংকের স্টেটমেন্টে ট্রানজেকশন আইডিটি খুঁজে নিন।';
+
+  @override
+  String get reviewVerify => 'প্রাপ্ত চিহ্নিত করুন';
+
+  @override
+  String get reviewReject => 'বাতিল করুন';
+
+  @override
+  String get reviewAmountReceived => 'প্রাপ্ত পরিমাণ';
+
+  @override
+  String get reviewReason => 'কারণ (তিনি দেখতে পাবেন)';
+
+  @override
+  String get reviewVerified => 'প্রাপ্ত চিহ্নিত হয়েছে; রসিদ পাঠানো হয়েছে';
+
+  @override
+  String get reviewRejected => 'বাতিল হয়েছে; কারণ জানানো হয়েছে';
+
+  @override
+  String get navChat => 'জিজ্ঞাসা';
+
+  @override
+  String get greetMorning => 'শুভ প্রভাত';
+
+  @override
+  String get greetDay => 'শুভ অপরাহ্ন';
+
+  @override
+  String get greetEvening => 'শুভ সন্ধ্যা';
+
+  @override
+  String get greetNight => 'শুভ রাত্রি';
+
+  @override
+  String get dailyBlessings =>
+      'তমসো মা জ্যোতির্গময় — অন্ধকার থেকে আলোয় নিয়ে চলো|সর্বে ভবন্তু সুখিনঃ — সকলে সুখী হোক|যোগঃ কর্মসু কৌশলম্ — কর্মে নৈপুণ্যই যোগ|অসতো মা সদ্গময় — অসত্য থেকে সত্যে নিয়ে চলো|ঈশাবাস্যমিদং সর্বম্ — এই সবকিছুই ঈশ্বরে পরিব্যাপ্ত|সত্যমেব জয়তে — সত্যেরই জয় হয়|একং সদ্ বিপ্রা বহুধা বদন্তি — সত্য এক, জ্ঞানীরা তাকে নানা নামে ডাকেন|উত্তিষ্ঠত জাগ্রত — ওঠো, জাগো, লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না|মৃত্যোর্মা অমৃতং গময় — মৃত্যু থেকে অমৃতে নিয়ে চলো';
+
+  @override
+  String get openingBlessing => 'সর্বে ভবন্তু সুখিনঃ\nসকলে সুখী হোক';
+
+  @override
+  String get recordTitle => 'সাধনার খাতা';
+
+  @override
+  String get recordUpasona => 'উপাসনা, গত ২০ সপ্তাহ';
+
+  @override
+  String get recordAshtanga => 'অষ্টাঙ্গ যোগ, গত ২০ সপ্তাহ';
+
+  @override
+  String get recordSignIn => 'সাধনার খাতা রাখতে সাইন ইন করুন';
+
+  @override
+  String get recordBoth => 'দুবেলাই';
+
+  @override
+  String get recordOne => 'একবেলা';
+
+  @override
+  String get recordNone => 'হয়নি';
+
+  @override
+  String get recordToday => 'আজ এখনও বাকি';
+
+  @override
+  String recordSummary(int streak, int full) {
+    return 'টানা $streak দিন · পূর্ণ $full দিন';
+  }
+
+  @override
+  String recordLimbs(int n, int total) {
+    return '$totalটির মধ্যে $nটি অঙ্গ';
+  }
+
+  @override
+  String recordFullDay(int n) {
+    return '$nটি অঙ্গ';
+  }
+
+  @override
+  String get recordSomeLimbs => 'কিছু অঙ্গ';
+
+  @override
+  String get todaySessions => 'আজকের উপাসনা';
+
+  @override
+  String get chatSuggestions =>
+      'ওঁ-এর অর্থ কী?|ভোরে ও সন্ধ্যায় সন্ধ্যা-উপাসনা কেন করি?|গীতায় কর্তব্য সম্পর্কে কী বলা আছে?|ধ্যান কীভাবে শুরু করব?';
+
+  @override
+  String get alarmWhen => 'কখন বাজবে';
+
+  @override
+  String get alarmAtTime => 'ঠিক সময়ে';
+
+  @override
+  String alarmBefore(int n) {
+    return '$n মিনিট আগে';
+  }
+
+  @override
+  String alarmAfter(int n) {
+    return '$n মিনিট পরে';
+  }
+
+  @override
+  String get preReminderLead => 'মনে করাবে';
+
+  @override
+  String get toneHelp => 'প্রতিষ্ঠানের দেওয়া সুর ফোনে নামিয়ে রাখা হয়';
+
+  @override
+  String get tonePreview => 'শুনুন';
+
+  @override
+  String get toneUnsupported =>
+      'এই ফোনে এই সুর বাজানো যাবে না (Android 10 বা নতুন লাগে; iPhone-এ WAV লাগে)। অন্য সুর বেছে নিন।';
+
+  @override
+  String get toneDownloadFailed =>
+      'সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।';
 }

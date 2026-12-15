@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app.dart';
+import '../../app/shell.dart';
 import '../../core/settings/settings.dart';
+import '../../core/widgets/vedic.dart';
 import '../../core/widgets/error_text.dart';
 import '../../data/api_exception.dart';
 import '../../data/providers.dart';
@@ -62,7 +64,10 @@ void openCitation(BuildContext context, Citation c) {
 
 /// Scripture Q&A: streamed answers grounded in approved sources, with citations and feedback.
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key});
+  const ChatScreen({super.key, this.inTab = false});
+
+  /// Shown as a tab of the main navigation (inbox and profile in the app bar, no back button).
+  final bool inTab;
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
@@ -78,8 +83,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     super.dispose();
   }
 
-  void _send() {
-    final q = _q.text.trim();
+  void _send([String? text]) {
+    final q = (text ?? _q.text).trim();
     if (q.length < 2) return;
     _q.clear();
     ref.read(chatProvider.notifier).ask(q);
@@ -93,11 +98,13 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final l = context.l10n;
     if (ref.watch(authProvider) is! SignedIn) {
       return Scaffold(
-        appBar: AppBar(title: Text(l.chatTitle)),
+        appBar: AppBar(title: Text(l.chatTitle), actions: [if (widget.inTab) const ShellActions()]),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const OmMark(size: 72),
+              const SizedBox(height: 16),
               Text(l.chatIntro, textAlign: TextAlign.center),
               const SizedBox(height: 16),
               FilledButton(onPressed: () => context.push('/sign-in?next=/chat'), child: Text(l.signInTitle)),
@@ -114,14 +121,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       appBar: AppBar(title: Text(l.chatTitle), actions: [
         IconButton(tooltip: l.chatConversations, icon: const Icon(Icons.history), onPressed: () => context.push('/chat/history')),
         IconButton(tooltip: l.chatNew, icon: const Icon(Icons.add_comment_outlined), onPressed: s.turns.isEmpty ? null : ctl.reset),
+        if (widget.inTab) const ShellActions(),
       ]),
       body: Column(children: [
         Expanded(
           child: ListView(controller: _scroll, padding: const EdgeInsets.all(12), children: [
             if (s.turns.isEmpty) ...[
-              Text(l.chatIntro, style: t.bodyLarge),
+              const SizedBox(height: 16),
+              const Center(child: OmMark(size: 64)),
+              const SizedBox(height: 16),
+              Text(l.chatIntro, style: t.bodyLarge, textAlign: TextAlign.center),
               const SizedBox(height: 8),
-              Text(l.chatScope, style: t.bodySmall),
+              Text(l.chatScope, style: t.bodySmall, textAlign: TextAlign.center),
+              const SizedBox(height: 20),
+              Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+                for (final q in l.chatSuggestions.split('|'))
+                  ActionChip(avatar: const Icon(Icons.auto_awesome, size: 16), label: Text(q.trim()), onPressed: s.streaming ? null : () => _send(q)),
+              ]),
             ],
             for (final turn in s.turns) _TurnView(turn: turn),
             if (err != null)
@@ -165,7 +181,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               const SizedBox(width: 4),
               s.streaming
                   ? IconButton.filledTonal(tooltip: l.chatStop, icon: const Icon(Icons.stop), onPressed: ctl.stop)
-                  : IconButton.filled(tooltip: l.chatSend, icon: const Icon(Icons.send), onPressed: _send),
+                  : IconButton.filled(tooltip: l.chatSend, icon: const Icon(Icons.send), onPressed: () => _send()),
             ]),
           ),
         ),

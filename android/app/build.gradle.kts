@@ -4,6 +4,12 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+/** A build setting from -P<name>=… or the environment, else [fallback]. */
+fun appSetting(name: String, fallback: String): String =
+    (project.findProperty(name) as String?)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(name)?.takeIf { it.isNotBlank() }
+        ?: fallback
+
 android {
     namespace = "com.softvence.org_management_app"
     // flutter_local_notifications, permission_handler and androidx.core 1.19 need API 37 to compile
@@ -18,8 +24,12 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.softvence.org_management_app"
+        // The main app keeps its ID and name. The organisation app (lib/main_tenant.dart) is built
+        // with its own, so both install side by side: UPASONA_APP_ID / UPASONA_APP_NAME from the
+        // environment or -P (tool/tenant_build.sh sets them for each organisation). Not APP_NAME:
+        // gradlew sets that variable itself.
+        applicationId = appSetting("UPASONA_APP_ID", "com.softvence.org_management_app")
+        manifestPlaceholders["appLabel"] = appSetting("UPASONA_APP_NAME", "Upasona")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

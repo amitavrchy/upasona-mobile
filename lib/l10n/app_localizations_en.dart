@@ -453,7 +453,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preReminder => 'Early reminder';
 
   @override
-  String get preReminderHelp => 'Reminds you 10 minutes before';
+  String get preReminderHelp => 'A gentle reminder before the alarm';
 
   @override
   String get reminderDays => 'Days';
@@ -1931,9 +1931,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateCurrency => 'Currency';
 
   @override
-  String get donateGateway => 'Pay with';
-
-  @override
   String get donateAnonymous => 'Donate anonymously';
 
   @override
@@ -1943,24 +1940,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateName => 'Name on receipt';
 
   @override
-  String get donateGive => 'Donate';
-
-  @override
-  String get donateNoGateway =>
-      'Online payment is not set up for this campaign yet.';
-
-  @override
   String get donateBeneficiary => 'Beneficiary';
 
   @override
-  String get donateStatusPending => 'Waiting for the payment to be confirmed…';
+  String get donateStatusPending =>
+      'We got your transaction ID. A moderator will check it against the account statement, and you will be notified when it is confirmed.';
 
   @override
   String get donateStatusPaid => 'Thank you. Your donation was received.';
 
   @override
-  String get donateStatusFailed =>
-      'The payment did not go through. You were not charged.';
+  String get donateStatusFailed => 'This donation could not be confirmed.';
 
   @override
   String get donateStatusCancelled => 'The payment was cancelled.';
@@ -2007,9 +1997,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Give an email or phone so we can send the receipt.';
 
   @override
-  String get donateRedirecting => 'Opening the payment page…';
-
-  @override
   String get donateCheck => 'Check again';
 
   @override
@@ -2019,13 +2006,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get donateStatusRefunded => 'This donation was refunded.';
 
   @override
-  String get donateStatePending => 'Pending';
+  String get donateStatePending => 'Being checked';
 
   @override
-  String get donateStateSucceeded => 'Paid';
+  String get donateStateSucceeded => 'Received';
 
   @override
-  String get donateStateFailed => 'Failed';
+  String get donateStateFailed => 'Not confirmed';
 
   @override
   String get donateStateCancelled => 'Cancelled';
@@ -2667,4 +2654,580 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stopReading => 'Stop reading';
+
+  @override
+  String get featMembership => 'Membership';
+
+  @override
+  String get memberSubtitle =>
+      'Join the organisation and pay your monthly dues';
+
+  @override
+  String get memberSignIn => 'Sign in to apply for membership or pay dues';
+
+  @override
+  String get memberApply => 'Apply for membership';
+
+  @override
+  String get memberApplyIntro =>
+      'Choose a membership type. The committee reviews each application and you are notified.';
+
+  @override
+  String get memberClosed => 'Membership applications are closed right now.';
+
+  @override
+  String get memberType => 'Membership type';
+
+  @override
+  String memberPerMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String get memberNoDues => 'No monthly dues';
+
+  @override
+  String get memberFullName => 'Full name';
+
+  @override
+  String get memberPhone => 'Phone';
+
+  @override
+  String get memberAddress => 'Address';
+
+  @override
+  String get memberNote => 'Message to the committee';
+
+  @override
+  String get memberSubmit => 'Send application';
+
+  @override
+  String get memberApplied =>
+      'Application sent. You will be notified when it is reviewed.';
+
+  @override
+  String get memberPending => 'Your application is being reviewed.';
+
+  @override
+  String get memberWithdraw => 'Withdraw application';
+
+  @override
+  String get memberRejected => 'Your application was not accepted.';
+
+  @override
+  String get memberApplyAgain => 'Apply again';
+
+  @override
+  String get memberSuspended => 'Your membership is suspended.';
+
+  @override
+  String get memberCancelled => 'Your membership has ended.';
+
+  @override
+  String memberNo(String no) {
+    return 'Member no. $no';
+  }
+
+  @override
+  String memberSince(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get memberCard => 'Membership card';
+
+  @override
+  String get memberStatusPending => 'Under review';
+
+  @override
+  String get memberStatusActive => 'Active';
+
+  @override
+  String get memberStatusRejected => 'Not accepted';
+
+  @override
+  String get memberStatusSuspended => 'Suspended';
+
+  @override
+  String get memberStatusCancelled => 'Ended';
+
+  @override
+  String get memberOwed => 'Dues owed';
+
+  @override
+  String memberOwedMonths(int n) {
+    return '$n months';
+  }
+
+  @override
+  String get memberAllPaid => 'All dues paid';
+
+  @override
+  String memberPaidThrough(String month) {
+    return 'Paid through $month';
+  }
+
+  @override
+  String memberAwaiting(String amount) {
+    return 'Awaiting verification: $amount';
+  }
+
+  @override
+  String get memberPay => 'Pay dues';
+
+  @override
+  String get memberDues => 'Monthly dues';
+
+  @override
+  String get memberPayments => 'Payments';
+
+  @override
+  String get memberReceipt => 'Receipt';
+
+  @override
+  String memberMonthlyFee(String amount) {
+    return 'Monthly dues: $amount';
+  }
+
+  @override
+  String memberDueBy(int day) {
+    return 'Due by day $day of each month';
+  }
+
+  @override
+  String get dueDue => 'Due';
+
+  @override
+  String get duePaid => 'Paid';
+
+  @override
+  String get dueWaived => 'Waived';
+
+  @override
+  String get payStatusSubmitted => 'Awaiting verification';
+
+  @override
+  String get payStatusVerified => 'Verified';
+
+  @override
+  String get payStatusRejected => 'Not matched';
+
+  @override
+  String get payTitle => 'Pay dues';
+
+  @override
+  String get paySteps =>
+      'Send the money to one of these accounts, then enter the transaction ID below. The committee checks it and sends you a receipt.';
+
+  @override
+  String get payWhere => 'Where to pay';
+
+  @override
+  String get payWhereNone => 'Ask the committee where to send your dues.';
+
+  @override
+  String get payCopy => 'Copy number';
+
+  @override
+  String get payCopied => 'Copied';
+
+  @override
+  String get payMonths => 'Months you are paying for';
+
+  @override
+  String get payAhead => 'in advance';
+
+  @override
+  String get payNothing => 'Nothing to pay right now.';
+
+  @override
+  String get payAmount => 'Amount paid';
+
+  @override
+  String payExpected(String amount) {
+    return 'The months you chose add up to $amount';
+  }
+
+  @override
+  String get payMethod => 'Paid with';
+
+  @override
+  String get payTrx => 'Transaction ID';
+
+  @override
+  String get payTrxHelp => 'From the confirmation SMS or app, e.g. 9AB3CD4EF5';
+
+  @override
+  String get payTrxInvalid =>
+      'Enter a valid transaction ID (4 or more letters/digits)';
+
+  @override
+  String get payPayer => 'Paid from (your number or account)';
+
+  @override
+  String get payPaidOn => 'Date paid';
+
+  @override
+  String get payNote => 'Note (optional)';
+
+  @override
+  String get paySubmit => 'Submit payment';
+
+  @override
+  String get paySent =>
+      'Thank you. The committee will verify your payment and send you a receipt.';
+
+  @override
+  String get payOnly => 'Only members can pay dues.';
+
+  @override
+  String get appealRecent => 'Appeals';
+
+  @override
+  String get appealTitle => 'Donation appeal';
+
+  @override
+  String appealSuggested(String amount) {
+    return 'Suggested: $amount';
+  }
+
+  @override
+  String appealDeadline(String date) {
+    return 'Please give by $date';
+  }
+
+  @override
+  String get appealGive => 'Give now';
+
+  @override
+  String get appealNoCampaign => 'Contact the committee to give.';
+
+  @override
+  String get catDonationAppeal => 'Donation appeals';
+
+  @override
+  String get catMembership => 'Membership and dues';
+
+  @override
+  String get sectionManage => 'Manage';
+
+  @override
+  String get messagePeople => 'Message people';
+
+  @override
+  String get messageLog => 'Message log';
+
+  @override
+  String get aboutOrganisation => 'About us';
+
+  @override
+  String get noWhatsAppNumber => 'This number can\'t be used on WhatsApp';
+
+  @override
+  String get couldNotOpenSms => 'Couldn\'t open the SMS app';
+
+  @override
+  String get couldNotOpenWhatsApp => 'Couldn\'t open WhatsApp';
+
+  @override
+  String get couldNotOpenLink => 'Couldn\'t open this';
+
+  @override
+  String get audienceMembers => 'Members';
+
+  @override
+  String get audienceOwing => 'Dues owed';
+
+  @override
+  String get audiencePending => 'Waiting for approval';
+
+  @override
+  String get audienceStaff => 'Staff';
+
+  @override
+  String get audienceAll => 'Everyone';
+
+  @override
+  String get messagingHowItWorks =>
+      'Tap a person: your phone\'s SMS app or WhatsApp opens with their number and the message typed in. You press send.';
+
+  @override
+  String get messageTo => 'Send to';
+
+  @override
+  String get searchPeople => 'Name, phone or member no.';
+
+  @override
+  String get messagingOff => 'Messaging is turned off for this organisation.';
+
+  @override
+  String get channelSms => 'SMS';
+
+  @override
+  String get channelWhatsApp => 'WhatsApp';
+
+  @override
+  String get messageTemplate => 'Template';
+
+  @override
+  String get messageText => 'Message';
+
+  @override
+  String unknownPlaceholders(String list) {
+    return 'Not filled in: $list';
+  }
+
+  @override
+  String signatureAdded(String signature) {
+    return 'Added at the end: $signature';
+  }
+
+  @override
+  String groupSms(int count) {
+    return 'One SMS to all ($count)';
+  }
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: 'No one',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String openedCount(int count) {
+    return '$count opened';
+  }
+
+  @override
+  String get noPeopleWithPhone => 'No one here has a phone number saved';
+
+  @override
+  String owes(String amount) {
+    return 'owes $amount';
+  }
+
+  @override
+  String get sendSms => 'Send SMS';
+
+  @override
+  String get sendWhatsApp => 'Send on WhatsApp';
+
+  @override
+  String get noMessagesYet => 'No messages yet';
+
+  @override
+  String sentBy(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String get switchOrganisation => 'Switch organisation';
+
+  @override
+  String get switchOrganisationText =>
+      'You will be signed out and this organisation\'s data removed from this phone.';
+
+  @override
+  String orgPausedTitle(String name) {
+    return '$name is paused';
+  }
+
+  @override
+  String get orgPausedText =>
+      'This organisation\'s app is not available right now. Please contact them.';
+
+  @override
+  String get orgNotFoundTitle => 'Organisation not found';
+
+  @override
+  String get orgNotFoundText => 'Check the code with your organisation.';
+
+  @override
+  String get openMap => 'Open map';
+
+  @override
+  String get organisationCode => 'Organisation code';
+
+  @override
+  String get contactUs => 'Contact';
+
+  @override
+  String get orgCodeInvalid =>
+      'Codes use small letters, digits and dashes (at least 3)';
+
+  @override
+  String get joinOrganisationTitle => 'Your organisation';
+
+  @override
+  String get joinOrganisationText =>
+      'Enter the code your temple or organisation gave you.';
+
+  @override
+  String get findOrganisation => 'Or find it';
+
+  @override
+  String get searchByName => 'Search by name';
+
+  @override
+  String get noOrganisationsFound => 'No organisations found';
+
+  @override
+  String get donateNoAccounts =>
+      'This organisation has not added an account to donate to yet.';
+
+  @override
+  String get donateSteps =>
+      'Send the amount to one of these accounts, then enter the transaction ID below. A moderator checks it and sends your receipt.';
+
+  @override
+  String get donateSend => 'Send details';
+
+  @override
+  String donateReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get donateAgain => 'Send again';
+
+  @override
+  String get reviewPayments => 'Payments to review';
+
+  @override
+  String get reviewDues => 'Membership dues';
+
+  @override
+  String get reviewNone => 'Nothing is waiting to be checked.';
+
+  @override
+  String get reviewHint =>
+      'Find the transaction ID in your bKash, Nagad or bank statement before marking it received.';
+
+  @override
+  String get reviewVerify => 'Mark received';
+
+  @override
+  String get reviewReject => 'Reject';
+
+  @override
+  String get reviewAmountReceived => 'Amount received';
+
+  @override
+  String get reviewReason => 'Reason (they will see it)';
+
+  @override
+  String get reviewVerified => 'Marked received; a receipt was sent';
+
+  @override
+  String get reviewRejected => 'Rejected; they were told why';
+
+  @override
+  String get navChat => 'Ask';
+
+  @override
+  String get greetMorning => 'Good morning';
+
+  @override
+  String get greetDay => 'Good afternoon';
+
+  @override
+  String get greetEvening => 'Good evening';
+
+  @override
+  String get greetNight => 'Good night';
+
+  @override
+  String get dailyBlessings =>
+      'Tamaso mā jyotir gamaya — lead me from darkness to light|Sarve bhavantu sukhinaḥ — may all be happy|Yogaḥ karmasu kauśalam — yoga is skill in action|Asato mā sad gamaya — lead me from the unreal to the real|Īśāvāsyam idaṁ sarvam — all this is pervaded by the Lord|Satyam eva jayate — truth alone triumphs|Ekaṁ sat viprā bahudhā vadanti — truth is one, the wise call it by many names|Uttiṣṭhata jāgrata — arise, awake, and stop not till the goal is reached|Mṛtyor mā amṛtaṁ gamaya — lead me from death to immortality';
+
+  @override
+  String get openingBlessing => 'Sarve bhavantu sukhinaḥ\nMay all be happy';
+
+  @override
+  String get recordTitle => 'Practice record';
+
+  @override
+  String get recordUpasona => 'Upasona, last 20 weeks';
+
+  @override
+  String get recordAshtanga => 'Ashtanga yoga, last 20 weeks';
+
+  @override
+  String get recordSignIn => 'Sign in to keep a record of your practice';
+
+  @override
+  String get recordBoth => 'Both sessions';
+
+  @override
+  String get recordOne => 'One session';
+
+  @override
+  String get recordNone => 'Missed';
+
+  @override
+  String get recordToday => 'Not yet today';
+
+  @override
+  String recordSummary(int streak, int full) {
+    return 'Streak: $streak days · $full full days';
+  }
+
+  @override
+  String recordLimbs(int n, int total) {
+    return '$n of $total limbs';
+  }
+
+  @override
+  String recordFullDay(int n) {
+    return '$n limbs';
+  }
+
+  @override
+  String get recordSomeLimbs => 'Some limbs';
+
+  @override
+  String get todaySessions => 'Today\'s sessions';
+
+  @override
+  String get chatSuggestions =>
+      'What is the meaning of Om?|Why do we do sandhya at dawn and dusk?|What does the Gita say about duty?|How do I begin meditation?';
+
+  @override
+  String get alarmWhen => 'When to ring';
+
+  @override
+  String get alarmAtTime => 'At the time';
+
+  @override
+  String alarmBefore(int n) {
+    return '$n min before';
+  }
+
+  @override
+  String alarmAfter(int n) {
+    return '$n min after';
+  }
+
+  @override
+  String get preReminderLead => 'Remind me';
+
+  @override
+  String get toneHelp => 'Tones from your organisation download to the phone';
+
+  @override
+  String get tonePreview => 'Play';
+
+  @override
+  String get toneUnsupported =>
+      'This phone cannot ring this tone (Android 10 or newer is needed; iPhones need WAV). Pick another.';
+
+  @override
+  String get toneDownloadFailed =>
+      'Could not download the tone. Check the connection and try again.';
 }

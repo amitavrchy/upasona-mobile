@@ -25,6 +25,18 @@ const alarmSounds = ['conch', 'bell', 'temple_bell', 'flute', 'om', 'default'];
 /// Android fixes a channel's sound when it is created, so each alarm sound has its own channel.
 String alarmChannelId(String sound) => 'upasona_alarm_${alarmSounds.contains(sound) ? sound : 'default'}';
 
+/// A stable short hash (FNV-1a), so a tone's channel id changes only when its file does.
+String _hash(String s) {
+  var h = 0x811c9dc5;
+  for (final c in s.codeUnits) {
+    h = ((h ^ c) * 0x01000193) & 0xffffffff;
+  }
+  return h.toRadixString(36);
+}
+
+/// Each uploaded tone rings through its own channel (a channel's sound is fixed once created).
+String toneChannelId(String sound, String location) => 'upasona_tone_${sound.replaceFirst('tone:', '').split('-').first}_${_hash(location)}';
+
 /// Android FLAG_INSISTENT: the alarm sound repeats until the notification is opened or dismissed.
 const _flagInsistent = 4;
 
@@ -39,6 +51,7 @@ class ScheduledReminder {
     this.payload,
     this.alarm = false,
     this.sound = 'default',
+    this.toneLocation,
   });
   final int id;
   final DateTime at;
@@ -49,8 +62,11 @@ class ScheduledReminder {
   /// An upasona alarm: its own sound, full-screen on a locked Android phone, time-sensitive on iOS.
   final bool alarm;
 
-  /// One of [alarmSounds]; used when [alarm] is set.
+  /// One of [alarmSounds], or `tone:<id>` for a tone the organisation uploaded; used when [alarm] is set.
   final String sound;
+
+  /// Where an uploaded tone is on this phone (Android media URI, iOS Library/Sounds file name).
+  final String? toneLocation;
 
   /// Route opened when tapped (e.g. `/practice/upasona`).
   final String? payload;
@@ -148,10 +164,14 @@ class PluginLocalNotifications implements LocalNotifications {
     }
   }
 
-  NotificationDetails _alarmDetails(String sound) => NotificationDetails(
+  NotificationDetails _alarmDetails(String sound, {String? toneLocation}) {
+    final tone = toneLocation != null && sound.startsWith('tone:');
+    // An uploaded tone that is not on this phone rings the conch instead.
+    final bundled = alarmSounds.contains(sound) ? sound : 'conch';
+    return NotificationDetails(
         android: AndroidNotificationDetails(
-          alarmChannelId(sound),
-          'Upasona alarm ($sound)',
+          tone ? toneChannelId(sound, toneLocation) : alarmChannelId(bundled),
+          tone ? 'Upasona alarm (your tone)' : 'Upasona alarm ($bundled)',
           importance: Importance.max,
           priority: Priority.max,
           category: AndroidNotificationCategory.alarm,
@@ -162,19 +182,33 @@ class PluginLocalNotifications implements LocalNotifications {
         ),
         iOS: DarwinNotificationDetails(
           presentSound: true,
-          sound: sound == 'default' ? null : '$sound.caf',
+          sound: tone ? toneLocation : (bundled == 'default' ? null : '$bundled.caf'),
           interruptionLevel: InterruptionLevel.timeSensitive,
         ),
       );
+  }
+
+  /// Creates the channel for an uploaded tone (no-op when it exists).
+  Future<void> _toneChannel(String sound, String location) async {
+    await _android?.createNotificationChannel(AndroidNotificationChannel(
+      toneChannelId(sound, location),
+      'Upasona alarm (your tone)',
+      description: 'Morning and evening upasona alarms',
+      importance: Importance.max,
+      sound: UriAndroidNotificationSound(location),
+      audioAttributesUsage: AudioAttributesUsage.alarm,
+    ));
+  }
 
   @override
   Future<void> schedule(ScheduledReminder r) async {
     if (!_schedules) return;
     await init();
+    if (r.alarm && r.toneLocation != null && r.sound.startsWith('tone:')) await _toneChannel(r.sound, r.toneLocation!);
     await _plugin.zonedSchedule(
       id: r.id,
       scheduledDate: tz.TZDateTime.from(r.at.toUtc(), tz.UTC),
-      notificationDetails: r.alarm ? _alarmDetails(r.sound) : _details(r.channel),
+      notificationDetails: r.alarm ? _alarmDetails(r.sound, toneLocation: r.toneLocation) : _details(r.channel),
       androidScheduleMode: await canScheduleExact() ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
       title: r.title,
       body: r.body,

@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'app/app.dart';
 import 'core/audio/audio_providers.dart';
 import 'core/settings/settings.dart';
+import 'core/widgets/vedic.dart';
 import 'data/local/open_store.dart';
 import 'data/providers.dart';
 import 'data/secure_token_store.dart';
@@ -20,6 +21,7 @@ Future<void> main() async {
         prefsProvider.overrideWithValue(prefs),
         tokenStoreProvider.overrideWithValue(SecureTokenStore()),
         audioHandlerProvider.overrideWithValue(audio),
+        openingEnabledProvider.overrideWithValue(true),
       ],
       child: const UpasonaApp(),
     ),
