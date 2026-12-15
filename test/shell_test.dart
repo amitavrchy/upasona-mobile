@@ -84,7 +84,7 @@ void main() {
 
   testWidgets('signed in: unread badge, mark opened, edit profile', (tester) async {
     final (c, adapter) = await boot(tester, signedIn: true);
-    expect(find.text('Asha'), findsOneWidget);
+    expect(find.textContaining(', Asha'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 100));
     await tester.pumpAndSettle();
     expect(find.text('1'), findsOneWidget); // badge

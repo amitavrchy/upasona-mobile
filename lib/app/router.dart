@@ -52,6 +52,7 @@ abstract final class Routes {
   static const practice = '/practice';
   static const learn = '/learn';
   static const listen = '/listen';
+  static const chat = '/chat';
   static const more = '/more';
   static const onboarding = '/onboarding';
   static const signIn = '/sign-in';
@@ -73,6 +74,8 @@ String? redirectFor(String location, {required bool onboarded, required AuthStat
   // Kid mode keeps the device in the kids corner (the parents page inside it can leave).
   if (kidMode && !location.startsWith('/kids') && location != Routes.player) return '/kids';
   if (location == Routes.onboarding) return Routes.today;
+  // Listen became a section of Learn.
+  if (location == Routes.listen) return Routes.learn;
   if (location == Routes.signIn && auth is SignedIn) return Routes.today;
   return null;
 }
@@ -105,11 +108,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             tab(Routes.practice, (c) => HubScreen(title: c.l10n.navPractice, sections: [(title: null, entries: FeatureCatalog.practice)])),
           ]),
+          StatefulShellBranch(routes: [tab(Routes.chat, (_) => const ChatScreen(inTab: true))]),
           StatefulShellBranch(routes: [
-            tab(Routes.learn, (c) => HubScreen(title: c.l10n.navLearn, sections: [(title: null, entries: FeatureCatalog.learn)])),
-          ]),
-          StatefulShellBranch(routes: [
-            tab(Routes.listen, (c) => HubScreen(title: c.l10n.navListen, sections: [(title: null, entries: FeatureCatalog.listen)])),
+            tab(
+              Routes.learn,
+              (c) => HubScreen(title: c.l10n.navLearn, sections: [(title: null, entries: FeatureCatalog.learn), (title: c.l10n.navListen, entries: FeatureCatalog.listen)]),
+            ),
           ]),
           StatefulShellBranch(routes: [tab(Routes.more, (c) => const _MoreScreen())]),
         ],
@@ -195,7 +199,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/favorites', builder: (_, _) => const NameFavoritesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/shared/:token', builder: (_, s) => SharedNamesScreen(token: s.pathParameters['token']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/:id', builder: (_, s) => NameScreen(id: s.pathParameters['id']!)),
-      GoRoute(parentNavigatorKey: _rootKey, path: '/chat', builder: (_, _) => const ChatScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/chat/history', builder: (_, _) => const ChatHistoryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan', builder: (_, _) => const BhajanScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan/album/:id', builder: (_, s) => AlbumScreen(id: s.pathParameters['id']!)),

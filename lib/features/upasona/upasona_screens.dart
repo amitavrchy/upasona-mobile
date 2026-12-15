@@ -3,16 +3,19 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../core/audio/audio_handler.dart';
 import '../../core/audio/audio_providers.dart';
 import '../../core/audio/player_widgets.dart';
+import '../../core/notifications/alarm_tones.dart';
 import '../../core/notifications/local_notifications.dart' show alarmSounds;
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
+import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import 'alarm_help.dart' show alarmSoundName;
 import 'upasona_data.dart';
@@ -197,9 +200,9 @@ class _UpasonaHistoryScreenState extends ConsumerState<UpasonaHistoryScreen> {
     final days = ref.watch(upasonaHistoryProvider(_month));
     final cs = Theme.of(context).colorScheme;
     Color? colorOf(DayStatus s) => switch (s) {
-          DayStatus.green => Colors.green.shade600,
-          DayStatus.yellow => Colors.amber.shade600,
-          DayStatus.red => cs.error,
+          DayStatus.green => Vedic.tulsi,
+          DayStatus.yellow => Vedic.haldi,
+          DayStatus.red => Vedic.sindoor,
           DayStatus.skipped => cs.outline,
           _ => null,
         };
@@ -270,6 +273,95 @@ class _UpasonaHistoryScreenState extends ConsumerState<UpasonaHistoryScreen> {
   }
 }
 
+/// "At the scheduled time", "30 min before", "10 min after".
+String offsetLabel(AppLocalizations l, int m) => m == 0 ? l.alarmAtTime : (m < 0 ? l.alarmBefore(-m) : l.alarmAfter(m));
+
+/// The bundled sounds and the tones the organisation uploaded. Choosing an uploaded tone
+/// downloads it to the phone right away (so the alarm rings it even offline); ▶ plays it.
+class AlarmSoundPicker extends ConsumerStatefulWidget {
+  const AlarmSoundPicker({super.key, required this.value, required this.enabled, required this.onChanged});
+  final String value;
+  final bool enabled;
+  final ValueChanged<String> onChanged;
+
+  @override
+  ConsumerState<AlarmSoundPicker> createState() => _AlarmSoundPickerState();
+}
+
+class _AlarmSoundPickerState extends ConsumerState<AlarmSoundPicker> {
+  bool _busy = false;
+  AudioPlayer? _player;
+
+  @override
+  void dispose() {
+    _player?.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pick(String sound, List<AlarmTone> tones) async {
+    final tone = tones.where((t) => t.sound == sound).firstOrNull;
+    if (tone == null) return widget.onChanged(sound);
+    final l = context.l10n;
+    setState(() => _busy = true);
+    try {
+      final at = await ref.read(alarmToneInstallerProvider).install(tone);
+      if (!mounted) return;
+      if (at == null) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.toneUnsupported)));
+      } else {
+        widget.onChanged(sound);
+      }
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.toneDownloadFailed)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _preview(AlarmTone tone) async {
+    final url = tone.url;
+    if (url == null) return;
+    try {
+      final player = _player ??= AudioPlayer();
+      await player.stop();
+      await player.setUrl(url);
+      unawaited(player.play());
+      Future.delayed(const Duration(seconds: 12), () => _player?.stop());
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.toneDownloadFailed)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final lang = ref.watch(settingsProvider).languageCode;
+    final tones = ref.watch(alarmTonesProvider).value ?? const <AlarmTone>[];
+    final options = [
+      for (final s in alarmSounds) (value: s, label: alarmSoundName(l, s)),
+      for (final t in tones) (value: t.sound, label: t.name.pick(lang)),
+    ];
+    final value = options.any((o) => o.value == widget.value) ? widget.value : 'default';
+    final current = tones.where((t) => t.sound == value).firstOrNull;
+    return Row(children: [
+      Expanded(
+        child: DropdownButtonFormField<String>(
+          key: ValueKey('sound-$value'),
+          initialValue: value,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: l.alarmSound, prefixIcon: const Icon(Icons.music_note_outlined), helperText: tones.isEmpty ? null : l.toneHelp),
+          items: [for (final o in options) DropdownMenuItem(value: o.value, child: Text(o.label, overflow: TextOverflow.ellipsis))],
+          onChanged: widget.enabled && !_busy ? (v) => v == null ? null : _pick(v, tones) : null,
+        ),
+      ),
+      if (_busy)
+        const Padding(padding: EdgeInsets.all(12), child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)))
+      else if (current != null)
+        IconButton(tooltip: l.tonePreview, icon: const Icon(Icons.play_circle_outline), onPressed: () => _preview(current)),
+    ]);
+  }
+}
+
 /// /upasona/settings — per-slot alarm preferences.
 class UpasonaSettingsScreen extends ConsumerStatefulWidget {
   const UpasonaSettingsScreen({super.key});
@@ -318,21 +410,31 @@ class _UpasonaSettingsScreenState extends ConsumerState<UpasonaSettingsScreen> {
                       value: p.of(slot).enabled,
                       onChanged: (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(enabled: v))),
                     ),
-                    Text(l.offsetMinutes(p.of(slot).offsetMinutes)),
+                    Padding(padding: const EdgeInsets.only(top: 4, bottom: 6), child: Text(l.alarmWhen, style: Theme.of(context).textTheme.labelLarge)),
+                    Wrap(spacing: 6, runSpacing: 6, children: [
+                      for (final m in const [0, -15, -30, -60])
+                        ChoiceChip(
+                          key: Key('offset-${slot.name}-$m'),
+                          label: Text(offsetLabel(l, m)),
+                          selected: p.of(slot).offsetMinutes == m,
+                          onSelected: p.of(slot).enabled ? (_) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(offsetMinutes: m))) : null,
+                        ),
+                    ]),
                     Slider(
-                      value: p.of(slot).offsetMinutes.toDouble().clamp(-120, 120),
-                      min: -120,
+                      value: p.of(slot).offsetMinutes.toDouble().clamp(-180, 120),
+                      min: -180,
                       max: 120,
-                      divisions: 48,
-                      label: '${p.of(slot).offsetMinutes}',
+                      divisions: 60,
+                      label: offsetLabel(l, p.of(slot).offsetMinutes),
                       onChanged: p.of(slot).enabled ? (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(offsetMinutes: v.round()))) : null,
                     ),
-                    DropdownButtonFormField<String>(
+                    Text(offsetLabel(l, p.of(slot).offsetMinutes), style: Theme.of(context).textTheme.bodySmall),
+                    const SizedBox(height: 12),
+                    AlarmSoundPicker(
                       key: Key('sound-${slot.name}'),
-                      initialValue: alarmSounds.contains(p.of(slot).sound) ? p.of(slot).sound : 'default',
-                      decoration: InputDecoration(labelText: l.alarmSound, prefixIcon: const Icon(Icons.music_note_outlined)),
-                      items: [for (final s in alarmSounds) DropdownMenuItem(value: s, child: Text(alarmSoundName(l, s)))],
-                      onChanged: p.of(slot).enabled ? (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(sound: v))) : null,
+                      value: p.of(slot).sound,
+                      enabled: p.of(slot).enabled,
+                      onChanged: (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(sound: v))),
                     ),
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
@@ -341,6 +443,18 @@ class _UpasonaSettingsScreenState extends ConsumerState<UpasonaSettingsScreen> {
                       value: p.of(slot).preReminder,
                       onChanged: p.of(slot).enabled ? (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(preReminder: v))) : null,
                     ),
+                    if (p.of(slot).preReminder)
+                      DropdownButtonFormField<int>(
+                        key: Key('pre-${slot.name}'),
+                        initialValue: p.of(slot).preReminderMinutes ?? preReminderMinutes,
+                        decoration: InputDecoration(labelText: l.preReminderLead, prefixIcon: const Icon(Icons.notifications_active_outlined)),
+                        items: [
+                          for (final m in {5, 10, 15, 30, 45, 60, 90, 120, p.of(slot).preReminderMinutes ?? preReminderMinutes}.toList()..sort())
+                            DropdownMenuItem(value: m, child: Text(l.alarmBefore(m))),
+                        ],
+                        onChanged: p.of(slot).enabled ? (v) => setState(() => _draft = p.withSlot(slot, p.of(slot).copyWith(preReminderMinutes: v))) : null,
+                      ),
+                    const SizedBox(height: 8),
                     Text(l.reminderDays),
                     const SizedBox(height: 4),
                     Wrap(spacing: 4, runSpacing: 4, children: [

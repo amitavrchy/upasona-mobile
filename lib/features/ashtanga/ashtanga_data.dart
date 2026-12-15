@@ -21,6 +21,21 @@ final countersProvider = FutureProvider<Counters?>((ref) async {
   return Counters.fromJson(await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/ashtanga/counters'));
 });
 
+/// One day of the Ashtanga practice calendar: which limbs were practised and the colour.
+typedef AshtangaRecordDay = ({String date, String status, int count});
+
+/// The last 20 weeks, oldest first; `fullDayLimbs` is how many limbs make a day green.
+final ashtangaRecordProvider = FutureProvider<({List<AshtangaRecordDay> days, int full})>((ref) async {
+  if (ref.watch(authProvider) is! SignedIn) return (days: const <AshtangaRecordDay>[], full: 8);
+  final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/ashtanga/history');
+  return (
+    days: [
+      for (final d in (j['days'] as List).cast<Map>()) (date: d['date'] as String, status: d['status'] as String? ?? 'none', count: (d['count'] as num?)?.toInt() ?? 0),
+    ],
+    full: (j['fullDayLimbs'] as num?)?.toInt() ?? 8,
+  );
+});
+
 final radarProvider = FutureProvider.family<Radar?, String>((ref, period) async {
   if (ref.watch(authProvider) is! SignedIn) return null;
   return Radar.fromJson(await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/ashtanga/radar', query: {'period': period}));
@@ -43,6 +58,7 @@ class DayNotifier extends AsyncNotifier<AshtangaDay> {
   void _refreshAggregates() {
     ref.invalidate(countersProvider);
     ref.invalidate(radarProvider);
+    ref.invalidate(ashtangaRecordProvider);
   }
 
   Future<void> patch(Map<String, dynamic> patch) async {

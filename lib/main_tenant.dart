@@ -9,6 +9,7 @@ import 'core/settings/settings.dart';
 import 'core/tenant/tenant.dart';
 import 'core/tenant/tenant_screens.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/vedic.dart';
 import 'data/local/local_store.dart';
 import 'data/local/open_store.dart';
 import 'data/providers.dart';
@@ -30,7 +31,7 @@ const bakedTenantCode = String.fromEnvironment('TENANT_CODE');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final (store, prefs, audio) = (await openLocalStore(), await SharedPreferences.getInstance(), await initAudio());
-  runApp(TenantBootstrap(store: store, prefs: prefs, audio: audio, bakedCode: normalizeTenantCode(bakedTenantCode)));
+  runApp(TenantBootstrap(store: store, prefs: prefs, audio: audio, bakedCode: normalizeTenantCode(bakedTenantCode), overrides: [openingEnabledProvider.overrideWithValue(true)]));
 }
 
 /// Holds the organisation chosen on this device and starts the app for it; choosing another

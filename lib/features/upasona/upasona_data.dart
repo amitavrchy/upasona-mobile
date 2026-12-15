@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/notifications/alarm_tones.dart';
 import '../../core/notifications/local_notifications.dart';
 import '../../core/notifications/notification_service.dart';
 import '../../core/notifications/reminder_scheduler.dart';
@@ -49,6 +50,7 @@ class UpasonaTodayNotifier extends AsyncNotifier<UpasonaToday> {
     final s = today.slots.firstWhere((x) => x.slot == slot);
     state = AsyncData(today.replaceSlot(s.withLog(UpasonaLog.fromJson(record))));
     ref.invalidate(upasonaStatsProvider);
+    ref.invalidate(upasonaRecordProvider);
   }
 
   /// Undo (online: the server removes it on every device).
@@ -56,6 +58,7 @@ class UpasonaTodayNotifier extends AsyncNotifier<UpasonaToday> {
     await ref.read(apiClientProvider).delete<Object?>('/upasona/logs/$logId');
     ref.invalidateSelf();
     ref.invalidate(upasonaStatsProvider);
+    ref.invalidate(upasonaRecordProvider);
     await future;
   }
 }
@@ -89,6 +92,15 @@ class UpasonaPrefsNotifier extends AsyncNotifier<UpasonaPrefs> {
   }
 }
 
+/// The last 20 weeks, oldest first, for the practice calendar on Today.
+final upasonaRecordProvider = FutureProvider<List<HistoryDay>>((ref) async {
+  if (!_signedIn(ref)) return const [];
+  final now = DateTime.now();
+  String d(DateTime x) => '${x.year.toString().padLeft(4, '0')}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+  final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/upasona/history', query: {'from': d(now.subtract(const Duration(days: 139))), 'to': d(now)});
+  return [for (final x in j['days'] as List) HistoryDay.fromJson((x as Map).cast<String, dynamic>())];
+});
+
 final upasonaPrefsProvider = AsyncNotifierProvider<UpasonaPrefsNotifier, UpasonaPrefs>(UpasonaPrefsNotifier.new);
 
 /// Localized reminder text, supplied by the UI.
@@ -98,7 +110,8 @@ const preReminderMinutes = 10;
 
 /// Local alarms for the coming days: one per enabled slot on its weekdays (plus an optional
 /// pre-reminder), skipping slots already logged today.
-List<ScheduledReminder> planUpasonaAlarms(UpasonaSchedule schedule, UpasonaPrefs prefs, AlarmTexts texts, {UpasonaToday? today}) {
+/// [tones]: where the uploaded tones chosen in [prefs] are on this phone (`tone:<id>` → location).
+List<ScheduledReminder> planUpasonaAlarms(UpasonaSchedule schedule, UpasonaPrefs prefs, AlarmTexts texts, {UpasonaToday? today, Map<String, String> tones = const {}}) {
   final out = <ScheduledReminder>[];
   for (final day in schedule.days) {
     for (final slot in Slot.values) {
@@ -116,11 +129,12 @@ List<ScheduledReminder> planUpasonaAlarms(UpasonaSchedule schedule, UpasonaPrefs
         payload: route,
         alarm: true,
         sound: p.sound,
+        toneLocation: tones[p.sound],
       ));
       if (p.preReminder) {
         out.add(ScheduledReminder(
           id: reminderId(ReminderKind.upasona, '${day.date}:${slot.name}:pre'),
-          at: at.subtract(const Duration(minutes: preReminderMinutes)),
+          at: at.subtract(Duration(minutes: p.preReminderMinutes ?? preReminderMinutes)),
           title: texts.preTitle,
           body: texts.title(slot),
           payload: route,
@@ -142,6 +156,7 @@ Future<int> syncUpasonaAlarms(ProviderContainer ref, AlarmTexts texts) async {
   });
   final prefs = signedIn ? await ref.read(upasonaPrefsProvider.future) : const UpasonaPrefs();
   final today = ref.read(upasonaTodayProvider).value;
-  final plan = planUpasonaAlarms(UpasonaSchedule.fromJson(j), prefs, texts, today: today);
+  final tones = await resolveToneLocations(ref, [prefs.morning.sound, prefs.evening.sound]);
+  final plan = planUpasonaAlarms(UpasonaSchedule.fromJson(j), prefs, texts, today: today, tones: tones);
   return ref.read(reminderSchedulerProvider).replace(ReminderKind.upasona, plan);
 }

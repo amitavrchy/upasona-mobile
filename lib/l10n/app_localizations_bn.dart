@@ -452,7 +452,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get preReminder => 'আগাম স্মরণ';
 
   @override
-  String get preReminderHelp => 'শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে';
+  String get preReminderHelp => 'অ্যালার্মের আগে একটি মৃদু স্মরণ';
 
   @override
   String get reminderDays => 'কোন দিন';
@@ -3118,4 +3118,108 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reviewRejected => 'বাতিল হয়েছে; কারণ জানানো হয়েছে';
+
+  @override
+  String get navChat => 'জিজ্ঞাসা';
+
+  @override
+  String get greetMorning => 'শুভ প্রভাত';
+
+  @override
+  String get greetDay => 'শুভ অপরাহ্ন';
+
+  @override
+  String get greetEvening => 'শুভ সন্ধ্যা';
+
+  @override
+  String get greetNight => 'শুভ রাত্রি';
+
+  @override
+  String get dailyBlessings =>
+      'তমসো মা জ্যোতির্গময় — অন্ধকার থেকে আলোয় নিয়ে চলো|সর্বে ভবন্তু সুখিনঃ — সকলে সুখী হোক|যোগঃ কর্মসু কৌশলম্ — কর্মে নৈপুণ্যই যোগ|অসতো মা সদ্গময় — অসত্য থেকে সত্যে নিয়ে চলো|ঈশাবাস্যমিদং সর্বম্ — এই সবকিছুই ঈশ্বরে পরিব্যাপ্ত|সত্যমেব জয়তে — সত্যেরই জয় হয়|একং সদ্ বিপ্রা বহুধা বদন্তি — সত্য এক, জ্ঞানীরা তাকে নানা নামে ডাকেন|উত্তিষ্ঠত জাগ্রত — ওঠো, জাগো, লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না|মৃত্যোর্মা অমৃতং গময় — মৃত্যু থেকে অমৃতে নিয়ে চলো';
+
+  @override
+  String get openingBlessing => 'সর্বে ভবন্তু সুখিনঃ\nসকলে সুখী হোক';
+
+  @override
+  String get recordTitle => 'সাধনার খাতা';
+
+  @override
+  String get recordUpasona => 'উপাসনা, গত ২০ সপ্তাহ';
+
+  @override
+  String get recordAshtanga => 'অষ্টাঙ্গ যোগ, গত ২০ সপ্তাহ';
+
+  @override
+  String get recordSignIn => 'সাধনার খাতা রাখতে সাইন ইন করুন';
+
+  @override
+  String get recordBoth => 'দুবেলাই';
+
+  @override
+  String get recordOne => 'একবেলা';
+
+  @override
+  String get recordNone => 'হয়নি';
+
+  @override
+  String get recordToday => 'আজ এখনও বাকি';
+
+  @override
+  String recordSummary(int streak, int full) {
+    return 'টানা $streak দিন · পূর্ণ $full দিন';
+  }
+
+  @override
+  String recordLimbs(int n, int total) {
+    return '$totalটির মধ্যে $nটি অঙ্গ';
+  }
+
+  @override
+  String recordFullDay(int n) {
+    return '$nটি অঙ্গ';
+  }
+
+  @override
+  String get recordSomeLimbs => 'কিছু অঙ্গ';
+
+  @override
+  String get todaySessions => 'আজকের উপাসনা';
+
+  @override
+  String get chatSuggestions =>
+      'ওঁ-এর অর্থ কী?|ভোরে ও সন্ধ্যায় সন্ধ্যা-উপাসনা কেন করি?|গীতায় কর্তব্য সম্পর্কে কী বলা আছে?|ধ্যান কীভাবে শুরু করব?';
+
+  @override
+  String get alarmWhen => 'কখন বাজবে';
+
+  @override
+  String get alarmAtTime => 'ঠিক সময়ে';
+
+  @override
+  String alarmBefore(int n) {
+    return '$n মিনিট আগে';
+  }
+
+  @override
+  String alarmAfter(int n) {
+    return '$n মিনিট পরে';
+  }
+
+  @override
+  String get preReminderLead => 'মনে করাবে';
+
+  @override
+  String get toneHelp => 'প্রতিষ্ঠানের দেওয়া সুর ফোনে নামিয়ে রাখা হয়';
+
+  @override
+  String get tonePreview => 'শুনুন';
+
+  @override
+  String get toneUnsupported =>
+      'এই ফোনে এই সুর বাজানো যাবে না (Android 10 বা নতুন লাগে; iPhone-এ WAV লাগে)। অন্য সুর বেছে নিন।';
+
+  @override
+  String get toneDownloadFailed =>
+      'সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।';
 }

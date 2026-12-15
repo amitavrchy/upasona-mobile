@@ -931,7 +931,7 @@ abstract class AppLocalizations {
   /// No description provided for @preReminderHelp.
   ///
   /// In bn, this message translates to:
-  /// **'শুরুর ১০ মিনিট আগে মনে করিয়ে দেবে'**
+  /// **'অ্যালার্মের আগে একটি মৃদু স্মরণ'**
   String get preReminderHelp;
 
   /// No description provided for @reminderDays.
@@ -5763,6 +5763,186 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'বাতিল হয়েছে; কারণ জানানো হয়েছে'**
   String get reviewRejected;
+
+  /// No description provided for @navChat.
+  ///
+  /// In bn, this message translates to:
+  /// **'জিজ্ঞাসা'**
+  String get navChat;
+
+  /// No description provided for @greetMorning.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুভ প্রভাত'**
+  String get greetMorning;
+
+  /// No description provided for @greetDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুভ অপরাহ্ন'**
+  String get greetDay;
+
+  /// No description provided for @greetEvening.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুভ সন্ধ্যা'**
+  String get greetEvening;
+
+  /// No description provided for @greetNight.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুভ রাত্রি'**
+  String get greetNight;
+
+  /// No description provided for @dailyBlessings.
+  ///
+  /// In bn, this message translates to:
+  /// **'তমসো মা জ্যোতির্গময় — অন্ধকার থেকে আলোয় নিয়ে চলো|সর্বে ভবন্তু সুখিনঃ — সকলে সুখী হোক|যোগঃ কর্মসু কৌশলম্ — কর্মে নৈপুণ্যই যোগ|অসতো মা সদ্গময় — অসত্য থেকে সত্যে নিয়ে চলো|ঈশাবাস্যমিদং সর্বম্ — এই সবকিছুই ঈশ্বরে পরিব্যাপ্ত|সত্যমেব জয়তে — সত্যেরই জয় হয়|একং সদ্ বিপ্রা বহুধা বদন্তি — সত্য এক, জ্ঞানীরা তাকে নানা নামে ডাকেন|উত্তিষ্ঠত জাগ্রত — ওঠো, জাগো, লক্ষ্যে না পৌঁছানো পর্যন্ত থেমো না|মৃত্যোর্মা অমৃতং গময় — মৃত্যু থেকে অমৃতে নিয়ে চলো'**
+  String get dailyBlessings;
+
+  /// No description provided for @openingBlessing.
+  ///
+  /// In bn, this message translates to:
+  /// **'সর্বে ভবন্তু সুখিনঃ\nসকলে সুখী হোক'**
+  String get openingBlessing;
+
+  /// No description provided for @recordTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধনার খাতা'**
+  String get recordTitle;
+
+  /// No description provided for @recordUpasona.
+  ///
+  /// In bn, this message translates to:
+  /// **'উপাসনা, গত ২০ সপ্তাহ'**
+  String get recordUpasona;
+
+  /// No description provided for @recordAshtanga.
+  ///
+  /// In bn, this message translates to:
+  /// **'অষ্টাঙ্গ যোগ, গত ২০ সপ্তাহ'**
+  String get recordAshtanga;
+
+  /// No description provided for @recordSignIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধনার খাতা রাখতে সাইন ইন করুন'**
+  String get recordSignIn;
+
+  /// No description provided for @recordBoth.
+  ///
+  /// In bn, this message translates to:
+  /// **'দুবেলাই'**
+  String get recordBoth;
+
+  /// No description provided for @recordOne.
+  ///
+  /// In bn, this message translates to:
+  /// **'একবেলা'**
+  String get recordOne;
+
+  /// No description provided for @recordNone.
+  ///
+  /// In bn, this message translates to:
+  /// **'হয়নি'**
+  String get recordNone;
+
+  /// No description provided for @recordToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ এখনও বাকি'**
+  String get recordToday;
+
+  /// No description provided for @recordSummary.
+  ///
+  /// In bn, this message translates to:
+  /// **'টানা {streak} দিন · পূর্ণ {full} দিন'**
+  String recordSummary(int streak, int full);
+
+  /// No description provided for @recordLimbs.
+  ///
+  /// In bn, this message translates to:
+  /// **'{total}টির মধ্যে {n}টি অঙ্গ'**
+  String recordLimbs(int n, int total);
+
+  /// No description provided for @recordFullDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}টি অঙ্গ'**
+  String recordFullDay(int n);
+
+  /// No description provided for @recordSomeLimbs.
+  ///
+  /// In bn, this message translates to:
+  /// **'কিছু অঙ্গ'**
+  String get recordSomeLimbs;
+
+  /// No description provided for @todaySessions.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের উপাসনা'**
+  String get todaySessions;
+
+  /// No description provided for @chatSuggestions.
+  ///
+  /// In bn, this message translates to:
+  /// **'ওঁ-এর অর্থ কী?|ভোরে ও সন্ধ্যায় সন্ধ্যা-উপাসনা কেন করি?|গীতায় কর্তব্য সম্পর্কে কী বলা আছে?|ধ্যান কীভাবে শুরু করব?'**
+  String get chatSuggestions;
+
+  /// No description provided for @alarmWhen.
+  ///
+  /// In bn, this message translates to:
+  /// **'কখন বাজবে'**
+  String get alarmWhen;
+
+  /// No description provided for @alarmAtTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঠিক সময়ে'**
+  String get alarmAtTime;
+
+  /// No description provided for @alarmBefore.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট আগে'**
+  String alarmBefore(int n);
+
+  /// No description provided for @alarmAfter.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মিনিট পরে'**
+  String alarmAfter(int n);
+
+  /// No description provided for @preReminderLead.
+  ///
+  /// In bn, this message translates to:
+  /// **'মনে করাবে'**
+  String get preReminderLead;
+
+  /// No description provided for @toneHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিষ্ঠানের দেওয়া সুর ফোনে নামিয়ে রাখা হয়'**
+  String get toneHelp;
+
+  /// No description provided for @tonePreview.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুনুন'**
+  String get tonePreview;
+
+  /// No description provided for @toneUnsupported.
+  ///
+  /// In bn, this message translates to:
+  /// **'এই ফোনে এই সুর বাজানো যাবে না (Android 10 বা নতুন লাগে; iPhone-এ WAV লাগে)। অন্য সুর বেছে নিন।'**
+  String get toneUnsupported;
+
+  /// No description provided for @toneDownloadFailed.
+  ///
+  /// In bn, this message translates to:
+  /// **'সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।'**
+  String get toneDownloadFailed;
 }
 
 class _AppLocalizationsDelegate
