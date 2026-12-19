@@ -13,9 +13,12 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/vedic.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
+import '../community/onusthan.dart';
+import '../conduct/conduct.dart';
 import '../daily/daily.dart';
 import '../hub/feature_catalog.dart';
 import '../hub/hub_screen.dart';
+import '../premium/premium.dart';
 import '../upasona/upasona_status.dart';
 import '../upasona/upasona_widgets.dart';
 import 'practice_record.dart';
@@ -35,7 +38,8 @@ String blessingOfDay(AppLocalizations l, DateTime now) {
   return lines[day % lines.length].trim();
 }
 
-/// Today: the greeting, upasona first, the practice calendar, then the rest of the day's practice.
+/// Today: the greeting, the conduct tracker's outcome, invitations and premium status, then
+/// upasona, the practice calendar and the rest of the day's practice.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -64,6 +68,13 @@ class TodayScreen extends ConsumerWidget {
             if (tenant != null) ...[TenantHeader(tenant: tenant), const SizedBox(height: 12)],
             _Greeting(name: name),
             if (!config.isProd) Padding(padding: const EdgeInsets.only(top: 4), child: Text(config.apiBaseUrl, style: t.bodySmall)),
+            // The daily conduct tracker's outcome sits at the very top, then invitations
+            // (countdown or a pay button) and premium status, then the day's practice.
+            const SizedBox(height: 12),
+            const ConductHomeCard(),
+            const SizedBox(height: 4),
+            const InvitesHomeSection(),
+            const _PremiumSlot(),
             if (on('upasona')) ...[
               const SizedBox(height: 12),
               const UpasonaStatusCard(),
@@ -89,6 +100,19 @@ class TodayScreen extends ConsumerWidget {
         ),
       ]),
     );
+  }
+}
+
+/// Premium status (expired, or ending within days), with its own spacing; nothing when all is well.
+class _PremiumSlot extends ConsumerWidget {
+  const _PremiumSlot();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(premiumProvider).value;
+    final show = s != null && s.features.isNotEmpty && s.reason != 'staff' && (!s.active || (s.reason == 'member' && (s.daysLeft ?? 99) <= 5));
+    if (!show) return const SizedBox.shrink();
+    return const Padding(padding: EdgeInsets.only(top: 12), child: PremiumStatusCard());
   }
 }
 

@@ -26,6 +26,13 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
+      # The NDK, CMake and Gradle caches outgrow the runner's free disk; drop preinstalled
+      # toolchains this job never uses (.NET, Haskell, CodeQL, Boost, Swift) first.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo docker image prune -af > /dev/null || true
+          df -h /
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
