@@ -3230,4 +3230,300 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get toneDownloadFailed =>
       'Could not download the tone. Check the connection and try again.';
+
+  @override
+  String get catNightMantra => 'Bedtime mantra (night)';
+
+  @override
+  String get catSadhay => 'Sadhay reminders';
+
+  @override
+  String get catOnusthan => 'Programmes and invitations';
+
+  @override
+  String get nightMantraTime => 'Bedtime mantra time';
+
+  @override
+  String get nightMantra => 'Bedtime mantra';
+
+  @override
+  String get morningMantra => 'Morning mantra';
+
+  @override
+  String get mantraMeaning => 'Meaning';
+
+  @override
+  String get trackerTitle => 'Daily conduct';
+
+  @override
+  String get trackerSubtitle =>
+      'Tick each day\'s practice and watch your month take shape';
+
+  @override
+  String trackerTodayProgress(int done, int total) {
+    return '$done of $total done today';
+  }
+
+  @override
+  String trackerMonthPercent(int percent) {
+    return '$percent% this month';
+  }
+
+  @override
+  String trackerStreak(int n) {
+    return '$n-day streak';
+  }
+
+  @override
+  String trackerFullDays(int n) {
+    return '$n full days';
+  }
+
+  @override
+  String trackerLongest(int n) {
+    return 'Best streak $n days';
+  }
+
+  @override
+  String get trackerFillToday => 'Fill in today';
+
+  @override
+  String get trackerSignIn => 'Sign in to keep your daily conduct record';
+
+  @override
+  String get trackerMonth => 'This month';
+
+  @override
+  String get trackerToday => 'Today\'s list';
+
+  @override
+  String get trackerEmpty => 'No practices have been added yet';
+
+  @override
+  String get trackerAllDone => 'Wonderful — everything done today';
+
+  @override
+  String get trackerLast7 => 'Last 7 days';
+
+  @override
+  String get trackerByPractice => 'By practice';
+
+  @override
+  String trackerDaysOf(int n, int total) {
+    return '$n of $total days';
+  }
+
+  @override
+  String get trackerMorning => 'Morning';
+
+  @override
+  String get trackerDay => 'Day';
+
+  @override
+  String get trackerEvening => 'Evening and night';
+
+  @override
+  String get trackerAnyTime => 'Any time';
+
+  @override
+  String get trackerPastOnly =>
+      'Only today and the past two months can be filled in';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumHeadline => 'Your complete companion for practice';
+
+  @override
+  String get premiumActive => 'Your premium is active';
+
+  @override
+  String premiumActiveUntil(String date) {
+    return 'Stays on until $date even if dues are unpaid';
+  }
+
+  @override
+  String get premiumOff => 'Premium is off';
+
+  @override
+  String get premiumReasonOverdue =>
+      'Premium is paused because dues are overdue. Pay them and it turns back on.';
+
+  @override
+  String get premiumReasonNotMember =>
+      'Become a member and pay the monthly dues to get premium.';
+
+  @override
+  String get premiumReasonInactive =>
+      'Your membership isn\'t active right now.';
+
+  @override
+  String get premiumFree => 'Premium is included with your membership';
+
+  @override
+  String get premiumStaff => 'Everything is open to you as staff';
+
+  @override
+  String get premiumBenefits => 'What premium includes';
+
+  @override
+  String get premiumPackages => 'Choose a package';
+
+  @override
+  String premiumMonths(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumHowTo =>
+      'Send the money by bKash, Nagad, Rocket or bank and enter the transaction ID. Premium turns on as soon as an admin verifies it.';
+
+  @override
+  String get premiumBecomeMember => 'Become a member';
+
+  @override
+  String get premiumPay => 'Pay dues to activate';
+
+  @override
+  String get premiumPayMore => 'Pay ahead';
+
+  @override
+  String get premiumLockedTitle => 'This is a premium feature';
+
+  @override
+  String get premiumLockedBody =>
+      'It\'s for members whose monthly dues are paid. Pay your dues to open every premium feature.';
+
+  @override
+  String get premiumLockedSignIn => 'Sign in to open premium features';
+
+  @override
+  String get premiumSee => 'See premium';
+
+  @override
+  String premiumGrace(int days) {
+    return 'Premium stays on for $days days after the due day.';
+  }
+
+  @override
+  String premiumDaysLeft(int n) {
+    return '$n days of premium left — pay your dues';
+  }
+
+  @override
+  String get premiumBadge => 'PRO';
+
+  @override
+  String get eventsKindSadhay => 'Sadhay';
+
+  @override
+  String get eventsKindOnusthan => 'Programme';
+
+  @override
+  String get eventsWeekly => 'Every week';
+
+  @override
+  String get eventsTimeline => 'Programme schedule';
+
+  @override
+  String get eventsUpdates => 'Updates';
+
+  @override
+  String get eventsInvited => 'You\'re invited';
+
+  @override
+  String get eventsAccept => 'I\'ll attend';
+
+  @override
+  String get eventsDecline => 'Can\'t attend';
+
+  @override
+  String get eventsDeclined => 'You said you can\'t attend';
+
+  @override
+  String get eventsAccepted => 'You\'re attending';
+
+  @override
+  String get eventsContribution => 'Contribution';
+
+  @override
+  String eventsContributionDue(String amount) {
+    return 'Your contribution: $amount';
+  }
+
+  @override
+  String get eventsContributionPay => 'Pay contribution';
+
+  @override
+  String get eventsContributionSubmitted => 'Your payment is being checked';
+
+  @override
+  String get eventsContributionConfirmed => 'Contribution received — thank you';
+
+  @override
+  String eventsContributionRejected(String reason) {
+    return 'Payment not accepted: $reason. Please send it again.';
+  }
+
+  @override
+  String get eventsContributionWaived => 'Your contribution was waived';
+
+  @override
+  String get eventsStartsIn => 'Starts in';
+
+  @override
+  String get eventsNowOn => 'Happening now';
+
+  @override
+  String get countdownDays => 'days';
+
+  @override
+  String get countdownHours => 'hours';
+
+  @override
+  String get countdownMinutes => 'min';
+
+  @override
+  String get homeInvites => 'Your invitations';
+
+  @override
+  String get homeUpcoming => 'Coming up';
+
+  @override
+  String get homeQuickAccess => 'Quick access';
+
+  @override
+  String get homeSeeAll => 'See all';
+
+  @override
+  String get featHindi => 'Hindi lessons';
+
+  @override
+  String get featSadhayClass => 'Sadhay classes';
+
+  @override
+  String get sadhayClassSubtitle => 'Recordings of the weekly sadhay class';
+
+  @override
+  String get panditServiceArea => 'Service area';
+
+  @override
+  String get panditRequirements => 'What to arrange';
+
+  @override
+  String get panditAwayDates => 'Not available on';
+
+  @override
+  String get panditAwayOnDate => 'The purohit isn\'t available on this day';
+
+  @override
+  String get divisionHelp =>
+      'You\'ll get reminders for the sadhay in your division';
 }

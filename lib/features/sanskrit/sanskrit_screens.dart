@@ -40,19 +40,23 @@ String certificateUrl(Certificate c) => '${AppConfig.current.webBaseUrl}/certifi
 
 /// /sanskrit — word of the day, review, courses, certificates.
 class SanskritHomeScreen extends ConsumerWidget {
-  const SanskritHomeScreen({super.key});
+  const SanskritHomeScreen({super.key, this.subject = 'sanskrit'});
+
+  /// 'sanskrit' or 'hindi' (Hindi lessons share the course engine).
+  final String subject;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final lang = ref.watch(settingsProvider).languageCode;
     final signedIn = ref.watch(authProvider) is SignedIn;
-    final word = ref.watch(wordOfDayProvider).value;
+    final hindi = subject == 'hindi';
+    final word = hindi ? null : ref.watch(wordOfDayProvider).value;
     final srs = ref.watch(srsSummaryProvider).value;
     final progress = ref.watch(sanskritProgressProvider).value ?? const {};
     final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l.featSanskrit), actions: [
+      appBar: AppBar(title: Text(hindi ? l.featHindi : l.featSanskrit), actions: [
         if (signedIn) IconButton(tooltip: l.certificates, icon: const Icon(Icons.workspace_premium_outlined), onPressed: () => context.push('/sanskrit/certificates')),
       ]),
       body: RefreshIndicator(
@@ -94,7 +98,8 @@ class SanskritHomeScreen extends ConsumerWidget {
                   ),
                 ),
               Padding(padding: const EdgeInsets.fromLTRB(4, 16, 4, 8), child: Text(l.courses, style: t.titleMedium)),
-              _async(context, ref.watch(coursesProvider), () => ref.invalidate(coursesProvider), (courses) {
+              _async(context, ref.watch(coursesProvider), () => ref.invalidate(coursesProvider), (all) {
+                final courses = [for (final c in all) if (c.subject == subject) c];
                 if (courses.isEmpty) return Padding(padding: const EdgeInsets.all(24), child: Text(l.emptyList, textAlign: TextAlign.center));
                 return Column(children: [
                   for (final c in courses)

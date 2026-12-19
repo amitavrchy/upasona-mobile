@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -483,7 +484,10 @@ class _MemberView extends ConsumerWidget {
 // ---------- paying dues ----------
 
 class PayDuesScreen extends ConsumerWidget {
-  const PayDuesScreen({super.key});
+  const PayDuesScreen({super.key, this.months});
+
+  /// Months to tick at the start (a premium package): owed months first, then months ahead.
+  final int? months;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -492,7 +496,7 @@ class PayDuesScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l.payTitle)),
       body: switch ((mine, opts)) {
-        (AsyncData(value: final d), AsyncData(value: final o)) => d.membership?.canPay == true ? _PayForm(data: d, options: o) : emptyView(l.payOnly),
+        (AsyncData(value: final d), AsyncData(value: final o)) => d.membership?.canPay == true ? _PayForm(data: d, options: o, months: months) : emptyView(l.payOnly),
         (AsyncError(:final error), _) || (_, AsyncError(:final error)) => retryView(context, error, () {
             ref.invalidate(myMembershipProvider);
             ref.invalidate(membershipOptionsProvider);
@@ -545,9 +549,10 @@ class PaymentAccountsSection extends ConsumerWidget {
 }
 
 class _PayForm extends ConsumerStatefulWidget {
-  const _PayForm({required this.data, required this.options});
+  const _PayForm({required this.data, required this.options, this.months});
   final MyMembership data;
   final MembershipOptions options;
+  final int? months;
   @override
   ConsumerState<_PayForm> createState() => _PayFormState();
 }
@@ -566,7 +571,10 @@ class _PayFormState extends ConsumerState<_PayForm> {
     final m = widget.data.membership!;
     _months = payableMonths(m.monthlyFee, widget.data.dues, widget.data.payments, widget.data.summary?.currentPeriod ?? widget.options.currentPeriod, widget.options.maxAdvanceMonths);
     final owed = _months.where((x) => x.owed).map((x) => x.period);
-    _periods = owed.isNotEmpty ? owed.toSet() : _months.take(1).map((x) => x.period).toSet();
+    final want = widget.months;
+    _periods = want != null && want > 0
+        ? _months.take(math.max(want, owed.length)).map((x) => x.period).toSet()
+        : (owed.isNotEmpty ? owed.toSet() : _months.take(1).map((x) => x.period).toSet());
     _method = widget.options.accounts.firstOrNull?.method ?? 'bkash';
   }
 

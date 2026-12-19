@@ -12,10 +12,13 @@ import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import 'common.dart';
+import 'onusthan.dart';
 
-const eventKinds = ['satsang', 'kirtan', 'festival', 'class', 'seva', 'retreat', 'other'];
+const eventKinds = ['sadhay', 'onusthan', 'satsang', 'kirtan', 'festival', 'class', 'seva', 'retreat', 'other'];
 
 String eventKindLabel(AppLocalizations l, String k) => switch (k) {
+      'sadhay' => l.eventsKindSadhay,
+      'onusthan' => l.eventsKindOnusthan,
       'satsang' => l.eventsKindSatsang,
       'kirtan' => l.eventsKindKirtan,
       'festival' => l.eventsKindFestival,
@@ -46,6 +49,13 @@ class CommunityEvent {
     this.myStatus,
     this.myGuests = 0,
     this.myReminder,
+    this.weekly = false,
+    this.currency = 'BDT',
+    this.contributionAmount,
+    this.contributionNote,
+    this.timeline = const [],
+    this.updates = const [],
+    this.myInvite,
   });
   final String id, kind;
   final LocalizedText title;
@@ -55,6 +65,15 @@ class CommunityEvent {
   final bool cancelled;
   final int going, interested, myGuests;
   final int? seatsLeft, myReminder;
+
+  /// Repeats every week (a regular sadhay); [startsAt] is then the next meeting.
+  final bool weekly;
+  final String currency;
+  final int? contributionAmount;
+  final LocalizedText? contributionNote;
+  final List<TimelineItem> timeline;
+  final List<EventUpdate> updates;
+  final EventInvite? myInvite;
   bool get ended => endsAt.isBefore(DateTime.now());
 
   factory CommunityEvent.fromJson(Map j, {Map? rsvp}) {
@@ -79,6 +98,13 @@ class CommunityEvent {
       myStatus: my?['status'] as String?,
       myGuests: (my?['guests'] as num?)?.toInt() ?? 0,
       myReminder: (my?['reminderMinutes'] as num?)?.toInt(),
+      weekly: j['recurrence'] == 'weekly',
+      currency: j['currency'] as String? ?? 'BDT',
+      contributionAmount: (j['contributionAmount'] as num?)?.toInt(),
+      contributionNote: LocalizedText.maybe(j['contributionNote']),
+      timeline: [for (final t in j['timeline'] as List? ?? const []) TimelineItem.fromJson(t as Map)],
+      updates: [for (final u in j['updates'] as List? ?? const []) EventUpdate.fromJson(u as Map)],
+      myInvite: j['myInvite'] is Map ? EventInvite.fromJson(j['myInvite'] as Map) : null,
     );
   }
 }
@@ -125,11 +151,12 @@ Widget _eventTile(BuildContext context, CommunityEvent e, String lang) {
     subtitle: Text([
       DateFormat.jm(lang).format(e.startsAt.toLocal()),
       eventKindLabel(l, e.kind),
+      if (e.weekly) l.eventsWeekly,
       e.venue ?? (e.onlineUrl != null ? l.eventsOnlineEvent : ''),
       if (e.cancelled) l.eventsCancelled,
       if (e.seatsLeft == 0) l.eventsFullShort,
     ].where((s) => s.isNotEmpty).join(' · ')),
-    trailing: e.myStatus == 'going' ? const Icon(Icons.check_circle_outline) : null,
+    trailing: e.myInvite != null ? const Icon(Icons.mark_email_read_outlined) : (e.myStatus == 'going' ? const Icon(Icons.check_circle_outline) : null),
     onTap: () => context.push('/events/${e.id}'),
   );
 }
@@ -223,11 +250,16 @@ class _EventScreenState extends ConsumerState<EventScreen> {
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(e.title.pick(lang), style: t.headlineSmall),
-                Text(eventKindLabel(l, e.kind), style: t.bodySmall),
+                const SizedBox(height: 6),
+                Wrap(spacing: 6, runSpacing: 6, children: [
+                  Chip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.event, size: 16), label: Text(eventKindLabel(l, e.kind))),
+                  if (e.weekly) Chip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.repeat, size: 16), label: Text(l.eventsWeekly)),
+                ]),
                 if (e.cancelled) Text('${l.eventsCancelled}${e.cancelReason != null ? ': ${e.cancelReason}' : ''}', style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 if (e.description != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(e.description!.pick(lang), style: t.bodyLarge)),
               ]),
             ),
+            if (e.myInvite != null) InviteSection(event: e, invite: e.myInvite!),
             ListTile(
               leading: const Icon(Icons.schedule),
               title: Text(l.eventsWhen),
@@ -248,8 +280,10 @@ class _EventScreenState extends ConsumerState<EventScreen> {
               if (e.onlineUrl != null && !e.cancelled)
                 TextButton.icon(icon: const Icon(Icons.videocam), label: Text(l.eventsOnline), onPressed: () => ref.read(urlOpenerProvider)(Uri.parse(e.onlineUrl!), mode: LaunchMode.externalApplication)),
             ]),
+            if (e.timeline.isNotEmpty) TimelineSection(items: e.timeline, lang: lang),
+            if (e.updates.isNotEmpty) UpdatesSection(updates: e.updates, lang: lang),
             const Divider(),
-            Padding(
+            if (e.myInvite == null) Padding(
               padding: const EdgeInsets.all(16),
               child: e.ended
                   ? Text(l.eventsEnded)

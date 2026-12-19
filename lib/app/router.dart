@@ -15,8 +15,10 @@ import '../features/community/donations.dart';
 import '../features/community/events.dart';
 import '../features/community/forum.dart';
 import '../features/community/membership.dart';
+import '../features/community/onusthan.dart';
 import '../features/community/pandits_screens.dart';
 import '../features/community/temples_screens.dart';
+import '../features/conduct/conduct.dart';
 import '../features/daily/daily.dart';
 import '../features/hub/feature_catalog.dart';
 import '../features/kids/kids_data.dart';
@@ -33,6 +35,7 @@ import '../features/manage/staff_access.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
 import '../features/pranayam/pranayam_screens.dart';
+import '../features/premium/premium.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/sanskrit/sanskrit_screens.dart';
 import '../features/scripture/scripture_screens.dart';
@@ -64,13 +67,25 @@ abstract final class Routes {
   static const messages = '/manage/messages';
   static const messageLog = '/manage/messages/log';
   static const paymentReview = '/manage/payments';
+  static const premium = '/premium';
+  static const tracker = '/tracker';
 }
 
 /// Pure redirect rules (unit-tested).
-String? redirectFor(String location, {required bool onboarded, required AuthState auth, bool kidMode = false, bool Function(String? feature)? featureOn}) {
+String? redirectFor(
+  String location, {
+  required bool onboarded,
+  required AuthState auth,
+  bool kidMode = false,
+  bool Function(String? feature)? featureOn,
+  bool Function(String? feature)? premiumLocked,
+}) {
   if (!onboarded) return location == Routes.onboarding ? null : Routes.onboarding;
   // A feature the organisation turned off can't be reached by a link or a notification either.
   if (featureOn != null && !featureOn(featureOfLocation(location))) return Routes.today;
+  // Premium-only features open the premium page instead (the server refuses them anyway).
+  final feature = featureOfLocation(location);
+  if (premiumLocked != null && !kidMode && premiumLocked(feature)) return '${Routes.premium}?locked=$feature';
   // Kid mode keeps the device in the kids corner (the parents page inside it can leave).
   if (kidMode && !location.startsWith('/kids') && location != Routes.player) return '/kids';
   if (location == Routes.onboarding) return Routes.today;
@@ -88,6 +103,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.listen(authProvider, (_, _) => refresh.value++);
   ref.listen(kidModeProvider, (_, _) => refresh.value++);
   ref.listen(featureOnProvider, (_, _) => refresh.value++);
+  ref.listen(premiumProvider.select((p) => p.value), (_, _) => refresh.value++);
   GoRoute tab(String path, Widget Function(BuildContext) b) => GoRoute(path: path, builder: (c, _) => b(c));
   final router = GoRouter(
     navigatorKey: _rootKey,
@@ -99,6 +115,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       auth: ref.read(authProvider),
       kidMode: ref.read(kidModeProvider),
       featureOn: ref.read(featureOnProvider),
+      premiumLocked: (f) => ref.read(premiumProvider).value?.locks(f) ?? false,
     ),
     routes: [
       StatefulShellRoute.indexedStack(
@@ -160,23 +177,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/library', builder: (_, _) => const LibraryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id', builder: (_, s) => BookScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/library/:id/read', builder: (_, s) => ReaderScreen(id: s.pathParameters['id']!)),
-      GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, _) => const DailyScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/daily', builder: (_, s) => DailyScreen(night: s.uri.queryParameters['slot'] == 'night')),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.tracker, builder: (_, s) => ConductScreen(date: s.uri.queryParameters['date'])),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.premium, builder: (_, s) => PremiumScreen(locked: s.uri.queryParameters['locked'])),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika', builder: (_, s) => PanjikaScreen(key: ValueKey(s.uri.queryParameters['date']), date: s.uri.queryParameters['date'])),
       GoRoute(parentNavigatorKey: _rootKey, path: '/forum', builder: (_, _) => const ForumScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/forum/new', builder: (_, _) => const NewForumPostScreen()),
-      GoRoute(parentNavigatorKey: _rootKey, path: '/videos', builder: (_, _) => const VideosScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/videos', builder: (_, s) => VideosScreen(key: ValueKey(s.uri.queryParameters['category']), category: s.uri.queryParameters['category'] ?? '')),
       GoRoute(parentNavigatorKey: _rootKey, path: '/videos/favorites', builder: (_, _) => const VideoFavoritesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/videos/:id', builder: (_, s) => VideoScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/forum/:id', builder: (_, s) => ForumPostScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events', builder: (_, _) => const EventsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events/mine', builder: (_, _) => const MyEventsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/events/:id', builder: (_, s) => EventScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/events/:id/contribute', builder: (_, s) => ContributeScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate', builder: (_, _) => const CampaignsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/mine', builder: (_, _) => const MyDonationsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/status/:id', builder: (_, s) => DonationStatusScreen(id: s.pathParameters['id']!, token: s.uri.queryParameters['token'])),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/appeals/:id', builder: (_, s) => AppealScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/membership', builder: (_, _) => const MembershipScreen()),
-      GoRoute(parentNavigatorKey: _rootKey, path: '/membership/pay', builder: (_, _) => const PayDuesScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: '/membership/pay', builder: (_, s) => PayDuesScreen(months: int.tryParse(s.uri.queryParameters['months'] ?? ''))),
       GoRoute(parentNavigatorKey: _rootKey, path: '/donate/:id', builder: (_, s) => CampaignScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/pandits', builder: (_, _) => const PanditsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/pandits/bookings', builder: (_, _) => const MyBookingsScreen()),
@@ -206,7 +226,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan/track/:id', builder: (_, s) => TrackScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika/festivals', builder: (_, _) => const FestivalsScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/panjika/reminders', builder: (_, _) => const PanjikaRemindersScreen()),
-      GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit', builder: (_, _) => const SanskritHomeScreen()),
+      GoRoute(
+        parentNavigatorKey: _rootKey,
+        path: '/sanskrit',
+        builder: (_, s) => SanskritHomeScreen(key: ValueKey(s.uri.queryParameters['subject']), subject: s.uri.queryParameters['subject'] == 'hindi' ? 'hindi' : 'sanskrit'),
+      ),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/course/:slug', builder: (_, s) => CourseScreen(slug: s.pathParameters['slug']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/lesson/:id', builder: (_, s) => LessonScreen(id: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/sanskrit/test/:id', builder: (_, s) => TestScreen(id: s.pathParameters['id']!)),

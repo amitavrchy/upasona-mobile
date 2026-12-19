@@ -13,11 +13,14 @@ const notificationCategories = [
   'upasona_pre_reminder',
   'missed_nudge',
   'daily_mantra',
+  'night_mantra',
   'study_reminder',
   'sanskrit',
   'quiz',
   'festival',
   'community',
+  'sadhay',
+  'onusthan',
   'pandit_booking',
   'donation',
   'donation_appeal',
@@ -30,6 +33,9 @@ String categoryName(AppLocalizations l, String c) => switch (c) {
       'upasona_pre_reminder' => l.catPreReminder,
       'missed_nudge' => l.catMissedNudge,
       'daily_mantra' => l.catDailyMantra,
+      'night_mantra' => l.catNightMantra,
+      'sadhay' => l.catSadhay,
+      'onusthan' => l.catOnusthan,
       'study_reminder' => l.catStudy,
       'sanskrit' => l.catSanskrit,
       'quiz' => l.catQuiz,
@@ -60,12 +66,13 @@ class NotificationPrefs {
     this.quietEnd,
     this.windows = const [],
     this.dailyMantraTime,
+    this.nightMantraTime,
     this.studyReminderTime,
     this.maxPerDay = 6,
   });
   final bool pushEnabled, emailEnabled;
   final Map<String, bool> categories;
-  final String? quietStart, quietEnd, dailyMantraTime, studyReminderTime;
+  final String? quietStart, quietEnd, dailyMantraTime, nightMantraTime, studyReminderTime;
   final List<TimeWindow> windows;
   final int maxPerDay;
 
@@ -83,6 +90,7 @@ class NotificationPrefs {
               if (hhmm(w['end']) case final e?) (start: s, end: e),
         ],
         dailyMantraTime: hhmm(j['dailyMantraTime']),
+        nightMantraTime: hhmm(j['nightMantraTime']),
         studyReminderTime: hhmm(j['studyReminderTime']),
         maxPerDay: (j['maxPerDay'] as num?)?.toInt() ?? 6,
       );
@@ -98,6 +106,7 @@ class NotificationPrefs {
       'quietHoursEnd': quiet ? quietEnd : null,
       'windows': [for (final w in windows.where((w) => w.start != w.end).take(6)) {'start': w.start, 'end': w.end}],
       'dailyMantraTime': dailyMantraTime,
+      'nightMantraTime': nightMantraTime,
       'studyReminderTime': studyReminderTime,
       'maxPerDay': maxPerDay.clamp(1, 30),
     };
@@ -110,6 +119,7 @@ class NotificationPrefs {
     (String?, String?)? quiet,
     List<TimeWindow>? windows,
     (String?,)? dailyMantraTime,
+    (String?,)? nightMantraTime,
     (String?,)? studyReminderTime,
     int? maxPerDay,
   }) =>
@@ -121,6 +131,7 @@ class NotificationPrefs {
         quietEnd: quiet == null ? quietEnd : quiet.$2,
         windows: windows ?? this.windows,
         dailyMantraTime: dailyMantraTime == null ? this.dailyMantraTime : dailyMantraTime.$1,
+        nightMantraTime: nightMantraTime == null ? this.nightMantraTime : nightMantraTime.$1,
         studyReminderTime: studyReminderTime == null ? this.studyReminderTime : studyReminderTime.$1,
         maxPerDay: maxPerDay ?? this.maxPerDay,
       );
@@ -238,6 +249,7 @@ class _NotificationPrefsScreenState extends ConsumerState<NotificationPrefsScree
                     ),
                   header(l.scheduledPushes),
                   timeTile(key: const Key('mantra-time'), title: l.dailyMantraTime, value: p.dailyMantraTime, onChanged: (v) => _set(p.copyWith(dailyMantraTime: (v,)))),
+                  timeTile(key: const Key('night-mantra-time'), title: l.nightMantraTime, value: p.nightMantraTime, onChanged: (v) => _set(p.copyWith(nightMantraTime: (v,)))),
                   timeTile(title: l.studyReminderTime, value: p.studyReminderTime, onChanged: (v) => _set(p.copyWith(studyReminderTime: (v,)))),
                   header(l.maxPerDay(p.maxPerDay)),
                   Slider(

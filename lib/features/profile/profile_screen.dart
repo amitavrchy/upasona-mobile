@@ -108,7 +108,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   const SizedBox(height: 8),
                   DropdownButtonFormField<String>(
                     initialValue: regions.any((r) => r.id == _regionId) ? _regionId : null,
-                    decoration: InputDecoration(labelText: l10n.region),
+                    decoration: InputDecoration(labelText: l10n.region, helperText: l10n.divisionHelp, helperMaxLines: 2),
                     items: [for (final r in regions) DropdownMenuItem(value: r.id, child: Text(r.name.pick(lang)))],
                     onChanged: _busy ? null : (v) => setState(() => _regionId = v),
                   ),

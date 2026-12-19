@@ -5,13 +5,16 @@ Map<String, dynamic> _m(Object? v) => (v as Map).cast<String, dynamic>();
 int _i(Object? v) => (v as num?)?.toInt() ?? 0;
 
 class Course {
-  const Course({required this.id, required this.slug, required this.title, this.description, this.level = 1, this.lessons = 0});
+  const Course({required this.id, required this.slug, required this.title, this.description, this.level = 1, this.lessons = 0, this.subject = 'sanskrit'});
   final String id, slug;
+
+  /// 'sanskrit' or 'hindi'.
+  final String subject;
   final LocalizedText title;
   final LocalizedText? description;
   final int level, lessons;
   factory Course.fromJson(Map<String, dynamic> j) =>
-      Course(id: j['id'] as String, slug: j['slug'] as String, title: LocalizedText.fromJson(j['title']), description: _lt(j['description']), level: _i(j['level']), lessons: _i(j['lessons']));
+      Course(id: j['id'] as String, slug: j['slug'] as String, title: LocalizedText.fromJson(j['title']), description: _lt(j['description']), level: _i(j['level']), lessons: _i(j['lessons']), subject: j['subject'] as String? ?? 'sanskrit');
 }
 
 class LessonRef {

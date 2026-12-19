@@ -138,6 +138,29 @@ class PanditScreen extends ConsumerWidget {
               ),
             ]),
             if (p.bio != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(p.bio!.pick(lang), style: t.bodyLarge)),
+            if (p.serviceArea != null && p.serviceArea!.trim().isNotEmpty)
+              ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.place_outlined), title: Text(l.panditServiceArea), subtitle: Text(p.serviceArea!)),
+            if (p.requirements != null)
+              Card(
+                margin: const EdgeInsets.only(top: 8),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [const Icon(Icons.checklist, size: 20), const SizedBox(width: 8), Text(l.panditRequirements, style: t.titleSmall)]),
+                    const SizedBox(height: 6),
+                    Text(p.requirements!.pick(lang), style: t.bodyMedium?.copyWith(height: 1.45)),
+                  ]),
+                ),
+              ),
+            if (p.unavailableDates.any((d) => d.compareTo(DateFormat('yyyy-MM-dd').format(DateTime.now())) >= 0)) ...[
+              const SizedBox(height: 12),
+              Text(l.panditAwayDates, style: t.titleSmall),
+              const SizedBox(height: 6),
+              Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final d in p.unavailableDates.where((d) => d.compareTo(DateFormat('yyyy-MM-dd').format(DateTime.now())) >= 0).take(20))
+                  Chip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.event_busy, size: 16), label: Text(DateFormat.MMMEd(lang).format(DateTime.parse(d)))),
+              ]),
+            ],
             const SizedBox(height: 16),
             Text(l.panditsServices, style: t.titleMedium),
             for (final s in p.services)
@@ -230,7 +253,7 @@ class _BookPanditScreenState extends ConsumerState<BookPanditScreen> {
     }
     final service = p.services.where((s) => s.key == _service).firstOrNull ?? p.services.firstOrNull;
     _service ??= service?.key;
-    final slots = service == null ? const <String>[] : freeSlots(avail.value!, DateFormat('yyyy-MM-dd').format(_date), service.minutes);
+    final slots = service == null ? const <String>[] : freeSlots(avail.value!, DateFormat('yyyy-MM-dd').format(_date), service.minutes, away: p?.unavailableDates ?? const []);
     if (_time != null && !slots.contains(_time)) _time = null;
     return Scaffold(
       appBar: AppBar(title: Text(l.panditsBook)),
@@ -255,7 +278,7 @@ class _BookPanditScreenState extends ConsumerState<BookPanditScreen> {
         Text(l.panditsTime, style: Theme.of(context).textTheme.titleSmall),
         const SizedBox(height: 4),
         if (slots.isEmpty)
-          Text(l.panditsNoSlots)
+          Text((p?.unavailableDates ?? const []).contains(DateFormat('yyyy-MM-dd').format(_date)) ? l.panditAwayOnDate : l.panditsNoSlots)
         else
           Wrap(spacing: 6, runSpacing: 6, children: [for (final s in slots) ChoiceChip(label: Text(s), selected: _time == s, onSelected: (_) => setState(() => _time = s))]),
         const SizedBox(height: 12),

@@ -3223,4 +3223,293 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get toneDownloadFailed =>
       'धुन डाउनलोड नहीं हो सकी। कनेक्शन देखकर फिर कोशिश करें।';
+
+  @override
+  String get catNightMantra => 'शयन मंत्र (रात)';
+
+  @override
+  String get catSadhay => 'स्वाध्याय सूचना';
+
+  @override
+  String get catOnusthan => 'अनुष्ठान और निमंत्रण';
+
+  @override
+  String get nightMantraTime => 'शयन मंत्र का समय';
+
+  @override
+  String get nightMantra => 'शयन मंत्र';
+
+  @override
+  String get morningMantra => 'प्रातः मंत्र';
+
+  @override
+  String get mantraMeaning => 'अर्थ';
+
+  @override
+  String get trackerTitle => 'दैनिक आचरण';
+
+  @override
+  String get trackerSubtitle =>
+      'हर दिन की साधना पर निशान लगाएँ, महीने की प्रगति देखें';
+
+  @override
+  String trackerTodayProgress(int done, int total) {
+    return 'आज $done/$total पूर्ण';
+  }
+
+  @override
+  String trackerMonthPercent(int percent) {
+    return 'इस महीने $percent%';
+  }
+
+  @override
+  String trackerStreak(int n) {
+    return '$n दिन की लय';
+  }
+
+  @override
+  String trackerFullDays(int n) {
+    return '$n पूर्ण दिन';
+  }
+
+  @override
+  String trackerLongest(int n) {
+    return 'सर्वश्रेष्ठ लय $n दिन';
+  }
+
+  @override
+  String get trackerFillToday => 'आज की सूची भरें';
+
+  @override
+  String get trackerSignIn =>
+      'अपने दैनिक आचरण का हिसाब रखने के लिए साइन इन करें';
+
+  @override
+  String get trackerMonth => 'महीने का हिसाब';
+
+  @override
+  String get trackerToday => 'आज की सूची';
+
+  @override
+  String get trackerEmpty => 'अभी कोई विषय नहीं जोड़ा गया';
+
+  @override
+  String get trackerAllDone => 'बहुत अच्छा — आज सब पूर्ण';
+
+  @override
+  String get trackerLast7 => 'पिछले 7 दिन';
+
+  @override
+  String get trackerByPractice => 'विषयवार';
+
+  @override
+  String trackerDaysOf(int n, int total) {
+    return '$n/$total दिन';
+  }
+
+  @override
+  String get trackerMorning => 'प्रातः';
+
+  @override
+  String get trackerDay => 'दिन';
+
+  @override
+  String get trackerEvening => 'संध्या और रात';
+
+  @override
+  String get trackerAnyTime => 'किसी भी समय';
+
+  @override
+  String get trackerPastOnly => 'केवल आज और पिछले दो महीने भरे जा सकते हैं';
+
+  @override
+  String get premiumTitle => 'प्रीमियम';
+
+  @override
+  String get premiumHeadline => 'साधना का पूर्ण साथी';
+
+  @override
+  String get premiumActive => 'आपका प्रीमियम सक्रिय है';
+
+  @override
+  String premiumActiveUntil(String date) {
+    return 'बकाया रहने पर भी $date तक चालू रहेगा';
+  }
+
+  @override
+  String get premiumOff => 'प्रीमियम बंद है';
+
+  @override
+  String get premiumReasonOverdue =>
+      'बकाया होने से प्रीमियम रुका है। चंदा देते ही फिर चालू होगा।';
+
+  @override
+  String get premiumReasonNotMember =>
+      'सदस्य बनकर मासिक चंदा देने पर प्रीमियम मिलेगा।';
+
+  @override
+  String get premiumReasonInactive => 'आपकी सदस्यता अभी सक्रिय नहीं है।';
+
+  @override
+  String get premiumFree => 'आपकी सदस्यता में प्रीमियम शामिल है';
+
+  @override
+  String get premiumStaff => 'कर्मचारी के रूप में आपके लिए सब खुला है';
+
+  @override
+  String get premiumBenefits => 'प्रीमियम में क्या मिलेगा';
+
+  @override
+  String get premiumPackages => 'पैकेज चुनें';
+
+  @override
+  String premiumMonths(int n) {
+    return '$n महीने';
+  }
+
+  @override
+  String get premiumHowTo =>
+      'bKash, Nagad, Rocket या बैंक से पैसे भेजकर ट्रांज़ैक्शन आईडी दें। एडमिन के सत्यापन के बाद प्रीमियम चालू होगा।';
+
+  @override
+  String get premiumBecomeMember => 'सदस्य बनें';
+
+  @override
+  String get premiumPay => 'चंदा देकर चालू करें';
+
+  @override
+  String get premiumPayMore => 'अग्रिम चंदा दें';
+
+  @override
+  String get premiumLockedTitle => 'यह प्रीमियम सुविधा है';
+
+  @override
+  String get premiumLockedBody =>
+      'यह उन सदस्यों के लिए है जिनका मासिक चंदा जमा है। चंदा देकर सभी प्रीमियम सुविधाएँ खोलें।';
+
+  @override
+  String get premiumLockedSignIn =>
+      'प्रीमियम सुविधाएँ खोलने के लिए साइन इन करें';
+
+  @override
+  String get premiumSee => 'प्रीमियम देखें';
+
+  @override
+  String premiumGrace(int days) {
+    return 'देय तिथि के बाद $days दिन तक प्रीमियम चालू रहता है।';
+  }
+
+  @override
+  String premiumDaysLeft(int n) {
+    return 'प्रीमियम के $n दिन बचे — चंदा दें';
+  }
+
+  @override
+  String get premiumBadge => 'प्रीमियम';
+
+  @override
+  String get eventsKindSadhay => 'स्वाध्याय';
+
+  @override
+  String get eventsKindOnusthan => 'अनुष्ठान';
+
+  @override
+  String get eventsWeekly => 'हर सप्ताह';
+
+  @override
+  String get eventsTimeline => 'कार्यक्रम सूची';
+
+  @override
+  String get eventsUpdates => 'ताज़ा समाचार';
+
+  @override
+  String get eventsInvited => 'आप आमंत्रित हैं';
+
+  @override
+  String get eventsAccept => 'आऊँगा';
+
+  @override
+  String get eventsDecline => 'नहीं आ पाऊँगा';
+
+  @override
+  String get eventsDeclined => 'आपने बताया कि आप नहीं आ पाएँगे';
+
+  @override
+  String get eventsAccepted => 'आप आ रहे हैं';
+
+  @override
+  String get eventsContribution => 'अंशदान';
+
+  @override
+  String eventsContributionDue(String amount) {
+    return 'आपका अंशदान $amount';
+  }
+
+  @override
+  String get eventsContributionPay => 'अंशदान दें';
+
+  @override
+  String get eventsContributionSubmitted => 'आपके भुगतान की जाँच हो रही है';
+
+  @override
+  String get eventsContributionConfirmed => 'अंशदान प्राप्त — धन्यवाद';
+
+  @override
+  String eventsContributionRejected(String reason) {
+    return 'भुगतान स्वीकार नहीं हुआ: $reason। कृपया फिर भेजें।';
+  }
+
+  @override
+  String get eventsContributionWaived => 'आपका अंशदान माफ़ किया गया';
+
+  @override
+  String get eventsStartsIn => 'शुरू होने में';
+
+  @override
+  String get eventsNowOn => 'अभी चल रहा है';
+
+  @override
+  String get countdownDays => 'दिन';
+
+  @override
+  String get countdownHours => 'घंटे';
+
+  @override
+  String get countdownMinutes => 'मिनट';
+
+  @override
+  String get homeInvites => 'आपके निमंत्रण';
+
+  @override
+  String get homeUpcoming => 'आगामी कार्यक्रम';
+
+  @override
+  String get homeQuickAccess => 'त्वरित पहुँच';
+
+  @override
+  String get homeSeeAll => 'सब देखें';
+
+  @override
+  String get featHindi => 'हिन्दी सीखें';
+
+  @override
+  String get featSadhayClass => 'स्वाध्याय कक्षा';
+
+  @override
+  String get sadhayClassSubtitle => 'साप्ताहिक स्वाध्याय कक्षा की रिकॉर्डिंग';
+
+  @override
+  String get panditServiceArea => 'सेवा क्षेत्र';
+
+  @override
+  String get panditRequirements => 'क्या तैयार रखें';
+
+  @override
+  String get panditAwayDates => 'इन दिनों उपलब्ध नहीं';
+
+  @override
+  String get panditAwayOnDate => 'पुरोहित इस दिन उपलब्ध नहीं हैं';
+
+  @override
+  String get divisionHelp => 'आपके विभाग के स्वाध्याय की सूचना मिलेगी';
 }

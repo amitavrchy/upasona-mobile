@@ -1793,5 +1793,181 @@
   "toneHelp": "প্রতিষ্ঠানের দেওয়া সুর ফোনে নামিয়ে রাখা হয়",
   "tonePreview": "শুনুন",
   "toneUnsupported": "এই ফোনে এই সুর বাজানো যাবে না (Android 10 বা নতুন লাগে; iPhone-এ WAV লাগে)। অন্য সুর বেছে নিন।",
-  "toneDownloadFailed": "সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।"
+  "toneDownloadFailed": "সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।",
+  "catNightMantra": "শয়ন মন্ত্র (রাতে)",
+  "catSadhay": "সাধ্যায়ের খবর",
+  "catOnusthan": "অনুষ্ঠান ও আমন্ত্রণ",
+  "nightMantraTime": "শয়ন মন্ত্রের সময়",
+  "nightMantra": "শয়ন মন্ত্র",
+  "morningMantra": "প্রভাতী মন্ত্র",
+  "mantraMeaning": "অর্থ",
+  "trackerTitle": "দৈনিক জীবনাচরণ",
+  "trackerSubtitle": "প্রতিদিনের সাধনা টিক দিন, মাস শেষে নিজের অগ্রগতি দেখুন",
+  "trackerTodayProgress": "আজ {done}/{total} সম্পন্ন",
+  "@trackerTodayProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerMonthPercent": "এ মাসে {percent}%",
+  "@trackerMonthPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerStreak": "{n} দিনের ধারা",
+  "@trackerStreak": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerFullDays": "{n} দিন পূর্ণ",
+  "@trackerFullDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerLongest": "সর্বোচ্চ ধারা {n} দিন",
+  "@trackerLongest": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerFillToday": "আজকের তালিকা পূরণ করুন",
+  "trackerSignIn": "নিজের দৈনিক জীবনাচরণের হিসাব রাখতে সাইন ইন করুন",
+  "trackerMonth": "মাসের হিসাব",
+  "trackerToday": "আজকের তালিকা",
+  "trackerEmpty": "এখনো কোনো বিষয় যোগ করা হয়নি",
+  "trackerAllDone": "সাধু! আজকের সব সম্পন্ন",
+  "trackerLast7": "গত ৭ দিন",
+  "trackerByPractice": "বিষয়ভিত্তিক",
+  "trackerDaysOf": "{n}/{total} দিন",
+  "@trackerDaysOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trackerMorning": "সকাল",
+  "trackerDay": "দিন",
+  "trackerEvening": "সন্ধ্যা ও রাত",
+  "trackerAnyTime": "যেকোনো সময়",
+  "trackerPastOnly": "শুধু আজ ও গত দুই মাস পূরণ করা যায়",
+  "premiumTitle": "প্রিমিয়াম",
+  "premiumHeadline": "সাধনার পূর্ণ সঙ্গী",
+  "premiumActive": "আপনার প্রিমিয়াম চালু আছে",
+  "premiumActiveUntil": "চাঁদা বাকি থাকলেও {date} পর্যন্ত চালু থাকবে",
+  "@premiumActiveUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumOff": "প্রিমিয়াম চালু নেই",
+  "premiumReasonOverdue": "চাঁদা বাকি থাকায় প্রিমিয়াম বন্ধ হয়েছে। চাঁদা দিলেই আবার চালু হবে।",
+  "premiumReasonNotMember": "সদস্য হয়ে মাসিক চাঁদা দিলে প্রিমিয়াম পাবেন।",
+  "premiumReasonInactive": "আপনার সদস্যপদ এখন সক্রিয় নয়।",
+  "premiumFree": "আপনার সদস্যপদে প্রিমিয়াম অন্তর্ভুক্ত",
+  "premiumStaff": "কর্মী হিসেবে আপনার জন্য সব খোলা",
+  "premiumBenefits": "প্রিমিয়ামে যা পাবেন",
+  "premiumPackages": "প্যাকেজ বেছে নিন",
+  "premiumMonths": "{n} মাস",
+  "@premiumMonths": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumHowTo": "বিকাশ, নগদ, রকেট বা ব্যাংকে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন। অ্যাডমিন যাচাই করলেই প্রিমিয়াম চালু হবে।",
+  "premiumBecomeMember": "সদস্য হোন",
+  "premiumPay": "চাঁদা দিয়ে চালু করুন",
+  "premiumPayMore": "অগ্রিম চাঁদা দিন",
+  "premiumLockedTitle": "এটি প্রিমিয়াম বিষয়",
+  "premiumLockedBody": "মাসিক চাঁদা পরিশোধিত সদস্যদের জন্য। চাঁদা দিয়ে সব প্রিমিয়াম বিষয় খুলুন।",
+  "premiumLockedSignIn": "প্রিমিয়াম বিষয় দেখতে সাইন ইন করুন",
+  "premiumSee": "প্রিমিয়াম দেখুন",
+  "premiumGrace": "চাঁদার তারিখের পর {days} দিন পর্যন্ত প্রিমিয়াম চালু থাকে।",
+  "@premiumGrace": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumDaysLeft": "প্রিমিয়াম আর {n} দিন — চাঁদা দিন",
+  "@premiumDaysLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumBadge": "প্রিমিয়াম",
+  "eventsKindSadhay": "সাধ্যায়",
+  "eventsKindOnusthan": "অনুষ্ঠান",
+  "eventsWeekly": "প্রতি সপ্তাহে",
+  "eventsTimeline": "সময়সূচি",
+  "eventsUpdates": "সর্বশেষ খবর",
+  "eventsInvited": "আপনি আমন্ত্রিত",
+  "eventsAccept": "যাব",
+  "eventsDecline": "যেতে পারছি না",
+  "eventsDeclined": "আপনি জানিয়েছেন যে যেতে পারছেন না",
+  "eventsAccepted": "আপনি যাচ্ছেন",
+  "eventsContribution": "অনুষ্ঠানের চাঁদা",
+  "eventsContributionDue": "আপনার চাঁদা {amount}",
+  "@eventsContributionDue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsContributionPay": "চাঁদা দিন",
+  "eventsContributionSubmitted": "আপনার পেমেন্ট যাচাই হচ্ছে",
+  "eventsContributionConfirmed": "চাঁদা গৃহীত হয়েছে, ধন্যবাদ",
+  "eventsContributionRejected": "পেমেন্ট গ্রহণ হয়নি: {reason}। আবার পাঠান।",
+  "@eventsContributionRejected": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "eventsContributionWaived": "আপনার চাঁদা মওকুফ করা হয়েছে",
+  "eventsStartsIn": "শুরু হতে বাকি",
+  "eventsNowOn": "এখন চলছে",
+  "countdownDays": "দিন",
+  "countdownHours": "ঘণ্টা",
+  "countdownMinutes": "মিনিট",
+  "homeInvites": "আপনার আমন্ত্রণ",
+  "homeUpcoming": "সামনের অনুষ্ঠান",
+  "homeQuickAccess": "দ্রুত যান",
+  "homeSeeAll": "সব দেখুন",
+  "featHindi": "হিন্দি শিক্ষা",
+  "featSadhayClass": "সাধ্যায় ক্লাস",
+  "sadhayClassSubtitle": "সাপ্তাহিক সাধ্যায় ক্লাসের রেকর্ডিং",
+  "panditServiceArea": "সেবা এলাকা",
+  "panditRequirements": "যা প্রস্তুত রাখতে হবে",
+  "panditAwayDates": "যেসব দিন পাওয়া যাবে না",
+  "panditAwayOnDate": "পুরোহিত এই দিনে উপলব্ধ নন",
+  "divisionHelp": "আপনার বিভাগের সাধ্যায়ের খবর পাবেন"
 }

@@ -44,6 +44,9 @@ class Pandit {
     this.ratingCount = 0,
     this.distanceM,
     this.reviews = const [],
+    this.serviceArea,
+    this.requirements,
+    this.unavailableDates = const [],
   });
   final String id, country, timezone;
   final LocalizedText name;
@@ -57,6 +60,11 @@ class Pandit {
   final int ratingCount;
   final num? distanceM;
   final List<({int rating, String? comment, String? name})> reviews;
+
+  /// Where the purohit travels to, what the family should arrange, and days away (yyyy-mm-dd).
+  final String? serviceArea;
+  final LocalizedText? requirements;
+  final List<String> unavailableDates;
 
   factory Pandit.fromJson(Map j) => Pandit(
         id: j['id'] as String,
@@ -74,6 +82,9 @@ class Pandit {
         ratingAvg: (j['ratingAvg'] as num?)?.toDouble() ?? 0,
         ratingCount: (j['ratingCount'] as num?)?.toInt() ?? 0,
         distanceM: j['distanceM'] as num?,
+        serviceArea: j['serviceArea'] as String?,
+        requirements: LocalizedText.maybe(j['requirements']),
+        unavailableDates: [for (final d in j['unavailableDates'] as List? ?? const []) '$d'],
         reviews: [
           for (final r in j['reviews'] as List? ?? const []) (rating: ((r as Map)['rating'] as num).toInt(), comment: r['comment'] as String?, name: r['name'] as String?),
         ],
@@ -136,8 +147,9 @@ int _hm(String s) => int.parse(s.substring(0, 2)) * 60 + int.parse(s.substring(3
 String _pad(int n) => n.toString().padLeft(2, '0');
 
 /// Bookable start times (HH:MM, pandit's zone) on [date]: inside weekly hours (none = 06:00-20:00), at least
-/// [lead] from now, and not overlapping busy intervals.
-List<String> freeSlots(Availability a, String date, int minutes, {DateTime? now, int step = 30, Duration lead = const Duration(hours: 2)}) {
+/// [lead] from now, and not overlapping busy intervals; none on the purohit's [away] days.
+List<String> freeSlots(Availability a, String date, int minutes, {DateTime? now, int step = 30, Duration lead = const Duration(hours: 2), Iterable<String> away = const []}) {
+  if (away.contains(date)) return const [];
   final d = DateTime.parse(date);
   final day = d.weekday % 7;
   final windows = a.weeklyHours.isEmpty ? [(day: day, start: '06:00', end: '20:00')] : a.weeklyHours.where((h) => h.day == day);

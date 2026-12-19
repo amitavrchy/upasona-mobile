@@ -5943,6 +5943,522 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'সুরটি নামানো গেল না। সংযোগ দেখে আবার চেষ্টা করুন।'**
   String get toneDownloadFailed;
+
+  /// No description provided for @catNightMantra.
+  ///
+  /// In bn, this message translates to:
+  /// **'শয়ন মন্ত্র (রাতে)'**
+  String get catNightMantra;
+
+  /// No description provided for @catSadhay.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধ্যায়ের খবর'**
+  String get catSadhay;
+
+  /// No description provided for @catOnusthan.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুষ্ঠান ও আমন্ত্রণ'**
+  String get catOnusthan;
+
+  /// No description provided for @nightMantraTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'শয়ন মন্ত্রের সময়'**
+  String get nightMantraTime;
+
+  /// No description provided for @nightMantra.
+  ///
+  /// In bn, this message translates to:
+  /// **'শয়ন মন্ত্র'**
+  String get nightMantra;
+
+  /// No description provided for @morningMantra.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রভাতী মন্ত্র'**
+  String get morningMantra;
+
+  /// No description provided for @mantraMeaning.
+  ///
+  /// In bn, this message translates to:
+  /// **'অর্থ'**
+  String get mantraMeaning;
+
+  /// No description provided for @trackerTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈনিক জীবনাচরণ'**
+  String get trackerTitle;
+
+  /// No description provided for @trackerSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতিদিনের সাধনা টিক দিন, মাস শেষে নিজের অগ্রগতি দেখুন'**
+  String get trackerSubtitle;
+
+  /// No description provided for @trackerTodayProgress.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজ {done}/{total} সম্পন্ন'**
+  String trackerTodayProgress(int done, int total);
+
+  /// No description provided for @trackerMonthPercent.
+  ///
+  /// In bn, this message translates to:
+  /// **'এ মাসে {percent}%'**
+  String trackerMonthPercent(int percent);
+
+  /// No description provided for @trackerStreak.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} দিনের ধারা'**
+  String trackerStreak(int n);
+
+  /// No description provided for @trackerFullDays.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} দিন পূর্ণ'**
+  String trackerFullDays(int n);
+
+  /// No description provided for @trackerLongest.
+  ///
+  /// In bn, this message translates to:
+  /// **'সর্বোচ্চ ধারা {n} দিন'**
+  String trackerLongest(int n);
+
+  /// No description provided for @trackerFillToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের তালিকা পূরণ করুন'**
+  String get trackerFillToday;
+
+  /// No description provided for @trackerSignIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'নিজের দৈনিক জীবনাচরণের হিসাব রাখতে সাইন ইন করুন'**
+  String get trackerSignIn;
+
+  /// No description provided for @trackerMonth.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাসের হিসাব'**
+  String get trackerMonth;
+
+  /// No description provided for @trackerToday.
+  ///
+  /// In bn, this message translates to:
+  /// **'আজকের তালিকা'**
+  String get trackerToday;
+
+  /// No description provided for @trackerEmpty.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখনো কোনো বিষয় যোগ করা হয়নি'**
+  String get trackerEmpty;
+
+  /// No description provided for @trackerAllDone.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধু! আজকের সব সম্পন্ন'**
+  String get trackerAllDone;
+
+  /// No description provided for @trackerLast7.
+  ///
+  /// In bn, this message translates to:
+  /// **'গত ৭ দিন'**
+  String get trackerLast7;
+
+  /// No description provided for @trackerByPractice.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিষয়ভিত্তিক'**
+  String get trackerByPractice;
+
+  /// No description provided for @trackerDaysOf.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n}/{total} দিন'**
+  String trackerDaysOf(int n, int total);
+
+  /// No description provided for @trackerMorning.
+  ///
+  /// In bn, this message translates to:
+  /// **'সকাল'**
+  String get trackerMorning;
+
+  /// No description provided for @trackerDay.
+  ///
+  /// In bn, this message translates to:
+  /// **'দিন'**
+  String get trackerDay;
+
+  /// No description provided for @trackerEvening.
+  ///
+  /// In bn, this message translates to:
+  /// **'সন্ধ্যা ও রাত'**
+  String get trackerEvening;
+
+  /// No description provided for @trackerAnyTime.
+  ///
+  /// In bn, this message translates to:
+  /// **'যেকোনো সময়'**
+  String get trackerAnyTime;
+
+  /// No description provided for @trackerPastOnly.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুধু আজ ও গত দুই মাস পূরণ করা যায়'**
+  String get trackerPastOnly;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়াম'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumHeadline.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধনার পূর্ণ সঙ্গী'**
+  String get premiumHeadline;
+
+  /// No description provided for @premiumActive.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার প্রিমিয়াম চালু আছে'**
+  String get premiumActive;
+
+  /// No description provided for @premiumActiveUntil.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা বাকি থাকলেও {date} পর্যন্ত চালু থাকবে'**
+  String premiumActiveUntil(String date);
+
+  /// No description provided for @premiumOff.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়াম চালু নেই'**
+  String get premiumOff;
+
+  /// No description provided for @premiumReasonOverdue.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা বাকি থাকায় প্রিমিয়াম বন্ধ হয়েছে। চাঁদা দিলেই আবার চালু হবে।'**
+  String get premiumReasonOverdue;
+
+  /// No description provided for @premiumReasonNotMember.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য হয়ে মাসিক চাঁদা দিলে প্রিমিয়াম পাবেন।'**
+  String get premiumReasonNotMember;
+
+  /// No description provided for @premiumReasonInactive.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সদস্যপদ এখন সক্রিয় নয়।'**
+  String get premiumReasonInactive;
+
+  /// No description provided for @premiumFree.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার সদস্যপদে প্রিমিয়াম অন্তর্ভুক্ত'**
+  String get premiumFree;
+
+  /// No description provided for @premiumStaff.
+  ///
+  /// In bn, this message translates to:
+  /// **'কর্মী হিসেবে আপনার জন্য সব খোলা'**
+  String get premiumStaff;
+
+  /// No description provided for @premiumBenefits.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়ামে যা পাবেন'**
+  String get premiumBenefits;
+
+  /// No description provided for @premiumPackages.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্যাকেজ বেছে নিন'**
+  String get premiumPackages;
+
+  /// No description provided for @premiumMonths.
+  ///
+  /// In bn, this message translates to:
+  /// **'{n} মাস'**
+  String premiumMonths(int n);
+
+  /// No description provided for @premiumHowTo.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিকাশ, নগদ, রকেট বা ব্যাংকে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন। অ্যাডমিন যাচাই করলেই প্রিমিয়াম চালু হবে।'**
+  String get premiumHowTo;
+
+  /// No description provided for @premiumBecomeMember.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য হোন'**
+  String get premiumBecomeMember;
+
+  /// No description provided for @premiumPay.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা দিয়ে চালু করুন'**
+  String get premiumPay;
+
+  /// No description provided for @premiumPayMore.
+  ///
+  /// In bn, this message translates to:
+  /// **'অগ্রিম চাঁদা দিন'**
+  String get premiumPayMore;
+
+  /// No description provided for @premiumLockedTitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'এটি প্রিমিয়াম বিষয়'**
+  String get premiumLockedTitle;
+
+  /// No description provided for @premiumLockedBody.
+  ///
+  /// In bn, this message translates to:
+  /// **'মাসিক চাঁদা পরিশোধিত সদস্যদের জন্য। চাঁদা দিয়ে সব প্রিমিয়াম বিষয় খুলুন।'**
+  String get premiumLockedBody;
+
+  /// No description provided for @premiumLockedSignIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়াম বিষয় দেখতে সাইন ইন করুন'**
+  String get premiumLockedSignIn;
+
+  /// No description provided for @premiumSee.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়াম দেখুন'**
+  String get premiumSee;
+
+  /// No description provided for @premiumGrace.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদার তারিখের পর {days} দিন পর্যন্ত প্রিমিয়াম চালু থাকে।'**
+  String premiumGrace(int days);
+
+  /// No description provided for @premiumDaysLeft.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়াম আর {n} দিন — চাঁদা দিন'**
+  String premiumDaysLeft(int n);
+
+  /// No description provided for @premiumBadge.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রিমিয়াম'**
+  String get premiumBadge;
+
+  /// No description provided for @eventsKindSadhay.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধ্যায়'**
+  String get eventsKindSadhay;
+
+  /// No description provided for @eventsKindOnusthan.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুষ্ঠান'**
+  String get eventsKindOnusthan;
+
+  /// No description provided for @eventsWeekly.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতি সপ্তাহে'**
+  String get eventsWeekly;
+
+  /// No description provided for @eventsTimeline.
+  ///
+  /// In bn, this message translates to:
+  /// **'সময়সূচি'**
+  String get eventsTimeline;
+
+  /// No description provided for @eventsUpdates.
+  ///
+  /// In bn, this message translates to:
+  /// **'সর্বশেষ খবর'**
+  String get eventsUpdates;
+
+  /// No description provided for @eventsInvited.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি আমন্ত্রিত'**
+  String get eventsInvited;
+
+  /// No description provided for @eventsAccept.
+  ///
+  /// In bn, this message translates to:
+  /// **'যাব'**
+  String get eventsAccept;
+
+  /// No description provided for @eventsDecline.
+  ///
+  /// In bn, this message translates to:
+  /// **'যেতে পারছি না'**
+  String get eventsDecline;
+
+  /// No description provided for @eventsDeclined.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি জানিয়েছেন যে যেতে পারছেন না'**
+  String get eventsDeclined;
+
+  /// No description provided for @eventsAccepted.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনি যাচ্ছেন'**
+  String get eventsAccepted;
+
+  /// No description provided for @eventsContribution.
+  ///
+  /// In bn, this message translates to:
+  /// **'অনুষ্ঠানের চাঁদা'**
+  String get eventsContribution;
+
+  /// No description provided for @eventsContributionDue.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার চাঁদা {amount}'**
+  String eventsContributionDue(String amount);
+
+  /// No description provided for @eventsContributionPay.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা দিন'**
+  String get eventsContributionPay;
+
+  /// No description provided for @eventsContributionSubmitted.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার পেমেন্ট যাচাই হচ্ছে'**
+  String get eventsContributionSubmitted;
+
+  /// No description provided for @eventsContributionConfirmed.
+  ///
+  /// In bn, this message translates to:
+  /// **'চাঁদা গৃহীত হয়েছে, ধন্যবাদ'**
+  String get eventsContributionConfirmed;
+
+  /// No description provided for @eventsContributionRejected.
+  ///
+  /// In bn, this message translates to:
+  /// **'পেমেন্ট গ্রহণ হয়নি: {reason}। আবার পাঠান।'**
+  String eventsContributionRejected(String reason);
+
+  /// No description provided for @eventsContributionWaived.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার চাঁদা মওকুফ করা হয়েছে'**
+  String get eventsContributionWaived;
+
+  /// No description provided for @eventsStartsIn.
+  ///
+  /// In bn, this message translates to:
+  /// **'শুরু হতে বাকি'**
+  String get eventsStartsIn;
+
+  /// No description provided for @eventsNowOn.
+  ///
+  /// In bn, this message translates to:
+  /// **'এখন চলছে'**
+  String get eventsNowOn;
+
+  /// No description provided for @countdownDays.
+  ///
+  /// In bn, this message translates to:
+  /// **'দিন'**
+  String get countdownDays;
+
+  /// No description provided for @countdownHours.
+  ///
+  /// In bn, this message translates to:
+  /// **'ঘণ্টা'**
+  String get countdownHours;
+
+  /// No description provided for @countdownMinutes.
+  ///
+  /// In bn, this message translates to:
+  /// **'মিনিট'**
+  String get countdownMinutes;
+
+  /// No description provided for @homeInvites.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার আমন্ত্রণ'**
+  String get homeInvites;
+
+  /// No description provided for @homeUpcoming.
+  ///
+  /// In bn, this message translates to:
+  /// **'সামনের অনুষ্ঠান'**
+  String get homeUpcoming;
+
+  /// No description provided for @homeQuickAccess.
+  ///
+  /// In bn, this message translates to:
+  /// **'দ্রুত যান'**
+  String get homeQuickAccess;
+
+  /// No description provided for @homeSeeAll.
+  ///
+  /// In bn, this message translates to:
+  /// **'সব দেখুন'**
+  String get homeSeeAll;
+
+  /// No description provided for @featHindi.
+  ///
+  /// In bn, this message translates to:
+  /// **'হিন্দি শিক্ষা'**
+  String get featHindi;
+
+  /// No description provided for @featSadhayClass.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাধ্যায় ক্লাস'**
+  String get featSadhayClass;
+
+  /// No description provided for @sadhayClassSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সাপ্তাহিক সাধ্যায় ক্লাসের রেকর্ডিং'**
+  String get sadhayClassSubtitle;
+
+  /// No description provided for @panditServiceArea.
+  ///
+  /// In bn, this message translates to:
+  /// **'সেবা এলাকা'**
+  String get panditServiceArea;
+
+  /// No description provided for @panditRequirements.
+  ///
+  /// In bn, this message translates to:
+  /// **'যা প্রস্তুত রাখতে হবে'**
+  String get panditRequirements;
+
+  /// No description provided for @panditAwayDates.
+  ///
+  /// In bn, this message translates to:
+  /// **'যেসব দিন পাওয়া যাবে না'**
+  String get panditAwayDates;
+
+  /// No description provided for @panditAwayOnDate.
+  ///
+  /// In bn, this message translates to:
+  /// **'পুরোহিত এই দিনে উপলব্ধ নন'**
+  String get panditAwayOnDate;
+
+  /// No description provided for @divisionHelp.
+  ///
+  /// In bn, this message translates to:
+  /// **'আপনার বিভাগের সাধ্যায়ের খবর পাবেন'**
+  String get divisionHelp;
 }
 
 class _AppLocalizationsDelegate

@@ -13,9 +13,10 @@ import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import '../community/common.dart';
 
-const videoCategories = ['discourse', 'guided_practice', 'pranayam', 'yoga', 'scripture', 'sanskrit', 'bhajan', 'festival', 'kids', 'other'];
+const videoCategories = ['sadhay_class', 'discourse', 'guided_practice', 'pranayam', 'yoga', 'scripture', 'sanskrit', 'bhajan', 'festival', 'kids', 'other'];
 
 String videoCategoryLabel(AppLocalizations l, String c) => switch (c) {
+      'sadhay_class' => l.featSadhayClass,
       'discourse' => l.videosCatDiscourse,
       'guided_practice' => l.videosCatGuidedPractice,
       'pranayam' => l.videosCatPranayam,
@@ -153,13 +154,16 @@ class _VideoTile extends StatelessWidget {
 }
 
 class VideosScreen extends ConsumerStatefulWidget {
-  const VideosScreen({super.key});
+  const VideosScreen({super.key, this.category = ''});
+
+  /// Category to open on (e.g. "sadhay_class" for the class recordings).
+  final String category;
   @override
   ConsumerState<VideosScreen> createState() => _VideosScreenState();
 }
 
 class _VideosScreenState extends ConsumerState<VideosScreen> {
-  VideoQuery _f = (category: '', q: '');
+  late VideoQuery _f = (category: widget.category, q: '');
   final _q = TextEditingController();
 
   @override
@@ -175,7 +179,7 @@ class _VideosScreenState extends ConsumerState<VideosScreen> {
     final res = ref.watch(videosProvider(_f));
     final signedIn = ref.watch(authProvider) is SignedIn;
     return Scaffold(
-      appBar: AppBar(title: Text(l.videosTitle), actions: [
+      appBar: AppBar(title: Text(widget.category == 'sadhay_class' ? l.featSadhayClass : l.videosTitle), actions: [
         if (signedIn) IconButton(tooltip: l.favorites, icon: const Icon(Icons.favorite_border), onPressed: () => context.push('/videos/favorites')),
       ]),
       body: RefreshIndicator(
