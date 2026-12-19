@@ -6,6 +6,7 @@ import '../../app/app.dart';
 import '../../app/shell.dart';
 import '../../core/tenant/tenant.dart';
 import '../../core/theme/app_theme.dart';
+import '../premium/premium.dart';
 import 'feature_catalog.dart';
 
 typedef HubSection = ({String? title, List<FeatureEntry> entries});
@@ -56,12 +57,14 @@ class HubScreen extends ConsumerWidget {
   }
 }
 
-class FeatureTile extends StatelessWidget {
+/// A feature tile; premium-only features the caller can't open yet carry a gold premium mark.
+class FeatureTile extends ConsumerWidget {
   const FeatureTile({super.key, required this.entry});
   final FeatureEntry entry;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locked = ref.watch(premiumProvider.select((p) => p.value?.locks(entry.feature) ?? false));
     final scheme = Theme.of(context).colorScheme;
     final label = entry.label(context.l10n);
     final enabled = entry.route != null;
@@ -81,16 +84,20 @@ class FeatureTile extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 12, 12, 10),
           child: Column(crossAxisAlignment: .start, mainAxisAlignment: .spaceBetween, children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(colors: [scheme.primary.withValues(alpha: 0.22), scheme.tertiary.withValues(alpha: 0.10)]),
-                border: Border.all(color: scheme.tertiary.withValues(alpha: 0.55)),
+            Row(crossAxisAlignment: .start, children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(colors: [scheme.primary.withValues(alpha: 0.22), scheme.tertiary.withValues(alpha: 0.10)]),
+                  border: Border.all(color: scheme.tertiary.withValues(alpha: 0.55)),
+                ),
+                child: Icon(entry.icon, color: enabled ? scheme.primary : scheme.outline, size: 22),
               ),
-              child: Icon(entry.icon, color: enabled ? scheme.primary : scheme.outline, size: 22),
-            ),
+              const Spacer(),
+              if (locked) const PremiumBadge(compact: true),
+            ]),
             Flexible(child: Text(label, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis)),
           ]),
         ),
