@@ -17,6 +17,12 @@ android {
     compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
+    // Lint crashes analysing firebase_core sources (NoSuchMethodError in JavaDocParser) during
+    // release builds; flutter analyze and the CI security gates cover the Dart code.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
