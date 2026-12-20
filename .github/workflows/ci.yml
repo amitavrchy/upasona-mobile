@@ -7,6 +7,10 @@ on:
 
 env:
   FLUTTER_VERSION: "3.50.1"
+  PROD_DEFINES: >-
+    --dart-define=API_BASE_URL=https://d266win9ttgdfx.cloudfront.net
+    --dart-define=WEB_BASE_URL=https://main.d38gdtdq346tsi.amplifyapp.com
+    --dart-define=FLAVOR=prod
 
 jobs:
   check:
@@ -77,18 +81,27 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      # Debug build: checks the Kotlin widget, manifest, resources and plugins compile.
-      # Release builds need the signing key (docs/BUILD.md) and are made outside CI.
-      - run: flutter build apk --debug
+      # Production release APKs (prod API/web URLs). android/app/build.gradle.kts signs release
+      # with the debug key until a Play upload key is configured (docs/BUILD.md): fine for sideloading.
+      - name: Build app release APK (prod)
+        run: |
+          flutter build apk --release $PROD_DEFINES
+          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/upasona-release.apk
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: app-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
-      # The organisation app (built after the upload: it writes the same APK path).
-      - run: flutter build apk --debug -t lib/main_tenant.dart
+          name: app-release-apk
+          path: build/app/outputs/flutter-apk/upasona-release.apk
+      - name: Build organisation app release APK (prod)
+        run: |
+          flutter build apk --release -t lib/main_tenant.dart $PROD_DEFINES
+          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/upasona-tenant-release.apk
         env:
           UPASONA_APP_ID: com.softvence.org_management_app.org
           UPASONA_APP_NAME: Upasona Org
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-tenant-release-apk
+          path: build/app/outputs/flutter-apk/upasona-tenant-release.apk
 
   # macOS minutes cost more: build iOS only on main and on demand.
   ios:
