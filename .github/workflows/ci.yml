@@ -22,8 +22,42 @@ jobs:
       - run: flutter analyze
       - run: flutter test
 
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            git -v --redact --no-banner --exit-code 1 /repo
+
+  loader-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash scripts/loader-guard.sh
+
+  sast:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep:latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: semgrep scan --config p/ci --config p/security-audit --config p/secrets --error --metrics=off --exclude test
+
+  dependency-review:
+    if: github.event_name == 'pull_request' && vars.ENABLE_DEPENDENCY_REVIEW == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+
   android:
-    needs: check
+    needs: [check, secrets, loader-guard, sast]
     runs-on: ubuntu-latest
     steps:
       # The NDK, CMake and Gradle caches outgrow the runner's free disk; drop preinstalled
@@ -59,7 +93,7 @@ jobs:
   # macOS minutes cost more: build iOS only on main and on demand.
   ios:
     if: github.event_name != 'pull_request'
-    needs: check
+    needs: [check, secrets, loader-guard, sast]
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
