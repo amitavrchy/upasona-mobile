@@ -31,6 +31,7 @@ abstract final class FeatureCatalog {
     FeatureEntry(Icons.local_library, (l) => l.featLibrary, route: '/library'),
     FeatureEntry(Icons.quiz, (l) => l.featQuiz, route: '/quiz'),
     FeatureEntry(Icons.child_care, (l) => l.featKids, route: '/kids'),
+    FeatureEntry(Icons.question_answer_outlined, (l) => l.chatTitle, route: '/chat'),
   ];
   static final listen = [
     FeatureEntry(Icons.music_note, (l) => l.featBhajan, route: '/bhajan'),
@@ -45,9 +46,13 @@ abstract final class FeatureCatalog {
   static final community = [
     FeatureEntry(Icons.temple_hindu, (l) => l.featTemples, route: '/temples'),
     FeatureEntry(Icons.person_outline, (l) => l.featPandits, route: '/pandits'),
+  ];
+
+  /// Taking part in the organisation (the Songothon tab).
+  static final sangathan = [
+    FeatureEntry(Icons.card_membership, (l) => l.featMembership, route: '/membership'),
     FeatureEntry(Icons.event, (l) => l.featEvents, route: '/events'),
     FeatureEntry(Icons.volunteer_activism, (l) => l.featDonations, route: '/donate'),
-    FeatureEntry(Icons.card_membership, (l) => l.featMembership, route: '/membership'),
     FeatureEntry(Icons.forum, (l) => l.featForum, route: '/forum'),
   ];
 }

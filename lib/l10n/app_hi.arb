@@ -1059,5 +1059,20 @@
   "panditRequirements": "क्या तैयार रखें",
   "panditAwayDates": "इन दिनों उपलब्ध नहीं",
   "panditAwayOnDate": "पुरोहित इस दिन उपलब्ध नहीं हैं",
-  "divisionHelp": "आपके विभाग के स्वाध्याय की सूचना मिलेगी"
+  "divisionHelp": "आपके विभाग के स्वाध्याय की सूचना मिलेगी",
+  "navSangathan": "संगठन",
+  "sangathanSubtitle": "सदस्यता, शुल्क, कार्यक्रम और सेवा एक जगह",
+  "sangathanManage": "संगठन प्रबंधन",
+  "sangathanMine": "मेरी सदस्यता",
+  "sangathanJoin": "सदस्य बनें",
+  "sangathanJoinHint": "संगठन के कार्य से जुड़ने के लिए सदस्यता का आवेदन करें।",
+  "sangathanOpenMembership": "सदस्यता देखें",
+  "sangathanUpcoming": "आगामी कार्यक्रम",
+  "sangathanCommittee": "पदाधिकारी",
+  "sangathanReadFull": "विस्तार से पढ़ें",
+  "sangathanWebsite": "वेबसाइट",
+  "homePrinciples": "हमारे सिद्धांत, लक्ष्य और उद्देश्य",
+  "homePrinciplesHint": "जानने के लिए यहाँ देखें",
+  "homeVedavani": "दैनिक वेदवाणी",
+  "homeReadScripture": "शास्त्र पढ़ें"
 }

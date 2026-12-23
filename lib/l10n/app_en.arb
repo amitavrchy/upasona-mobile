@@ -1059,5 +1059,20 @@
   "panditRequirements": "What to arrange",
   "panditAwayDates": "Not available on",
   "panditAwayOnDate": "The purohit isn't available on this day",
-  "divisionHelp": "You'll get reminders for the sadhay in your division"
+  "divisionHelp": "You'll get reminders for the sadhay in your division",
+  "navSangathan": "Songothon",
+  "sangathanSubtitle": "Membership, dues, events and seva in one place",
+  "sangathanManage": "Songothon management",
+  "sangathanMine": "My membership",
+  "sangathanJoin": "Become a member",
+  "sangathanJoinHint": "Apply for membership to take part in the work.",
+  "sangathanOpenMembership": "View membership",
+  "sangathanUpcoming": "Upcoming events",
+  "sangathanCommittee": "Office bearers",
+  "sangathanReadFull": "Read in full",
+  "sangathanWebsite": "Website",
+  "homePrinciples": "Our principles, goals and aims",
+  "homePrinciplesHint": "Read about them here",
+  "homeVedavani": "Daily Vedavani",
+  "homeReadScripture": "Read scripture"
 }

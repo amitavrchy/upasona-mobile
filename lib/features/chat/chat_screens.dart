@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/app.dart';
-import '../../app/shell.dart';
 import '../../core/settings/settings.dart';
 import '../../core/widgets/vedic.dart';
 import '../../core/widgets/error_text.dart';
@@ -64,10 +63,7 @@ void openCitation(BuildContext context, Citation c) {
 
 /// Scripture Q&A: streamed answers grounded in approved sources, with citations and feedback.
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key, this.inTab = false});
-
-  /// Shown as a tab of the main navigation (inbox and profile in the app bar, no back button).
-  final bool inTab;
+  const ChatScreen({super.key});
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
 }
@@ -98,7 +94,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final l = context.l10n;
     if (ref.watch(authProvider) is! SignedIn) {
       return Scaffold(
-        appBar: AppBar(title: Text(l.chatTitle), actions: [if (widget.inTab) const ShellActions()]),
+        appBar: AppBar(title: Text(l.chatTitle)),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -121,7 +117,6 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       appBar: AppBar(title: Text(l.chatTitle), actions: [
         IconButton(tooltip: l.chatConversations, icon: const Icon(Icons.history), onPressed: () => context.push('/chat/history')),
         IconButton(tooltip: l.chatNew, icon: const Icon(Icons.add_comment_outlined), onPressed: s.turns.isEmpty ? null : ctl.reset),
-        if (widget.inTab) const ShellActions(),
       ]),
       body: Column(children: [
         Expanded(
