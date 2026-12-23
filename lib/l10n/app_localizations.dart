@@ -6459,6 +6459,96 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আপনার বিভাগের সাধ্যায়ের খবর পাবেন'**
   String get divisionHelp;
+
+  /// No description provided for @navSangathan.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংগঠন'**
+  String get navSangathan;
+
+  /// No description provided for @sangathanSubtitle.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদ, চাঁদা, অনুষ্ঠান ও সেবা এক জায়গায়'**
+  String get sangathanSubtitle;
+
+  /// No description provided for @sangathanManage.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংগঠন ব্যবস্থাপনা'**
+  String get sangathanManage;
+
+  /// No description provided for @sangathanMine.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমার সদস্যপদ'**
+  String get sangathanMine;
+
+  /// No description provided for @sangathanJoin.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্য হোন'**
+  String get sangathanJoin;
+
+  /// No description provided for @sangathanJoinHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'সংগঠনের কাজে যুক্ত হতে সদস্যপদের আবেদন করুন।'**
+  String get sangathanJoinHint;
+
+  /// No description provided for @sangathanOpenMembership.
+  ///
+  /// In bn, this message translates to:
+  /// **'সদস্যপদ দেখুন'**
+  String get sangathanOpenMembership;
+
+  /// No description provided for @sangathanUpcoming.
+  ///
+  /// In bn, this message translates to:
+  /// **'আসন্ন অনুষ্ঠান'**
+  String get sangathanUpcoming;
+
+  /// No description provided for @sangathanCommittee.
+  ///
+  /// In bn, this message translates to:
+  /// **'দায়িত্বপ্রাপ্ত সদস্য'**
+  String get sangathanCommittee;
+
+  /// No description provided for @sangathanReadFull.
+  ///
+  /// In bn, this message translates to:
+  /// **'বিস্তারিত পড়ুন'**
+  String get sangathanReadFull;
+
+  /// No description provided for @sangathanWebsite.
+  ///
+  /// In bn, this message translates to:
+  /// **'ওয়েবসাইট'**
+  String get sangathanWebsite;
+
+  /// No description provided for @homePrinciples.
+  ///
+  /// In bn, this message translates to:
+  /// **'আমাদের মূলনীতি, লক্ষ্য ও উদ্দেশ্য'**
+  String get homePrinciples;
+
+  /// No description provided for @homePrinciplesHint.
+  ///
+  /// In bn, this message translates to:
+  /// **'সম্পর্কে জানতে এখানে দেখুন'**
+  String get homePrinciplesHint;
+
+  /// No description provided for @homeVedavani.
+  ///
+  /// In bn, this message translates to:
+  /// **'দৈনিক বেদবাণী'**
+  String get homeVedavani;
+
+  /// No description provided for @homeReadScripture.
+  ///
+  /// In bn, this message translates to:
+  /// **'শাস্ত্র পড়ুন'**
+  String get homeReadScripture;
 }
 
 class _AppLocalizationsDelegate

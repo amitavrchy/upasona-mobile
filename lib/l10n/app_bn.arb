@@ -1969,5 +1969,20 @@
   "panditRequirements": "যা প্রস্তুত রাখতে হবে",
   "panditAwayDates": "যেসব দিন পাওয়া যাবে না",
   "panditAwayOnDate": "পুরোহিত এই দিনে উপলব্ধ নন",
-  "divisionHelp": "আপনার বিভাগের সাধ্যায়ের খবর পাবেন"
+  "divisionHelp": "আপনার বিভাগের সাধ্যায়ের খবর পাবেন",
+  "navSangathan": "সংগঠন",
+  "sangathanSubtitle": "সদস্যপদ, চাঁদা, অনুষ্ঠান ও সেবা এক জায়গায়",
+  "sangathanManage": "সংগঠন ব্যবস্থাপনা",
+  "sangathanMine": "আমার সদস্যপদ",
+  "sangathanJoin": "সদস্য হোন",
+  "sangathanJoinHint": "সংগঠনের কাজে যুক্ত হতে সদস্যপদের আবেদন করুন।",
+  "sangathanOpenMembership": "সদস্যপদ দেখুন",
+  "sangathanUpcoming": "আসন্ন অনুষ্ঠান",
+  "sangathanCommittee": "দায়িত্বপ্রাপ্ত সদস্য",
+  "sangathanReadFull": "বিস্তারিত পড়ুন",
+  "sangathanWebsite": "ওয়েবসাইট",
+  "homePrinciples": "আমাদের মূলনীতি, লক্ষ্য ও উদ্দেশ্য",
+  "homePrinciplesHint": "সম্পর্কে জানতে এখানে দেখুন",
+  "homeVedavani": "দৈনিক বেদবাণী",
+  "homeReadScripture": "শাস্ত্র পড়ুন"
 }

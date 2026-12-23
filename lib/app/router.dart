@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/audio/player_widgets.dart';
 import '../core/settings/settings.dart';
+import '../core/site/site_settings.dart';
 import '../core/tenant/tenant.dart';
 import '../core/tenant/tenant_screens.dart';
 import '../features/ashtanga/ashtanga_screens.dart';
@@ -31,13 +32,13 @@ import '../features/hub/hub_screen.dart';
 import '../features/inbox/inbox.dart';
 import '../features/manage/messaging_screens.dart';
 import '../features/manage/payment_review.dart';
-import '../features/manage/staff_access.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/pranayam/pranayam_models.dart' show Level;
 import '../features/pranayam/pranayam_screens.dart';
 import '../features/premium/premium.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/sanskrit/sanskrit_screens.dart';
+import '../features/sangathan/sangathan_screen.dart';
 import '../features/scripture/scripture_screens.dart';
 import '../features/settings/notification_prefs.dart';
 import '../features/settings/settings_screen.dart';
@@ -56,6 +57,7 @@ abstract final class Routes {
   static const learn = '/learn';
   static const listen = '/listen';
   static const chat = '/chat';
+  static const sangathan = '/sangathan';
   static const more = '/more';
   static const onboarding = '/onboarding';
   static const signIn = '/sign-in';
@@ -125,13 +127,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             tab(Routes.practice, (c) => HubScreen(title: c.l10n.navPractice, sections: [(title: null, entries: FeatureCatalog.practice)])),
           ]),
-          StatefulShellBranch(routes: [tab(Routes.chat, (_) => const ChatScreen(inTab: true))]),
           StatefulShellBranch(routes: [
             tab(
               Routes.learn,
               (c) => HubScreen(title: c.l10n.navLearn, sections: [(title: null, entries: FeatureCatalog.learn), (title: c.l10n.navListen, entries: FeatureCatalog.listen)]),
             ),
           ]),
+          StatefulShellBranch(routes: [tab(Routes.sangathan, (_) => const SangathanScreen())]),
           StatefulShellBranch(routes: [tab(Routes.more, (c) => const _MoreScreen())]),
         ],
       ),
@@ -219,6 +221,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/favorites', builder: (_, _) => const NameFavoritesScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/shared/:token', builder: (_, s) => SharedNamesScreen(token: s.pathParameters['token']!)),
       GoRoute(parentNavigatorKey: _rootKey, path: '/names/:id', builder: (_, s) => NameScreen(id: s.pathParameters['id']!)),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.chat, builder: (_, _) => const ChatScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/chat/history', builder: (_, _) => const ChatHistoryScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan', builder: (_, _) => const BhajanScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: '/bhajan/album/:id', builder: (_, s) => AlbumScreen(id: s.pathParameters['id']!)),
@@ -257,20 +260,12 @@ class _MoreScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final tenant = ref.watch(tenantProvider);
-    final canMessage = ref.watch(canMessageProvider);
-    final canReview = ref.watch(canReviewPaymentsProvider);
     Widget link(IconData icon, String label, String route) =>
         ListTile(leading: Icon(icon), title: Text(label), trailing: const Icon(Icons.chevron_right), onTap: () => context.push(route));
     return HubScreen(
       title: l10n.navMore,
       sections: [(title: null, entries: FeatureCatalog.more), (title: l10n.sectionCommunity, entries: FeatureCatalog.community)],
       footer: [
-        if (canMessage || canReview) Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(l10n.sectionManage, style: Theme.of(context).textTheme.titleMedium)),
-        if (canReview) link(Icons.fact_check_outlined, l10n.reviewPayments, Routes.paymentReview),
-        if (canMessage) ...[
-          link(Icons.sms_outlined, l10n.messagePeople, Routes.messages),
-          link(Icons.history, l10n.messageLog, Routes.messageLog),
-        ],
         if (tenant != null) ...[
           Padding(padding: const EdgeInsets.fromLTRB(16, 24, 16, 8), child: Text(tenant.name, style: Theme.of(context).textTheme.titleMedium)),
           link(Icons.info_outline, l10n.aboutOrganisation, Routes.about),
@@ -279,6 +274,7 @@ class _MoreScreen extends ConsumerWidget {
         link(Icons.account_circle_outlined, l10n.profile, Routes.profile),
         link(Icons.notifications_none, l10n.inbox, Routes.inbox),
         link(Icons.settings_outlined, l10n.settings, Routes.settings),
+        const PoweredByLine(),
       ],
     );
   }

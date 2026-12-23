@@ -122,7 +122,7 @@ ThemeData buildTheme(Brightness brightness, {Color seed = seedColor}) {
       indicatorColor: scheme.primary.withValues(alpha: 0.18),
       iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant)),
       labelTextStyle: WidgetStateProperty.resolveWith(
-        (s) => text.labelMedium?.copyWith(color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : null),
+        (s) => text.labelMedium?.copyWith(letterSpacing: 0, color: s.contains(WidgetState.selected) ? scheme.primary : scheme.onSurfaceVariant, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : null),
       ),
     ),
     navigationRailTheme: NavigationRailThemeData(backgroundColor: scheme.surfaceContainerLow, indicatorColor: scheme.primary.withValues(alpha: 0.18), selectedIconTheme: IconThemeData(color: scheme.primary)),

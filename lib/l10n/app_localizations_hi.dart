@@ -3512,4 +3512,50 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get divisionHelp => 'आपके विभाग के स्वाध्याय की सूचना मिलेगी';
+
+  @override
+  String get navSangathan => 'संगठन';
+
+  @override
+  String get sangathanSubtitle => 'सदस्यता, शुल्क, कार्यक्रम और सेवा एक जगह';
+
+  @override
+  String get sangathanManage => 'संगठन प्रबंधन';
+
+  @override
+  String get sangathanMine => 'मेरी सदस्यता';
+
+  @override
+  String get sangathanJoin => 'सदस्य बनें';
+
+  @override
+  String get sangathanJoinHint =>
+      'संगठन के कार्य से जुड़ने के लिए सदस्यता का आवेदन करें।';
+
+  @override
+  String get sangathanOpenMembership => 'सदस्यता देखें';
+
+  @override
+  String get sangathanUpcoming => 'आगामी कार्यक्रम';
+
+  @override
+  String get sangathanCommittee => 'पदाधिकारी';
+
+  @override
+  String get sangathanReadFull => 'विस्तार से पढ़ें';
+
+  @override
+  String get sangathanWebsite => 'वेबसाइट';
+
+  @override
+  String get homePrinciples => 'हमारे सिद्धांत, लक्ष्य और उद्देश्य';
+
+  @override
+  String get homePrinciplesHint => 'जानने के लिए यहाँ देखें';
+
+  @override
+  String get homeVedavani => 'दैनिक वेदवाणी';
+
+  @override
+  String get homeReadScripture => 'शास्त्र पढ़ें';
 }

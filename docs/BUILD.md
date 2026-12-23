@@ -28,7 +28,7 @@ Keep them in a file that is not committed, e.g. `config/prod.json`, and pass `--
 
 There is no payment gateway and so no payment keys: donors and members send money to the
 organisation's own bKash, Nagad or bank account (set in the admin panel) and enter the transaction
-ID, and a moderator checks it in the app under More → Payments to review.
+ID, and a moderator checks it in the app under Songothon → Payments to review.
 The chatbot needs `ANTHROPIC_API_KEY` (and embedding keys) on the backend only.
 
 ## Android
