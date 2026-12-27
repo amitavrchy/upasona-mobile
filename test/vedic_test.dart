@@ -75,17 +75,18 @@ void main() {
     expect(find.textContaining('Streak: 1 days'), findsOneWidget);
   });
 
-  testWidgets('Ask is its own tab; Listen lives inside Learn', (tester) async {
+  testWidgets('Ask opens from the app bar and from Learn; Listen lives inside Learn', (tester) async {
     final app = await pumpApp(tester, handler: (k) async => null);
-    expect(find.text('Ask'), findsOneWidget);
     expect(find.text('Listen'), findsNothing);
-    await tester.tap(find.text('Ask'));
+    await tester.tap(find.byTooltip('Ask'));
     await tester.pumpAndSettle();
     expect(find.byType(ChatScreen), findsOneWidget);
     expect(find.byType(ActionChip), findsNWidgets(4)); // suggested questions
-    expect(find.byType(BackButton), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
+    expect(find.text('Ask about the scriptures'), findsOneWidget);
     expect(find.text('Listen'), findsOneWidget);
     expect(find.text('Bhajan & kirtan'), findsOneWidget);
     app.container.read(routerProvider).go('/listen');
@@ -93,7 +94,7 @@ void main() {
     expect(app.container.read(routerProvider).routerDelegate.currentConfiguration.uri.path, '/learn');
   });
 
-  testWidgets('the Ask tab hides when the organisation turned the assistant off', (tester) async {
+  testWidgets('Ask hides when the organisation turned the assistant off', (tester) async {
     await pumpApp(
       tester,
       tenant: 'seva',
@@ -102,8 +103,11 @@ void main() {
         _ => null,
       },
     );
-    expect(find.text('Ask'), findsNothing);
-    expect(find.text('Learn'), findsOneWidget);
+    expect(find.byTooltip('Ask'), findsNothing);
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    expect(find.text('Scripture'), findsOneWidget);
+    expect(find.text('Ask about the scriptures'), findsNothing);
   });
 
   testWidgets('choose an uploaded alarm tone and an earlier time', (tester) async {

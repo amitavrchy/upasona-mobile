@@ -64,7 +64,7 @@ class TenantGate extends ConsumerWidget {
           Icons.pause_circle_outline,
           l10n.orgPausedTitle(t.name),
           l10n.orgPausedText,
-          actions: [if (!t.contact.isEmpty) _ContactList(contact: t.contact), leave],
+          actions: [if (!t.contact.isEmpty) ContactList(contact: t.contact), leave],
         ),
       AsyncValue(value: _?) => child,
       AsyncError(error: TenantUnknown()) => page(Icons.search_off, l10n.orgNotFoundTitle, l10n.orgNotFoundText, actions: [leave]),
@@ -124,8 +124,9 @@ class TenantLogo extends StatelessWidget {
   }
 }
 
-class _ContactList extends ConsumerWidget {
-  const _ContactList({required this.contact});
+/// Ways to reach an organisation, each opening the right app.
+class ContactList extends ConsumerWidget {
+  const ContactList({super.key, required this.contact});
   final TenantContact contact;
 
   @override
@@ -183,7 +184,7 @@ class AboutOrganisationScreen extends ConsumerWidget {
               if (!t.contact.isEmpty) ...[
                 const SizedBox(height: 16),
                 Text(l10n.contactUs, style: Theme.of(context).textTheme.titleMedium),
-                _ContactList(contact: t.contact),
+                ContactList(contact: t.contact),
               ],
               if (canLeave) ...[
                 const SizedBox(height: 24),

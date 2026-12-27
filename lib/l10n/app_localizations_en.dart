@@ -3526,4 +3526,51 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get divisionHelp =>
       'You\'ll get reminders for the sadhay in your division';
+
+  @override
+  String get navSangathan => 'Songothon';
+
+  @override
+  String get sangathanSubtitle =>
+      'Membership, dues, events and seva in one place';
+
+  @override
+  String get sangathanManage => 'Songothon management';
+
+  @override
+  String get sangathanMine => 'My membership';
+
+  @override
+  String get sangathanJoin => 'Become a member';
+
+  @override
+  String get sangathanJoinHint =>
+      'Apply for membership to take part in the work.';
+
+  @override
+  String get sangathanOpenMembership => 'View membership';
+
+  @override
+  String get sangathanUpcoming => 'Upcoming events';
+
+  @override
+  String get sangathanCommittee => 'Office bearers';
+
+  @override
+  String get sangathanReadFull => 'Read in full';
+
+  @override
+  String get sangathanWebsite => 'Website';
+
+  @override
+  String get homePrinciples => 'Our principles, goals and aims';
+
+  @override
+  String get homePrinciplesHint => 'Read about them here';
+
+  @override
+  String get homeVedavani => 'Daily Vedavani';
+
+  @override
+  String get homeReadScripture => 'Read scripture';
 }

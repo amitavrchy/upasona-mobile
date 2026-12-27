@@ -3509,4 +3509,50 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get divisionHelp => 'আপনার বিভাগের সাধ্যায়ের খবর পাবেন';
+
+  @override
+  String get navSangathan => 'সংগঠন';
+
+  @override
+  String get sangathanSubtitle => 'সদস্যপদ, চাঁদা, অনুষ্ঠান ও সেবা এক জায়গায়';
+
+  @override
+  String get sangathanManage => 'সংগঠন ব্যবস্থাপনা';
+
+  @override
+  String get sangathanMine => 'আমার সদস্যপদ';
+
+  @override
+  String get sangathanJoin => 'সদস্য হোন';
+
+  @override
+  String get sangathanJoinHint =>
+      'সংগঠনের কাজে যুক্ত হতে সদস্যপদের আবেদন করুন।';
+
+  @override
+  String get sangathanOpenMembership => 'সদস্যপদ দেখুন';
+
+  @override
+  String get sangathanUpcoming => 'আসন্ন অনুষ্ঠান';
+
+  @override
+  String get sangathanCommittee => 'দায়িত্বপ্রাপ্ত সদস্য';
+
+  @override
+  String get sangathanReadFull => 'বিস্তারিত পড়ুন';
+
+  @override
+  String get sangathanWebsite => 'ওয়েবসাইট';
+
+  @override
+  String get homePrinciples => 'আমাদের মূলনীতি, লক্ষ্য ও উদ্দেশ্য';
+
+  @override
+  String get homePrinciplesHint => 'সম্পর্কে জানতে এখানে দেখুন';
+
+  @override
+  String get homeVedavani => 'দৈনিক বেদবাণী';
+
+  @override
+  String get homeReadScripture => 'শাস্ত্র পড়ুন';
 }

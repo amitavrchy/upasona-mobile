@@ -108,7 +108,7 @@ void main() {
         _ => null,
       },
     );
-    await app.go(tester, '/more');
+    await app.go(tester, '/sangathan', push: false);
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Payments to review'), 200, scrollable: find.byType(Scrollable).last);
     await tester.tap(find.text('Payments to review'));

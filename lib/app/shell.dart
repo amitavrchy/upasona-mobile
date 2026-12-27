@@ -15,25 +15,19 @@ class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
   final StatefulNavigationShell shell;
 
-  /// Branch order in the router: Today, Practice, Chat, Learn, More.
-  static const chatBranch = 2;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final chatOn = ref.watch(featureOnProvider)('chatbot');
+    // In the order of the router's branches.
     final items = [
-      (0, Icons.wb_sunny_outlined, Icons.wb_sunny, l10n.navToday),
-      (1, Icons.self_improvement_outlined, Icons.self_improvement, l10n.navPractice),
-      if (chatOn) (chatBranch, Icons.forum_outlined, Icons.forum, l10n.navChat),
-      (3, Icons.menu_book_outlined, Icons.menu_book, l10n.navLearn),
-      (4, Icons.more_horiz, Icons.more_horiz, l10n.navMore),
+      (Icons.wb_sunny_outlined, Icons.wb_sunny, l10n.navToday),
+      (Icons.self_improvement_outlined, Icons.self_improvement, l10n.navPractice),
+      (Icons.menu_book_outlined, Icons.menu_book, l10n.navLearn),
+      (Icons.groups_outlined, Icons.groups, l10n.navSangathan),
+      (Icons.more_horiz, Icons.more_horiz, l10n.navMore),
     ];
-    final selected = items.indexWhere((i) => i.$1 == shell.currentIndex).clamp(0, items.length - 1);
-    void go(int i) {
-      final branch = items[i].$1;
-      shell.goBranch(branch, initialLocation: branch == shell.currentIndex);
-    }
+    final selected = shell.currentIndex;
+    void go(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
 
     if (context.windowSize == WindowSize.compact) {
       return Scaffold(
@@ -43,7 +37,11 @@ class AppShell extends ConsumerWidget {
           NavigationBar(
             selectedIndex: selected,
             onDestinationSelected: go,
-            destinations: [for (final (_, o, s, l) in items) NavigationDestination(icon: Icon(o), selectedIcon: Icon(s), label: l)],
+            // The smallest phones: keep the longest label on one line.
+            labelTextStyle: MediaQuery.sizeOf(context).width < 360
+                ? WidgetStateProperty.resolveWith((s) => Theme.of(context).navigationBarTheme.labelTextStyle?.resolve(s)?.copyWith(fontSize: 10.5))
+                : null,
+            destinations: [for (final (o, s, l) in items) NavigationDestination(icon: Icon(o), selectedIcon: Icon(s), label: l)],
           ),
         ]),
       );
@@ -56,7 +54,7 @@ class AppShell extends ConsumerWidget {
             onDestinationSelected: go,
             labelType: NavigationRailLabelType.all,
             leading: const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: OmMark(size: 36)),
-            destinations: [for (final (_, o, s, l) in items) NavigationRailDestination(icon: Icon(o), selectedIcon: Icon(s), label: Text(l))],
+            destinations: [for (final (o, s, l) in items) NavigationRailDestination(icon: Icon(o), selectedIcon: Icon(s), label: Text(l))],
           ),
         ),
         const VerticalDivider(width: 1),
@@ -66,7 +64,7 @@ class AppShell extends ConsumerWidget {
   }
 }
 
-/// App bar actions on every tab: inbox (with unread badge) and profile.
+/// App bar actions on every tab: ask (when the assistant is on), inbox (with unread badge) and profile.
 class ShellActions extends ConsumerWidget {
   const ShellActions({super.key});
 
@@ -76,6 +74,8 @@ class ShellActions extends ConsumerWidget {
     final signedIn = ref.watch(authProvider) is SignedIn;
     final unread = signedIn ? ref.watch(inboxProvider).value?.unread ?? 0 : 0;
     return Row(mainAxisSize: .min, children: [
+      if (ref.watch(featureOnProvider)('chatbot'))
+        IconButton(tooltip: l10n.navChat, onPressed: () => context.push('/chat'), icon: const Icon(Icons.question_answer_outlined)),
       IconButton(
         tooltip: unread > 0 ? '${l10n.inbox} ($unread ${l10n.unread})' : l10n.inbox,
         onPressed: () => context.push('/inbox'),

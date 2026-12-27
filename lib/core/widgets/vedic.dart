@@ -67,14 +67,20 @@ class SectionHeader extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(2, 20, 2, 8),
-      child: Row(children: [
-        Text('✦', style: TextStyle(color: cs.tertiary, fontSize: 14)),
-        const SizedBox(width: 8),
-        Flexible(child: Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.titleLarge))),
-        const SizedBox(width: 10),
-        Expanded(child: Container(height: 1, decoration: BoxDecoration(gradient: LinearGradient(colors: [cs.tertiary.withValues(alpha: 0.7), cs.tertiary.withValues(alpha: 0)])))),
-        ?action,
-      ]),
+      child: LayoutBuilder(
+        // The title takes what it needs, the rule the rest, so the action always ends the row.
+        builder: (context, box) => Row(children: [
+          Text('✦', style: TextStyle(color: cs.tertiary, fontSize: 14)),
+          const SizedBox(width: 8),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: (box.maxWidth - (action == null ? 56 : 104)).clamp(0, double.infinity)),
+            child: Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.titleLarge)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: Container(height: 1, decoration: BoxDecoration(gradient: LinearGradient(colors: [cs.tertiary.withValues(alpha: 0.7), cs.tertiary.withValues(alpha: 0)])))),
+          ?action,
+        ]),
+      ),
     );
   }
 }

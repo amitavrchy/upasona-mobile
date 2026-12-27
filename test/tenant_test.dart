@@ -187,7 +187,7 @@ void main() {
         _ => null,
       },
     );
-    await tester.tap(find.text('More'));
+    await tester.tap(find.text('Songothon'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Message people'));
     await tester.pumpAndSettle();
@@ -236,9 +236,12 @@ void main() {
         _ => null,
       },
     );
+    await tester.tap(find.text('Songothon'));
+    await tester.pumpAndSettle();
+    expect(find.text('Songothon management'), findsOneWidget);
+    expect(find.text('Message people'), findsNothing);
     await tester.tap(find.text('More'));
     await tester.pumpAndSettle();
-    expect(find.text('Message people'), findsNothing);
     expect(find.text('About us'), findsOneWidget);
   });
 
