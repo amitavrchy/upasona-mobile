@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
@@ -47,7 +48,7 @@ class _Cover extends StatelessWidget {
     if (url == null) return ClipRRect(borderRadius: BorderRadius.circular(6), child: fallback);
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),
-      child: Image.network(url!, width: size, height: size * 1.4, fit: BoxFit.cover, excludeFromSemantics: true, errorBuilder: (_, _, _) => fallback),
+      child: SavedImage(url!, width: size, height: size * 1.4, fit: BoxFit.cover, excludeFromSemantics: true, errorBuilder: (_, _, _) => fallback),
     );
   }
 }

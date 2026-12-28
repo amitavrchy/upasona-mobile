@@ -19,6 +19,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navPractice => 'Practice';
 
   @override
+  String get navNityakarma => 'Mantras';
+
+  @override
   String get navLearn => 'Learn';
 
   @override
@@ -44,6 +47,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineBanner => 'Offline — changes will sync later';
+
+  @override
+  String get offlineSaved => 'No internet, showing saved data';
+
+  @override
+  String offlineLastOnline(String time) {
+    return 'last online $time';
+  }
 
   @override
   String syncPending(int count) {
@@ -268,6 +279,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featMantra => 'Today\'s mantra';
+
+  @override
+  String get featSandhya => 'Vedic sandhya';
+
+  @override
+  String get featNityakarma => 'Daily mantras';
+
+  @override
+  String get nityakarmaSearch => 'Search in Bangla or Banglish';
+
+  @override
+  String sandhyaStep(String n, String total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get textSource => 'Source';
 
   @override
   String get featScripture => 'Scripture';
@@ -3206,12 +3234,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String alarmBefore(int n) {
-    return '$n min before';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString min before';
   }
 
   @override
   String alarmAfter(int n) {
-    return '$n min after';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString min after';
   }
 
   @override
@@ -3428,6 +3466,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventsWeekly => 'Every week';
+
+  @override
+  String get eventsMonthly => 'Every month';
 
   @override
   String get eventsTimeline => 'Programme schedule';

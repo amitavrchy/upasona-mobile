@@ -151,15 +151,19 @@ extension AdaptiveContext on BuildContext {
 
 /// Centres content and caps its width on tablets/desktop, with responsive side padding.
 class ContentWidth extends StatelessWidget {
-  const ContentWidth({super.key, required this.child, this.maxWidth = 720});
+  const ContentWidth({super.key, required this.child, this.maxWidth = 720, this.heightFactor});
   final Widget child;
   final double maxWidth;
+
+  /// 1 keeps it as tall as its child where the height is bounded (a bottom bar).
+  final double? heightFactor;
 
   @override
   Widget build(BuildContext context) {
     final pad = context.windowSize == WindowSize.compact ? 16.0 : 24.0;
     return Align(
       alignment: Alignment.topCenter,
+      heightFactor: heightFactor,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: maxWidth),
         child: Padding(padding: EdgeInsets.symmetric(horizontal: pad), child: child),

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/settings/settings.dart';
 import '../../data/models/localized.dart';
@@ -127,7 +128,7 @@ class _VideoTile extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Stack(children: [
-              v.thumbnailUrl == null ? thumb : Image.network(v.thumbnailUrl!, width: 120, height: 68, fit: BoxFit.cover, errorBuilder: (_, _, _) => thumb),
+              v.thumbnailUrl == null ? thumb : SavedImage(v.thumbnailUrl!, width: 120, height: 68, fit: BoxFit.cover, errorBuilder: (_, _, _) => thumb),
               if (v.durationSeconds != null)
                 Positioned(
                   right: 4,

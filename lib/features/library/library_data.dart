@@ -11,6 +11,7 @@ import '../../data/providers.dart';
 import '../../data/sync/sync_providers.dart';
 import '../auth/auth_controller.dart';
 import 'library_models.dart';
+import '../../data/cache/media_cache.dart';
 import 'offline_files.dart';
 
 bool _in(Ref ref) => ref.watch(authProvider) is SignedIn;
@@ -96,7 +97,7 @@ class LibraryActions {
     final book = await ref.read(bookProvider(id).future);
     final url = book.pdfUrl ?? book.downloadUrl;
     if (url == null) throw StateError('no pdf');
-    return ref.read(pdfFetcherProvider)(url, null);
+    return loadMedia(ref.read(mediaCacheProvider), (u) => ref.read(pdfFetcherProvider)(u, null), url);
   }
 }
 

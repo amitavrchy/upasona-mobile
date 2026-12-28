@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../data/api_exception.dart';
 import '../../data/providers.dart';
@@ -119,7 +120,7 @@ class TenantLogo extends StatelessWidget {
     if (url == null) return initial;
     return ClipRRect(
       borderRadius: BorderRadius.circular(size / 4),
-      child: Image.network(url, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, _, _) => initial),
+      child: SavedImage(url, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, _, _) => initial),
     );
   }
 }

@@ -209,7 +209,7 @@ String? featureOfLocation(String location) {
   final first = path.split('/').where((s) => s.isNotEmpty).firstOrNull;
   if (first == 'manage') return path.startsWith('/manage/messages') ? 'messaging' : null;
   return switch (first) {
-    'upasona' => 'upasona',
+    'upasona' || 'nityakarma' => 'upasona',
     'pranayam' => 'pranayam',
     'ashtanga' => 'ashtanga',
     'scripture' => 'scripture',

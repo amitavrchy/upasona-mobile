@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../core/settings/settings.dart';
-import '../../data/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
 import 'upasona_data.dart';
@@ -66,12 +65,9 @@ UpasonaPhase upasonaPhase(UpasonaToday today, DateTime now, {({Slot slot, DateTi
 
 /// The first scheduled slot after today, from the next two days of the schedule.
 final upasonaNextDayProvider = FutureProvider.family<({Slot slot, DateTime at})?, String>((ref, today) async {
-  final signedIn = ref.watch(authProvider) is SignedIn;
-  final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>(signedIn ? '/upasona/my-schedule' : '/upasona/schedule', query: {
-    'days': 3,
-    if (!signedIn) 'regionId': ref.watch(settingsProvider.select((s) => s.regionId)),
-  });
-  for (final day in UpasonaSchedule.fromJson(j).days) {
+  ref.watch(authProvider.select((a) => a is SignedIn));
+  ref.watch(settingsProvider.select((s) => s.regionId));
+  for (final day in (await fetchUpasonaSchedule(ref.read)).data.days) {
     if (day.date.compareTo(today) <= 0) continue;
     for (final slot in Slot.values) {
       final e = day.entries[slot];
@@ -95,6 +91,13 @@ String countdownSpoken(AppLocalizations l, Duration d) {
   final mins = (d.inSeconds / 60).ceil();
   return l.hoursMinutes(mins ~/ 60, mins % 60);
 }
+
+/// "Sunrise 6:38 AM · 30 min before", or only the sunrise when the session starts with it.
+String sunLine(AppLocalizations l, String lang, SunTime s) => [
+      '${s.sunrise ? l.sunrise : l.sunset} ${DateFormat.jm(lang).format(s.at.toLocal())}',
+      if (s.offsetMinutes < 0) l.alarmBefore(-s.offsetMinutes),
+      if (s.offsetMinutes > 0) l.alarmAfter(s.offsetMinutes),
+    ].join(' · ');
 
 /// Top of Today: the next or open upasona with a live countdown, and whether each slot is done.
 class UpasonaStatusCard extends ConsumerStatefulWidget {
@@ -153,6 +156,8 @@ class _UpasonaStatusCardState extends ConsumerState<UpasonaStatusCard> {
       PhaseUpcoming(:final at) => DateFormat.jm(lang).format(at.toLocal()),
       _ => null,
     };
+    final current = switch (phase) { PhaseUpcoming(:final slot) || PhaseOpen(:final slot) => slot, _ => null };
+    final sun = today.slots.where((s) => s.slot == current).firstOrNull?.schedule?.sun;
     final left = target?.difference(now);
     final scheduled = [for (final s in today.slots) if (s.schedule != null) s];
     final doneCount = scheduled.where(slotDone).length;
@@ -182,6 +187,15 @@ class _UpasonaStatusCardState extends ConsumerState<UpasonaStatusCard> {
                 child: Text(countdownText(left), key: const Key('upasona-countdown'), style: t.displaySmall?.copyWith(color: fg, fontFeatures: const [FontFeature.tabularFigures()])),
               ),
             if (nextLine != null) Text(nextLine, style: t.bodyMedium?.copyWith(color: fg)),
+            if (sun != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(children: [
+                  Icon(sun.sunrise ? Icons.wb_twilight : Icons.nights_stay_outlined, size: 18, color: fg),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(sunLine(l, lang, sun), style: t.bodyMedium?.copyWith(color: fg))),
+                ]),
+              ),
             const SizedBox(height: 12),
             Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
               for (final s in today.slots) _SlotDot(slot: s, now: now, fg: fg),

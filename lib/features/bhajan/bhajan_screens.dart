@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/audio/player_widgets.dart';
 import '../../core/settings/settings.dart';
@@ -241,7 +242,7 @@ class _Cover extends StatelessWidget {
     final fallback = Container(width: size, height: size, color: cs.secondaryContainer, child: Icon(Icons.album, color: cs.onSecondaryContainer));
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
-      child: url == null ? fallback : Image.network(url!, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
+      child: url == null ? fallback : SavedImage(url!, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/config/providers.dart';
 import '../../core/settings/settings.dart';
@@ -140,7 +141,7 @@ class CampaignsScreen extends ConsumerWidget {
                   child: InkWell(
                     onTap: () => context.push('/donate/${c.id}'),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      if (c.coverUrl != null) AspectRatio(aspectRatio: 2, child: Image.network(c.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+                      if (c.coverUrl != null) AspectRatio(aspectRatio: 2, child: SavedImage(c.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
                       Padding(padding: const EdgeInsets.all(12), child: _Progress(c: c, lang: lang)),
                     ]),
                   ),
@@ -264,7 +265,7 @@ class _CampaignScreenState extends ConsumerState<CampaignScreen> {
             final currencies = {c.currency, ...c.currencies}.toList();
             return ListView(padding: const EdgeInsets.all(16), children: [
               if (c.coverUrl != null)
-                ClipRRect(borderRadius: BorderRadius.circular(12), child: AspectRatio(aspectRatio: 2, child: Image.network(c.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()))),
+                ClipRRect(borderRadius: BorderRadius.circular(12), child: AspectRatio(aspectRatio: 2, child: SavedImage(c.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink()))),
               const SizedBox(height: 12),
               _Progress(c: c, lang: lang),
               if (c.description != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(c.description!.pick(lang), style: t.bodyLarge)),

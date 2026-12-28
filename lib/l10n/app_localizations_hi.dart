@@ -19,6 +19,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get navPractice => 'साधना';
 
   @override
+  String get navNityakarma => 'नित्यकर्म';
+
+  @override
   String get navLearn => 'सीखें';
 
   @override
@@ -44,6 +47,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get offlineBanner => 'ऑफ़लाइन — बदलाव बाद में सिंक होंगे';
+
+  @override
+  String get offlineSaved =>
+      'इंटरनेट नहीं है, पहले सहेजी गई जानकारी दिख रही है';
+
+  @override
+  String offlineLastOnline(String time) {
+    return 'पिछली बार ऑनलाइन $time';
+  }
 
   @override
   String syncPending(int count) {
@@ -268,6 +280,23 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get featMantra => 'आज का मंत्र';
+
+  @override
+  String get featSandhya => 'वैदिक सन्ध्या';
+
+  @override
+  String get featNityakarma => 'नित्यकर्म के मंत्र';
+
+  @override
+  String get nityakarmaSearch => 'बांग्ला या Banglish में खोजें';
+
+  @override
+  String sandhyaStep(String n, String total) {
+    return 'चरण $n / $total';
+  }
+
+  @override
+  String get textSource => 'स्रोत';
 
   @override
   String get featScripture => 'शास्त्र';
@@ -3199,12 +3228,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String alarmBefore(int n) {
-    return '$n मिनट पहले';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString मिनट पहले';
   }
 
   @override
   String alarmAfter(int n) {
-    return '$n मिनट बाद';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString मिनट बाद';
   }
 
   @override
@@ -3415,6 +3454,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get eventsWeekly => 'हर सप्ताह';
+
+  @override
+  String get eventsMonthly => 'हर महीने';
 
   @override
   String get eventsTimeline => 'कार्यक्रम सूची';
