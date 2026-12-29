@@ -35,7 +35,7 @@ android {
         // environment or -P (tool/tenant_build.sh sets them for each organisation). Not APP_NAME:
         // gradlew sets that variable itself.
         applicationId = appSetting("UPASONA_APP_ID", "com.softvence.org_management_app")
-        manifestPlaceholders["appLabel"] = appSetting("UPASONA_APP_NAME", "Upasona")
+        manifestPlaceholders["appLabel"] = appSetting("UPASONA_APP_NAME", "Daily Vedic Life")
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
