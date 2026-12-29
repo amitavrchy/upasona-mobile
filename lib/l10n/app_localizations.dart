@@ -118,6 +118,12 @@ abstract class AppLocalizations {
   /// **'সাধনা'**
   String get navPractice;
 
+  /// No description provided for @navNityakarma.
+  ///
+  /// In bn, this message translates to:
+  /// **'নিত্যকর্ম'**
+  String get navNityakarma;
+
   /// No description provided for @navLearn.
   ///
   /// In bn, this message translates to:
@@ -171,6 +177,18 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'অফলাইন — পরিবর্তনগুলি পরে সিঙ্ক হবে'**
   String get offlineBanner;
+
+  /// No description provided for @offlineSaved.
+  ///
+  /// In bn, this message translates to:
+  /// **'ইন্টারনেট নেই, আগে সংরক্ষিত তথ্য দেখানো হচ্ছে'**
+  String get offlineSaved;
+
+  /// No description provided for @offlineLastOnline.
+  ///
+  /// In bn, this message translates to:
+  /// **'শেষ অনলাইন {time}'**
+  String offlineLastOnline(String time);
 
   /// No description provided for @syncPending.
   ///
@@ -579,6 +597,36 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'আজকের মন্ত্র'**
   String get featMantra;
+
+  /// No description provided for @featSandhya.
+  ///
+  /// In bn, this message translates to:
+  /// **'বৈদিক সন্ধ্যা'**
+  String get featSandhya;
+
+  /// No description provided for @featNityakarma.
+  ///
+  /// In bn, this message translates to:
+  /// **'নিত্যকর্মের মন্ত্র'**
+  String get featNityakarma;
+
+  /// No description provided for @nityakarmaSearch.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাংলা বা Banglish-এ খুঁজুন'**
+  String get nityakarmaSearch;
+
+  /// No description provided for @sandhyaStep.
+  ///
+  /// In bn, this message translates to:
+  /// **'ধাপ {n} / {total}'**
+  String sandhyaStep(String n, String total);
+
+  /// No description provided for @textSource.
+  ///
+  /// In bn, this message translates to:
+  /// **'উৎস'**
+  String get textSource;
 
   /// No description provided for @featScripture.
   ///
@@ -6273,6 +6321,12 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'প্রতি সপ্তাহে'**
   String get eventsWeekly;
+
+  /// No description provided for @eventsMonthly.
+  ///
+  /// In bn, this message translates to:
+  /// **'প্রতি মাসে'**
+  String get eventsMonthly;
 
   /// No description provided for @eventsTimeline.
   ///

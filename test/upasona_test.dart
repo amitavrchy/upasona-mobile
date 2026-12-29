@@ -159,6 +159,10 @@ void main() {
 
     c.read(routerProvider).push('/upasona/session/morning');
     await tester.pumpAndSettle();
+    expect(find.text('Step 1 of 12'), findsOneWidget);
+    // The organisation's own text for the slot is one tap away.
+    await tester.tap(find.text('Morning prayer').last);
+    await tester.pumpAndSettle();
     expect(find.text('ওঁ ভূর্ভুবঃ স্বঃ'), findsOneWidget);
     expect(find.text('om bhur bhuvah svah'), findsOneWidget);
     c.read(routerProvider).pop();

@@ -19,6 +19,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get navPractice => 'সাধনা';
 
   @override
+  String get navNityakarma => 'নিত্যকর্ম';
+
+  @override
   String get navLearn => 'শিখুন';
 
   @override
@@ -44,6 +47,14 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get offlineBanner => 'অফলাইন — পরিবর্তনগুলি পরে সিঙ্ক হবে';
+
+  @override
+  String get offlineSaved => 'ইন্টারনেট নেই, আগে সংরক্ষিত তথ্য দেখানো হচ্ছে';
+
+  @override
+  String offlineLastOnline(String time) {
+    return 'শেষ অনলাইন $time';
+  }
 
   @override
   String syncPending(int count) {
@@ -268,6 +279,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get featMantra => 'আজকের মন্ত্র';
+
+  @override
+  String get featSandhya => 'বৈদিক সন্ধ্যা';
+
+  @override
+  String get featNityakarma => 'নিত্যকর্মের মন্ত্র';
+
+  @override
+  String get nityakarmaSearch => 'বাংলা বা Banglish-এ খুঁজুন';
+
+  @override
+  String sandhyaStep(String n, String total) {
+    return 'ধাপ $n / $total';
+  }
+
+  @override
+  String get textSource => 'উৎস';
 
   @override
   String get featScripture => 'শাস্ত্রপাঠ';
@@ -3198,12 +3226,22 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String alarmBefore(int n) {
-    return '$n মিনিট আগে';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString মিনিট আগে';
   }
 
   @override
   String alarmAfter(int n) {
-    return '$n মিনিট পরে';
+    final intl.NumberFormat nNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String nString = nNumberFormat.format(n);
+
+    return '$nString মিনিট পরে';
   }
 
   @override
@@ -3412,6 +3450,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get eventsWeekly => 'প্রতি সপ্তাহে';
+
+  @override
+  String get eventsMonthly => 'প্রতি মাসে';
 
   @override
   String get eventsTimeline => 'সময়সূচি';

@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/audio/audio_handler.dart';
 import '../../core/audio/audio_providers.dart';
@@ -158,7 +159,7 @@ class _StoryCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Expanded(
             child: Stack(fit: StackFit.expand, children: [
-              s.coverUrl == null ? fallback : Image.network(s.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
+              s.coverUrl == null ? fallback : SavedImage(s.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback),
               if (done) Positioned(top: 6, right: 6, child: CircleAvatar(radius: 14, backgroundColor: cs.primary, child: Icon(Icons.check, size: 18, color: cs.onPrimary, semanticLabel: l.kidsDone))),
             ]),
           ),
@@ -284,7 +285,7 @@ class _PageView extends StatelessWidget {
       if (page.imageUrl != null)
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: AspectRatio(aspectRatio: 4 / 3, child: Image.network(page.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+          child: AspectRatio(aspectRatio: 4 / 3, child: SavedImage(page.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
         ),
       const SizedBox(height: 16),
       Text(page.text.pick(lang), style: t.headlineSmall?.copyWith(height: 1.5)),

@@ -33,18 +33,40 @@ class UpasonaSession {
       );
 }
 
+/// The sunrise or sunset a session is timed by, and the minutes from it (negative = before).
+class SunTime {
+  const SunTime({required this.sunrise, required this.at, required this.offsetMinutes});
+  final bool sunrise;
+  final DateTime at;
+  final int offsetMinutes;
+
+  static SunTime? maybe(Object? v) {
+    if (v == null) return null;
+    final j = _m(v);
+    return SunTime(sunrise: j['event'] == 'sunrise', at: DateTime.parse(j['at'] as String), offsetMinutes: (j['offsetMinutes'] as num?)?.toInt() ?? 0);
+  }
+}
+
 class ScheduleEntry {
-  const ScheduleEntry({required this.time, required this.startsAt, required this.windowMinutes, this.sessionId});
+  const ScheduleEntry({required this.time, required this.startsAt, required this.windowMinutes, this.sessionId, this.sun});
   final String time; // HH:mm in the region's timezone
   final DateTime startsAt;
   final int windowMinutes;
   final String? sessionId;
+
+  /// Null when the organisation typed the time itself.
+  final SunTime? sun;
+
+  /// Where a slot that is not logged stands at [now].
+  SlotState stateAt(DateTime now) =>
+      now.isBefore(startsAt) ? SlotState.upcoming : (!now.isAfter(startsAt.add(Duration(minutes: windowMinutes))) ? SlotState.open : SlotState.missed);
 
   factory ScheduleEntry.fromJson(Map<String, dynamic> j) => ScheduleEntry(
         time: (j['time'] as String).substring(0, 5),
         startsAt: DateTime.parse(j['startsAt'] as String),
         windowMinutes: (j['windowMinutes'] as num?)?.toInt() ?? 60,
         sessionId: j['sessionId'] as String?,
+        sun: SunTime.maybe(j['sun']),
       );
 }
 
@@ -111,6 +133,25 @@ class UpasonaToday {
   UpasonaToday replaceSlot(TodaySlot s) => UpasonaToday(
       date: date, regionName: regionName, timezone: timezone, slots: [for (final x in slots) x.slot == s.slot ? s : x], benefitCard: benefitCard, guest: guest);
 
+  /// A saved copy brought up to [now]: slots move on with the clock, and [logs] (synced or
+  /// still waiting to be sent) of this date are shown.
+  UpasonaToday broughtUpTo(DateTime now, Iterable<UpasonaLog> logs) => UpasonaToday(
+        date: date,
+        regionName: regionName,
+        timezone: timezone,
+        benefitCard: benefitCard,
+        guest: guest,
+        slots: [
+          for (final s in slots)
+            if (logs.where((l) => l.date == date && l.slot == s.slot).lastOrNull case final log?)
+              s.withLog(log)
+            else if (s.schedule != null && const {SlotState.upcoming, SlotState.open, SlotState.missed}.contains(s.state))
+              TodaySlot(slot: s.slot, state: s.schedule!.stateAt(now), schedule: s.schedule, alarmAt: s.alarmAt, session: s.session)
+            else
+              s,
+        ],
+      );
+
   factory UpasonaToday.fromJson(Map<String, dynamic> j) {
     final region = _m(j['region']);
     return UpasonaToday(
@@ -147,24 +188,24 @@ class UpasonaSchedule {
     );
   }
 
-  /// Guests have no /upasona/today: derive it from the first schedule day (no logs).
-  UpasonaToday guestToday(DateTime now) {
-    final day = days.firstOrNull;
+  Map<Slot, ScheduleEntry?>? dayOf(String date) => days.where((d) => d.date == date).firstOrNull?.entries;
+
+  /// Guests have no /upasona/today: derive it from the first schedule day (no logs), or from
+  /// [date] in a schedule saved on an earlier day.
+  UpasonaToday guestToday(DateTime now, {String? date}) => today(now, date: date ?? days.firstOrNull?.date ?? '');
+
+  UpasonaToday today(DateTime now, {required String date, bool guest = true}) {
+    final entries = dayOf(date);
     return UpasonaToday(
-      date: day?.date ?? '',
+      date: date,
       regionName: regionName,
       timezone: timezone,
-      guest: true,
+      guest: guest,
       slots: [
         for (final slot in Slot.values)
           () {
-            final e = day?.entries[slot];
-            var state = SlotState.unscheduled;
-            if (e != null) {
-              final end = e.startsAt.add(Duration(minutes: e.windowMinutes));
-              state = now.isBefore(e.startsAt) ? SlotState.upcoming : (!now.isAfter(end) ? SlotState.open : SlotState.missed);
-            }
-            return TodaySlot(slot: slot, state: state, schedule: e, alarmAt: e?.startsAt, session: e?.sessionId == null ? null : sessions[e!.sessionId]);
+            final e = entries?[slot];
+            return TodaySlot(slot: slot, state: e == null ? SlotState.unscheduled : e.stateAt(now), schedule: e, alarmAt: e?.startsAt, session: e?.sessionId == null ? null : sessions[e!.sessionId]);
           }(),
       ],
     );

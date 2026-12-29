@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
@@ -390,7 +391,7 @@ class UpdatesSection extends StatelessWidget {
           Card(
             clipBehavior: Clip.antiAlias,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              if (u.imageUrl != null) AspectRatio(aspectRatio: 16 / 9, child: Image.network(u.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+              if (u.imageUrl != null) AspectRatio(aspectRatio: 16 / 9, child: SavedImage(u.imageUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
               Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

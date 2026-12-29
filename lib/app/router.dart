@@ -26,6 +26,7 @@ import '../features/kids/kids_data.dart';
 import '../features/kids/kids_screens.dart';
 import '../features/library/library_screens.dart';
 import '../features/names/names_screens.dart';
+import '../features/nityakarma/nityakarma_screens.dart';
 import '../features/panjika/panjika_screens.dart';
 import '../features/quiz/quiz_screens.dart';
 import '../features/hub/hub_screen.dart';
@@ -54,6 +55,7 @@ import 'shell.dart';
 abstract final class Routes {
   static const today = '/';
   static const practice = '/practice';
+  static const nityakarma = '/nityakarma';
   static const learn = '/learn';
   static const listen = '/listen';
   static const chat = '/chat';
@@ -127,6 +129,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             tab(Routes.practice, (c) => HubScreen(title: c.l10n.navPractice, sections: [(title: null, entries: FeatureCatalog.practice)])),
           ]),
+          StatefulShellBranch(routes: [tab(Routes.nityakarma, (_) => const NityakarmaScreen())]),
           StatefulShellBranch(routes: [
             tab(
               Routes.learn,

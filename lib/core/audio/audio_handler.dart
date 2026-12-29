@@ -4,6 +4,7 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 
 import 'audio_engine.dart';
+import 'saved_audio.dart';
 
 /// Where a track comes from (lets screens tell "their" audio apart in the shared player).
 enum AudioSourceKind { upasona, bhajan, scripture, other }
@@ -66,6 +67,9 @@ class UpasonaAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandle
   }
 
   final AudioEngine engine;
+
+  /// Set by the app: plays files saved on the phone and saves what is streamed.
+  SavedAudio? saved;
   final _subs = <StreamSubscription<Object?>>[];
 
   /// When playback will pause by itself: a time, or [SleepTimer.endOfTrack]. Null when off.
@@ -99,7 +103,9 @@ class UpasonaAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandle
     final items = [for (final t in tracks) t.toMediaItem()];
     queue.add(items);
     mediaItem.add(items[index]);
-    await engine.load([for (final t in tracks) Uri.parse(t.url)], index: index, position: position);
+    final saved = this.saved;
+    await engine.load([for (final t in tracks) saved == null ? Uri.parse(t.url) : await saved.source(t)], index: index, position: position);
+    saved?.played(tracks);
     if (autoplay) await play();
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upasona/app/app.dart';
+import 'package:upasona/app/offline.dart';
 import 'package:upasona/app/router.dart';
 import 'package:upasona/core/audio/audio_handler.dart';
 import 'package:upasona/core/audio/audio_providers.dart';
@@ -18,6 +19,8 @@ import 'package:upasona/core/tenant/tenant.dart';
 import 'package:upasona/core/tts/tts.dart';
 import 'package:upasona/features/upasona/alarm_help.dart';
 import 'package:upasona/data/api_client.dart';
+import 'package:upasona/data/cache/media_cache.dart';
+import 'package:upasona/data/cache/response_cache.dart';
 import 'package:upasona/data/local/local_store.dart';
 import 'package:upasona/core/location/location.dart';
 import 'package:upasona/data/providers.dart';
@@ -54,6 +57,7 @@ Future<TestApp> pumpApp(
   List overrides = const [],
   String? tenant,
   String role = 'user',
+  MediaFetcher? fetchMedia,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -75,12 +79,15 @@ Future<TestApp> pumpApp(
   });
   final store = MemoryLocalStore();
   final engine = FakeEngine();
-  final c = ProviderContainer(overrides: [
+  final offline = OfflineKit(responses: MemoryResponseCache(), media: MemoryMediaCache());
+  final c = ProviderContainer(observers: [offline.loads], retry: offline.retry, overrides: [
+    ...offline.overrides,
+    mediaFetcherProvider.overrideWithValue(fetchMedia ?? (_) async => throw StateError('no network in tests')),
     appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test', flavor: Flavor.dev)),
     prefsProvider.overrideWithValue(prefs),
     tokenStoreProvider.overrideWithValue(tokens),
     localStoreProvider.overrideWithValue(store),
-    apiClientProvider.overrideWith((ref) => ApiClient(baseUrl: 'http://api', tokens: tokens, adapter: adapter, tenant: () => tenant)),
+    apiClientProvider.overrideWith((ref) => ApiClient(baseUrl: 'http://api', tokens: tokens, adapter: adapter, tenant: () => tenant, cache: ref.watch(responseCacheProvider), connection: ref.watch(connectionProvider))),
     if (tenant != null) ...[appKindProvider.overrideWithValue(AppKind.tenant), tenantCodeProvider.overrideWithValue(tenant)],
     ...testPlatformOverrides(),
     audioHandlerProvider.overrideWithValue(UpasonaAudioHandler(engine)),

@@ -4,6 +4,8 @@ import '../core/config/providers.dart';
 import '../core/settings/settings.dart';
 import '../core/tenant/tenant.dart';
 import 'api_client.dart';
+import 'cache/connection.dart';
+import 'cache/response_cache.dart';
 import 'token_store.dart';
 
 /// Token storage; the app overrides this with secure storage at startup.
@@ -29,6 +31,16 @@ final apiTimezoneProvider = Provider<String?>((ref) => ref.watch(settingsProvide
 /// Bumped when the server rejects the refresh token, so auth state can react.
 final sessionEndedProvider = NotifierProvider<ValueNotifierOf<int>, int>(() => ValueNotifierOf(0));
 
+/// Saved server answers for offline use; main() overrides this with the one on disk.
+final responseCacheProvider = Provider<ResponseCache>((ref) => MemoryResponseCache());
+
+/// Whether the server can be reached; the app shell shows it and refreshes when it is back.
+final connectionProvider = Provider<Connection>((ref) {
+  final c = Connection();
+  ref.onDispose(c.dispose);
+  return c;
+});
+
 final apiClientProvider = Provider<ApiClient>((ref) {
   final config = ref.watch(appConfigProvider);
   return ApiClient(
@@ -37,6 +49,8 @@ final apiClientProvider = Provider<ApiClient>((ref) {
     locale: () => ref.read(apiLocaleProvider),
     timezone: () => ref.read(apiTimezoneProvider),
     tenant: () => ref.read(tenantCodeProvider),
+    cache: ref.watch(responseCacheProvider),
+    connection: ref.watch(connectionProvider),
     onSessionEnded: () {
       final n = ref.read(sessionEndedProvider.notifier);
       n.set(ref.read(sessionEndedProvider) + 1);

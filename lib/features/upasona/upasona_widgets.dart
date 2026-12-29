@@ -95,7 +95,7 @@ class SlotCard extends ConsumerWidget {
             Text(l.minutesCount((slot.log!.durationSeconds / 60).round().clamp(1, 999)), style: t.bodySmall),
           const SizedBox(height: 12),
           Wrap(spacing: 8, runSpacing: 8, children: [
-            if (!done && slot.session != null)
+            if (!done)
               FilledButton.icon(onPressed: () => context.push('/upasona/session/${slot.slot.name}'), icon: const Icon(Icons.play_arrow), label: Text(l.begin)),
             if (!done && !guest) ...[
               OutlinedButton(onPressed: () => run(() => n.log(slot.slot, 'completed', sessionId: slot.session?.id)), child: Text(l.complete)),
@@ -116,6 +116,8 @@ class SlotCard extends ConsumerWidget {
                 child: Text(l.skipToday),
               ),
             ],
+            // The steps can be read again after the slot is done.
+            if (done) TextButton(onPressed: () => context.push('/upasona/session/${slot.slot.name}'), child: Text(l.featSandhya)),
             if (done && slot.log != null && !guest) TextButton.icon(onPressed: () => run(() => n.undo(slot.log!.id)), icon: const Icon(Icons.undo), label: Text(l.undo)),
             if (guest) TextButton(onPressed: () => context.push('/sign-in?next=/upasona'), child: Text(l.signInToLog)),
           ]),
@@ -139,12 +141,22 @@ class TodaySlots extends ConsumerWidget {
           ensurePanjikaReminders(context);
           return Column(crossAxisAlignment: .stretch, children: [for (final s in value.slots) SlotCard(slot: s, guest: value.guest)]);
         }),
-      AsyncError(:final error) => Card(
-          child: ListTile(
-            leading: const Icon(Icons.cloud_off),
-            title: Text(errorMessage(context, error)),
-            trailing: TextButton(onPressed: () => ref.invalidate(upasonaTodayProvider), child: Text(l.retry)),
-          ),
+      // Also while it is being retried in the background, which goes on for a while.
+      AsyncValue(:final error?) => Card(
+          child: Column(children: [
+            ListTile(
+              leading: const Icon(Icons.cloud_off),
+              title: Text(errorMessage(context, error)),
+              trailing: TextButton(onPressed: () => ref.invalidate(upasonaTodayProvider), child: Text(l.retry)),
+            ),
+            // The steps need no connection.
+            ListTile(
+              leading: const Icon(Icons.wb_twilight),
+              title: Text(l.featSandhya),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/upasona/session/${(DateTime.now().hour < 12 ? Slot.morning : Slot.evening).name}'),
+            ),
+          ]),
         ),
       _ => Padding(padding: const EdgeInsets.all(24), child: Center(child: CircularProgressIndicator(semanticsLabel: l.loading))),
     };

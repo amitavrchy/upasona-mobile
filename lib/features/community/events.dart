@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/config/providers.dart';
 import '../../core/settings/settings.dart';
@@ -50,6 +51,7 @@ class CommunityEvent {
     this.myGuests = 0,
     this.myReminder,
     this.weekly = false,
+    this.monthly = false,
     this.currency = 'BDT',
     this.contributionAmount,
     this.contributionNote,
@@ -66,8 +68,8 @@ class CommunityEvent {
   final int going, interested, myGuests;
   final int? seatsLeft, myReminder;
 
-  /// Repeats every week (a regular sadhay); [startsAt] is then the next meeting.
-  final bool weekly;
+  /// Repeats every week or month (a regular sadhay); [startsAt] is then the next meeting.
+  final bool weekly, monthly;
   final String currency;
   final int? contributionAmount;
   final LocalizedText? contributionNote;
@@ -99,6 +101,7 @@ class CommunityEvent {
       myGuests: (my?['guests'] as num?)?.toInt() ?? 0,
       myReminder: (my?['reminderMinutes'] as num?)?.toInt(),
       weekly: j['recurrence'] == 'weekly',
+      monthly: j['recurrence'] == 'monthly',
       currency: j['currency'] as String? ?? 'BDT',
       contributionAmount: (j['contributionAmount'] as num?)?.toInt(),
       contributionNote: LocalizedText.maybe(j['contributionNote']),
@@ -152,6 +155,7 @@ Widget _eventTile(BuildContext context, CommunityEvent e, String lang) {
       DateFormat.jm(lang).format(e.startsAt.toLocal()),
       eventKindLabel(l, e.kind),
       if (e.weekly) l.eventsWeekly,
+      if (e.monthly) l.eventsMonthly,
       e.venue ?? (e.onlineUrl != null ? l.eventsOnlineEvent : ''),
       if (e.cancelled) l.eventsCancelled,
       if (e.seatsLeft == 0) l.eventsFullShort,
@@ -245,7 +249,7 @@ class _EventScreenState extends ConsumerState<EventScreen> {
       appBar: AppBar(title: Text(res.value?.title.pick(lang) ?? l.eventsTitle)),
       body: switch (res) {
         AsyncData(value: final e) => ListView(children: [
-            if (e.coverUrl != null) AspectRatio(aspectRatio: 2, child: Image.network(e.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+            if (e.coverUrl != null) AspectRatio(aspectRatio: 2, child: SavedImage(e.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -253,7 +257,7 @@ class _EventScreenState extends ConsumerState<EventScreen> {
                 const SizedBox(height: 6),
                 Wrap(spacing: 6, runSpacing: 6, children: [
                   Chip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.event, size: 16), label: Text(eventKindLabel(l, e.kind))),
-                  if (e.weekly) Chip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.repeat, size: 16), label: Text(l.eventsWeekly)),
+                  if (e.weekly || e.monthly) Chip(visualDensity: VisualDensity.compact, avatar: const Icon(Icons.repeat, size: 16), label: Text(e.weekly ? l.eventsWeekly : l.eventsMonthly)),
                 ]),
                 if (e.cancelled) Text('${l.eventsCancelled}${e.cancelReason != null ? ': ${e.cancelReason}' : ''}', style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 if (e.description != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(e.description!.pick(lang), style: t.bodyLarge)),

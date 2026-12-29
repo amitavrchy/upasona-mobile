@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../app/router.dart' show Routes;
 import '../../core/config/app_config.dart';
@@ -209,7 +210,7 @@ class _BlockView extends ConsumerWidget {
       'image' when b.url != null => Column(children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.network(b.url!, semanticLabel: b.caption?.pick(lang), errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, size: 48)),
+            child: SavedImage(b.url!, semanticLabel: b.caption?.pick(lang), errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined, size: 48)),
           ),
           if (b.caption != null) Text(b.caption!.pick(lang), style: t.bodySmall),
         ]),

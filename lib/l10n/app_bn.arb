@@ -3,6 +3,7 @@
   "appName": "উপাসনা",
   "navToday": "আজ",
   "navPractice": "সাধনা",
+  "navNityakarma": "নিত্যকর্ম",
   "navLearn": "শিখুন",
   "navListen": "শুনুন",
   "navMore": "আরও",
@@ -12,6 +13,13 @@
   "errorOffline": "ইন্টারনেট সংযোগ নেই",
   "emptyList": "এখানে এখনও কিছু নেই",
   "offlineBanner": "অফলাইন — পরিবর্তনগুলি পরে সিঙ্ক হবে",
+  "offlineSaved": "ইন্টারনেট নেই, আগে সংরক্ষিত তথ্য দেখানো হচ্ছে",
+  "offlineLastOnline": "শেষ অনলাইন {time}",
+  "@offlineLastOnline": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
   "syncPending": "{count, plural, =0{সব সিঙ্ক হয়েছে} other{{count}টি পরিবর্তন সিঙ্কের অপেক্ষায়}}",
   "@syncPending": {
     "placeholders": {
@@ -101,6 +109,11 @@
   "featPranayam": "প্রাণায়াম",
   "featAshtanga": "অষ্টাঙ্গ যোগ",
   "featMantra": "আজকের মন্ত্র",
+  "featSandhya": "বৈদিক সন্ধ্যা",
+  "featNityakarma": "নিত্যকর্মের মন্ত্র",
+  "nityakarmaSearch": "বাংলা বা Banglish-এ খুঁজুন",
+  "sandhyaStep": "ধাপ {n} / {total}",
+  "textSource": "উৎস",
   "featScripture": "শাস্ত্রপাঠ",
   "featSanskrit": "সংস্কৃত শিক্ষা",
   "featLibrary": "গ্রন্থাগার",
@@ -185,6 +198,16 @@
         "type": "int"
       },
       "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@sandhyaStep": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
         "type": "String"
       }
     }
@@ -1777,7 +1800,8 @@
   "@alarmBefore": {
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -1785,7 +1809,8 @@
   "@alarmAfter": {
     "placeholders": {
       "n": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   },
@@ -1925,6 +1950,7 @@
   "eventsKindSadhay": "সাধ্যায়",
   "eventsKindOnusthan": "অনুষ্ঠান",
   "eventsWeekly": "প্রতি সপ্তাহে",
+  "eventsMonthly": "প্রতি মাসে",
   "eventsTimeline": "সময়সূচি",
   "eventsUpdates": "সর্বশেষ খবর",
   "eventsInvited": "আপনি আমন্ত্রিত",

@@ -20,10 +20,10 @@ import 'upasona_test.dart' show schedule, session;
 
 String _d(DateTime t) => '${t.year}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
 
-Map<String, dynamic> _slot(String slot, DateTime start, {String? log}) => {
+Map<String, dynamic> _slot(String slot, DateTime start, {String? log, Map<String, dynamic>? sun}) => {
       'slot': slot,
       'state': log == null ? 'upcoming' : 'completed',
-      'schedule': {'time': '06:00:00', 'startsAt': start.toUtc().toIso8601String(), 'windowMinutes': 60, 'sessionId': 's1'},
+      'schedule': {'time': '06:00:00', 'startsAt': start.toUtc().toIso8601String(), 'windowMinutes': 60, 'sessionId': 's1', 'sun': sun},
       'alarmAt': null,
       'session': session,
       'log': log == null ? null : {'id': log, 'date': _d(start), 'slot': slot, 'status': 'completed', 'completedAt': null, 'durationSeconds': 300},
@@ -165,12 +165,18 @@ void main() {
           'GET /upasona/today' => (200, {
               'date': _d(now),
               'region': {'id': 'r1', 'name': {'en': 'Dhaka'}, 'timezone': 'Asia/Dhaka'},
-              'slots': [_slot('morning', morning, log: 'm'), _slot('evening', evening)],
+              'slots': [
+                _slot('morning', morning, log: 'm'),
+                _slot('evening', evening, sun: {'event': 'sunset', 'at': evening.subtract(const Duration(minutes: 15)).toUtc().toIso8601String(), 'offsetMinutes': 15}),
+              ],
             }),
           _ => null,
         });
     final card = find.byKey(const Key('upasona-status'));
     expect(card, findsOneWidget);
+    // Above everything else on the page, the greeting included.
+    expect(tester.getTopLeft(card).dy, lessThan(tester.getTopLeft(find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith('Good '))).dy));
+    expect(find.descendant(of: card, matching: find.textContaining(RegExp(r'^Sunset .* · 15 min after$'))), findsOneWidget);
     expect(find.descendant(of: card, matching: find.text('Evening upasona starts in')), findsOneWidget);
     expect(find.descendant(of: card, matching: find.text('1/2 done')), findsOneWidget);
     expect(find.descendant(of: card, matching: find.text('Morning upasona · Done')), findsOneWidget);

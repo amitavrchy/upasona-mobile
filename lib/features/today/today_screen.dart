@@ -42,9 +42,9 @@ String blessingOfDay(AppLocalizations l, DateTime now) {
   return lines[day % lines.length].trim();
 }
 
-/// Today, laid out like a front page: what the organisation stands for, the greeting, the conduct
-/// tracker's outcome, invitations and premium status, two highlights, the daily Vedavani, then
-/// upasona, the practice calendar, the rest of the day's practice and the next events.
+/// Today, laid out like a front page: the next upasona with its countdown, what the organisation
+/// stands for, the greeting, the conduct tracker's outcome, invitations and premium status, two
+/// highlights, the daily Vedavani, then the practice calendar, today's sessions, the rest of the day's practice and the next events.
 class TodayScreen extends ConsumerWidget {
   const TodayScreen({super.key});
 
@@ -70,11 +70,13 @@ class TodayScreen extends ConsumerWidget {
           maxWidth: 960,
           child: Column(crossAxisAlignment: .stretch, children: [
             const SizedBox(height: 8),
+            // The next upasona and the time left come before everything else.
+            if (on('upasona')) ...[const UpasonaStatusCard(), const SizedBox(height: 8)],
             if (tenant != null) ...[TenantHeader(tenant: tenant), const SizedBox(height: 12)],
             const PrinciplesBanner(),
             _Greeting(name: name),
             if (!config.isProd) Padding(padding: const EdgeInsets.only(top: 4), child: Text(config.apiBaseUrl, style: t.bodySmall)),
-            // The daily conduct tracker's outcome sits at the very top, then invitations
+            // The daily conduct tracker's outcome follows the greeting, then invitations
             // (countdown or a pay button) and premium status, then the day's practice.
             const SizedBox(height: 12),
             const ConductHomeCard(),
@@ -84,8 +86,6 @@ class TodayScreen extends ConsumerWidget {
             const _Highlights(),
             if (on('daily')) const _Vedavani(),
             if (on('upasona')) ...[
-              const SizedBox(height: 12),
-              const UpasonaStatusCard(),
               SectionHeader(l.recordTitle),
               const UpasonaRecordCard(),
               SectionHeader(l.todaySessions),

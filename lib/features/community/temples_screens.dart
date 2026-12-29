@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/location/location.dart';
 import '../../core/settings/settings.dart';
@@ -189,7 +190,7 @@ class TempleScreen extends ConsumerWidget {
       ]),
       body: switch (res) {
         AsyncData(value: final x) => ListView(children: [
-            if (x.coverUrl != null) AspectRatio(aspectRatio: 16 / 9, child: Image.network(x.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
+            if (x.coverUrl != null) AspectRatio(aspectRatio: 16 / 9, child: SavedImage(x.coverUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

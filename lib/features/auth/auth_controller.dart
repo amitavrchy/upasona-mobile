@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/config/providers.dart';
 import '../../core/notifications/notification_service.dart';
 import '../../core/settings/settings.dart';
 import '../../data/api_exception.dart';
+import '../../data/cache/media_cache.dart';
 import '../../data/models/user.dart';
 import '../../data/providers.dart';
 import '../../data/sync/sync_providers.dart';
@@ -95,6 +97,7 @@ class AuthController extends Notifier<AuthState> {
   Future<void> _complete(Future<Map<String, dynamic>> call) async {
     final res = await call;
     final result = SignInResult.fromJson(res);
+    await _forgetSaved();
     await _tokens.write(TokenPair.fromJson(res));
     var me = await _loadMe();
     // Carry the device choices (language, region) into a fresh profile.
@@ -144,8 +147,31 @@ class AuthController extends Notifier<AuthState> {
     await _signedOutLocally();
   }
 
+  /// Get the profile again (the app started offline with the last known one).
+  Future<void> reloadProfile() async {
+    try {
+      final before = ref.read(prefsProvider)?.getString(_kMe);
+      final me = await _loadMe();
+      final now = state;
+      if (now is SignedIn && (now.me.id.isEmpty || ref.read(prefsProvider)?.getString(_kMe) != before)) state = SignedIn(me);
+    } on ApiException {
+      // Still the last known profile.
+    }
+  }
+
+  /// Saved answers and files belong to the account they were loaded for.
+  Future<void> _forgetSaved() async {
+    try {
+      await ref.read(responseCacheProvider).clear();
+      await ref.read(mediaCacheProvider).clear();
+    } catch (e) {
+      debugPrint('clearing saved data: $e');
+    }
+  }
+
   Future<void> _signedOutLocally() async {
     await _tokens.clear();
+    await _forgetSaved();
     await ref.read(prefsProvider)?.remove(_kMe);
     await ref.read(syncEngineProvider).reset();
     state = const SignedOut();

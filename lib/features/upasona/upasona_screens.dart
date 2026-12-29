@@ -17,6 +17,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
+import '../nityakarma/nityakarma_data.dart';
+import '../nityakarma/nityakarma_screens.dart';
 import 'alarm_help.dart' show alarmSoundName;
 import 'upasona_data.dart';
 import 'upasona_models.dart';
@@ -71,7 +73,9 @@ class UpasonaScreen extends ConsumerWidget {
   }
 }
 
-/// /upasona/session/:slot — stotra text, audio, elapsed timer, Complete.
+/// /upasona/session/:slot — the sandhya one step at a time, with the elapsed time, the
+/// organisation's audio and stotra for the slot, and Complete on the last step. The steps are in
+/// the app itself, so they show without a connection too.
 class UpasonaSessionScreen extends ConsumerStatefulWidget {
   const UpasonaSessionScreen({super.key, required this.slot});
   final Slot slot;
@@ -84,6 +88,7 @@ class _UpasonaSessionScreenState extends ConsumerState<UpasonaSessionScreen> {
   final _watch = Stopwatch()..start();
   Timer? _tick;
   bool _saving = false;
+  int _step = 0;
 
   @override
   void initState() {
@@ -117,67 +122,104 @@ class _UpasonaSessionScreenState extends ConsumerState<UpasonaSessionScreen> {
     final today = ref.watch(upasonaTodayProvider);
     final s = today.value?.slots.where((x) => x.slot == widget.slot).firstOrNull;
     final session = s?.session;
-    final playingThis = ref.watch(nowPlayingProvider).value?.id == 'upasona:${session?.id}';
+    final playingThis = session != null && ref.watch(nowPlayingProvider).value?.id == 'upasona:${session.id}';
+    final last = sandhyaSteps.length - 1;
+    final no = NumberFormat.decimalPattern(lang);
     Widget section(String title, String? text) => text == null || text.isEmpty
         ? const SizedBox.shrink()
         : Padding(
-            padding: const EdgeInsets.only(top: 20),
+            padding: const EdgeInsets.only(bottom: 16),
             child: Column(crossAxisAlignment: .start, children: [
               Semantics(header: true, child: Text(title, style: t.titleSmall)),
               const SizedBox(height: 6),
-              SelectableText(text, style: t.bodyLarge?.copyWith(height: 1.7)),
+              Text(text, style: t.bodyLarge?.copyWith(height: 1.7)),
             ]),
           );
+    final finish = switch (today.value) {
+      UpasonaToday(guest: true) => FilledButton(onPressed: () => context.push('/sign-in?next=/upasona'), child: Text(l.signInToLog)),
+      _ when s != null && s.state != SlotState.completed =>
+        FilledButton.icon(onPressed: _saving ? null : () => _complete(s), icon: const Icon(Icons.check), label: Text(l.complete)),
+      // Already done today, or the day could not be loaded: nothing to record.
+      _ => FilledButton(onPressed: () => context.pop(), child: Text(l.close)),
+    };
     return Scaffold(
       appBar: AppBar(title: Text(slotTitle(l, widget.slot))),
-      body: switch (today) {
-        AsyncError(:final error) => Center(child: Text(errorMessage(context, error))),
-        AsyncData() when session == null => Center(child: Text(l.stateNone)),
-        AsyncData() => ListView(padding: const EdgeInsets.symmetric(vertical: 16), children: [
-            ContentWidth(
-              child: Column(crossAxisAlignment: .stretch, children: [
-                Text(session!.title.pick(lang), style: t.headlineSmall),
-                const SizedBox(height: 8),
-                Row(children: [
-                  Text('${l.elapsed}: ${formatDuration(_watch.elapsed)}', style: t.titleMedium),
-                  const Spacer(),
-                  if (session.audioUrl != null)
-                    FilledButton.tonalIcon(
-                      onPressed: () {
-                        final h = ref.read(audioHandlerProvider);
-                        if (playingThis) {
-                          context.push('/player');
-                          return;
-                        }
-                        h.playTracks([
-                          AudioTrack(
-                            id: 'upasona:${session.id}',
-                            url: session.audioUrl!,
-                            title: session.title.pick(lang),
-                            artist: slotTitle(l, widget.slot),
-                            duration: session.durationSeconds == null ? null : Duration(seconds: session.durationSeconds!),
-                            kind: AudioSourceKind.upasona,
-                          ),
-                        ]);
-                      },
-                      icon: Icon(playingThis ? Icons.graphic_eq : Icons.play_arrow),
-                      label: Text(playingThis ? l.nowPlaying : l.play),
-                    ),
-                ]),
-                section(l.lyrics, session.lyrics?.pick(lang)),
-                section(l.transliteration, session.transliteration?.pick(lang)),
-                section(l.meaning, session.meaning?.pick(lang)),
-                if (session.attribution != null) Padding(padding: const EdgeInsets.only(top: 16), child: Text(session.attribution!, style: t.bodySmall)),
-                const SizedBox(height: 24),
-                if (today.value.guest)
-                  OutlinedButton(onPressed: () => context.push('/sign-in?next=/upasona'), child: Text(l.signInToLog))
-                else if (s!.state != SlotState.completed)
-                  FilledButton.icon(onPressed: _saving ? null : () => _complete(s), icon: const Icon(Icons.check), label: Text(l.complete)),
+      body: SelectionArea(
+        // A new list for each step, so that it starts at the top.
+        child: ListView(key: ValueKey(_step), padding: const EdgeInsets.symmetric(vertical: 16), children: [
+          ContentWidth(
+            child: Column(crossAxisAlignment: .stretch, children: [
+              Row(children: [
+                Expanded(child: Text('${l.elapsed}: ${formatDuration(_watch.elapsed)}', style: t.titleMedium)),
+                if (session != null && session.audioUrl != null)
+                  FilledButton.tonalIcon(
+                    onPressed: () {
+                      final h = ref.read(audioHandlerProvider);
+                      if (playingThis) {
+                        context.push('/player');
+                        return;
+                      }
+                      h.playTracks([
+                        AudioTrack(
+                          id: 'upasona:${session.id}',
+                          url: session.audioUrl!,
+                          title: session.title.pick(lang),
+                          artist: slotTitle(l, widget.slot),
+                          duration: session.durationSeconds == null ? null : Duration(seconds: session.durationSeconds!),
+                          kind: AudioSourceKind.upasona,
+                        ),
+                      ]);
+                    },
+                    icon: Icon(playingThis ? Icons.graphic_eq : Icons.play_arrow),
+                    label: Text(playingThis ? l.nowPlaying : l.play),
+                  ),
               ]),
-            ),
-          ]),
-        _ => Center(child: CircularProgressIndicator(semanticsLabel: l.loading)),
-      },
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: Text(l.featSandhya, style: t.labelLarge)),
+                Text(l.sandhyaStep(no.format(_step + 1), no.format(last + 1)), style: t.labelLarge),
+              ]),
+              const SizedBox(height: 6),
+              ExcludeSemantics(child: LinearProgressIndicator(value: (_step + 1) / (last + 1))),
+              const SizedBox(height: 12),
+              SandhyaStepCard(index: _step),
+              if (session != null && [session.lyrics, session.transliteration, session.meaning].nonNulls.isNotEmpty)
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ExpansionTile(
+                    key: PageStorageKey('upasona-text-${session.id}'),
+                    shape: const Border(),
+                    title: Text(session.title.pick(lang)),
+                    expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                    childrenPadding: const EdgeInsets.symmetric(horizontal: 16),
+                    children: [
+                      section(l.lyrics, session.lyrics?.pick(lang)),
+                      section(l.transliteration, session.transliteration?.pick(lang)),
+                      section(l.meaning, session.meaning?.pick(lang)),
+                      if (session.attribution != null) Padding(padding: const EdgeInsets.only(bottom: 16), child: Text(session.attribution!, style: t.bodySmall)),
+                    ],
+                  ),
+                ),
+              const NityakarmaSource(),
+            ]),
+          ),
+        ]),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: ContentWidth(
+            heightFactor: 1,
+            child: Row(children: [
+              if (_step > 0) ...[
+                Expanded(child: OutlinedButton(onPressed: () => setState(() => _step--), child: Text(l.previous))),
+                const SizedBox(width: 12),
+              ],
+              Expanded(child: _step < last ? FilledButton(onPressed: () => setState(() => _step++), child: Text(l.next)) : finish),
+            ]),
+          ),
+        ),
+      ),
     );
   }
 }

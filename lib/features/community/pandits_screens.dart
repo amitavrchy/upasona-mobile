@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/widgets/saved_image.dart';
 import '../../app/app.dart';
 import '../../core/location/location.dart';
 import '../../core/settings/settings.dart';
@@ -87,7 +88,7 @@ class _PanditsScreenState extends ConsumerState<PanditsScreen> {
                 for (final p in value.items)
                   ListTile(
                     leading: CircleAvatar(
-                      backgroundImage: p.photoUrl == null ? null : NetworkImage(p.photoUrl!),
+                      backgroundImage: p.photoUrl == null ? null : SavedImageProvider.of(ref, p.photoUrl!),
                       child: p.photoUrl == null ? const Icon(Icons.person) : null,
                     ),
                     title: Row(children: [
@@ -128,7 +129,7 @@ class PanditScreen extends ConsumerWidget {
       body: switch (res) {
         AsyncData(value: final p) => ListView(padding: const EdgeInsets.all(16), children: [
             Row(children: [
-              CircleAvatar(radius: 36, backgroundImage: p.photoUrl == null ? null : NetworkImage(p.photoUrl!), child: p.photoUrl == null ? const Icon(Icons.person, size: 36) : null),
+              CircleAvatar(radius: 36, backgroundImage: p.photoUrl == null ? null : SavedImageProvider.of(ref, p.photoUrl!), child: p.photoUrl == null ? const Icon(Icons.person, size: 36) : null),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

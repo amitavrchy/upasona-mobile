@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:uuid/uuid.dart';
 
 import '../../core/notifications/alarm_tones.dart';
@@ -15,20 +16,62 @@ import 'upasona_models.dart';
 
 bool _signedIn(Ref ref) => ref.watch(authProvider) is SignedIn;
 
+/// How many days of the timetable are kept on the phone for days without internet.
+const savedScheduleDays = 14;
+
+/// The coming days' timetable, one request for everything that needs it so one saved copy serves all.
+Future<({UpasonaSchedule data, DateTime? savedAt})> fetchUpasonaSchedule(T Function<T>(ProviderListenable<T> p) read) async {
+  final signedIn = read(authProvider) is SignedIn;
+  final r = await read(apiClientProvider).fetch<Map<String, dynamic>>(signedIn ? '/upasona/my-schedule' : '/upasona/schedule', query: {
+    'days': savedScheduleDays,
+    if (!signedIn) 'regionId': read(settingsProvider).regionId,
+  });
+  return (data: UpasonaSchedule.fromJson(r.data), savedAt: r.savedAt);
+}
+
+String _date(DateTime x) => '${x.year.toString().padLeft(4, '0')}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
+
 /// Today's two sessions: the account's view when signed in, else derived from the public schedule.
 class UpasonaTodayNotifier extends AsyncNotifier<UpasonaToday> {
   @override
   Future<UpasonaToday> build() async {
     final api = ref.watch(apiClientProvider);
     if (!_signedIn(ref)) {
-      final regionId = ref.watch(settingsProvider.select((s) => s.regionId));
-      final j = await api.get<Map<String, dynamic>>('/upasona/schedule', query: {'days': 1, 'regionId': regionId});
-      return UpasonaSchedule.fromJson(j).guestToday(DateTime.now());
+      ref.watch(settingsProvider.select((s) => s.regionId));
+      final r = await fetchUpasonaSchedule(ref.read);
+      final now = DateTime.now();
+      return r.data.guestToday(now, date: r.savedAt == null ? null : _date(now));
     }
     // A pull that brought upasona logs from another device refreshes today.
     final sub = ref.watch(syncEngineProvider).changes.where((c) => c.remote && c.domains.contains('upasona_logs')).listen((_) => ref.invalidateSelf());
     ref.onDispose(sub.cancel);
-    return UpasonaToday.fromJson(await api.get<Map<String, dynamic>>('/upasona/today'));
+    final r = await api.fetch<Map<String, dynamic>>('/upasona/today');
+    final today = UpasonaToday.fromJson(r.data);
+    if (r.savedAt == null) {
+      // Keep the coming days too, for when there is no internet.
+      if (api.cache != null) fetchUpasonaSchedule(ref.read).ignore();
+      return today;
+    }
+    return _offlineToday(today);
+  }
+
+  /// A saved copy is only today's on the day it was saved; later days come from the timetable.
+  Future<UpasonaToday> _offlineToday(UpasonaToday saved) async {
+    final now = DateTime.now();
+    final date = _date(now);
+    final logs = [
+      for (final r in await ref.read(syncEngineProvider).records('upasona_logs'))
+        if (r['date'] == date && r['id'] is String && r['slot'] is String && r['status'] is String) UpasonaLog.fromJson(r),
+    ];
+    if (saved.date.compareTo(date) >= 0) return saved.broughtUpTo(now, logs);
+    final schedule = (await fetchUpasonaSchedule(ref.read)).data;
+    // Slots switched off in the settings stay off.
+    final off = {for (final s in saved.slots) if (s.state == SlotState.disabled) s.slot};
+    var day = schedule.today(now, date: date, guest: false);
+    for (final s in day.slots.where((s) => off.contains(s.slot))) {
+      day = day.replaceSlot(TodaySlot(slot: s.slot, state: SlotState.disabled, schedule: s.schedule, session: s.session));
+    }
+    return day.broughtUpTo(now, logs);
   }
 
   /// Complete or skip a slot. Goes through the sync outbox (offline-safe, applied once).
@@ -96,8 +139,7 @@ class UpasonaPrefsNotifier extends AsyncNotifier<UpasonaPrefs> {
 final upasonaRecordProvider = FutureProvider<List<HistoryDay>>((ref) async {
   if (!_signedIn(ref)) return const [];
   final now = DateTime.now();
-  String d(DateTime x) => '${x.year.toString().padLeft(4, '0')}-${x.month.toString().padLeft(2, '0')}-${x.day.toString().padLeft(2, '0')}';
-  final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/upasona/history', query: {'from': d(now.subtract(const Duration(days: 139))), 'to': d(now)});
+  final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/upasona/history', query: {'from': _date(now.subtract(const Duration(days: 139))), 'to': _date(now)}, savedAs: 'last-20-weeks');
   return [for (final x in j['days'] as List) HistoryDay.fromJson((x as Map).cast<String, dynamic>())];
 });
 
@@ -145,18 +187,14 @@ List<ScheduledReminder> planUpasonaAlarms(UpasonaSchedule schedule, UpasonaPrefs
   return out;
 }
 
-/// Fetch the next week and (re)schedule upasona alarms on this device. Returns how many are set.
+/// Fetch the coming days and (re)schedule upasona alarms on this device. Returns how many are set.
 /// Pass `ProviderScope.containerOf(context)` from widgets.
 Future<int> syncUpasonaAlarms(ProviderContainer ref, AlarmTexts texts) async {
   final signedIn = ref.read(authProvider) is SignedIn;
-  final api = ref.read(apiClientProvider);
-  final j = await api.get<Map<String, dynamic>>(signedIn ? '/upasona/my-schedule' : '/upasona/schedule', query: {
-    'days': 7,
-    if (!signedIn) 'regionId': ref.read(settingsProvider).regionId,
-  });
+  final schedule = (await fetchUpasonaSchedule(ref.read)).data;
   final prefs = signedIn ? await ref.read(upasonaPrefsProvider.future) : const UpasonaPrefs();
   final today = ref.read(upasonaTodayProvider).value;
   final tones = await resolveToneLocations(ref, [prefs.morning.sound, prefs.evening.sound]);
-  final plan = planUpasonaAlarms(UpasonaSchedule.fromJson(j), prefs, texts, today: today, tones: tones);
+  final plan = planUpasonaAlarms(schedule, prefs, texts, today: today, tones: tones);
   return ref.read(reminderSchedulerProvider).replace(ReminderKind.upasona, plan);
 }
