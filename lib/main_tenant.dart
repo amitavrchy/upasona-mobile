@@ -23,7 +23,7 @@ import 'data/token_store.dart';
 import 'data/sync/sync_providers.dart';
 import 'l10n/app_localizations.dart';
 
-/// The organisation app: the second app, next to the main Upasona app (`lib/main.dart`).
+/// The organisation app: the second app, next to the main Daily Vedic Life app (`lib/main.dart`).
 ///
 /// * Built for one organisation: `--dart-define=TENANT_CODE=<code>` (see tool/tenant_build.sh);
 ///   it opens straight into that organisation.

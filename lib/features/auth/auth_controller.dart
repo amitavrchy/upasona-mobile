@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -34,8 +35,6 @@ class SignedIn extends AuthState {
   final bool isNewUser;
 }
 
-enum OtpChannel { email, sms }
-
 final socialSignInProvider = Provider<SocialSignIn>((ref) => PlatformSocialSignIn(ref.watch(appConfigProvider)));
 
 class AuthController extends Notifier<AuthState> {
@@ -50,16 +49,26 @@ class AuthController extends Notifier<AuthState> {
 
   TokenStore get _tokens => ref.read(tokenStoreProvider);
 
+  /// A stored session lasts until the user signs out or the server rejects the refresh token:
+  /// an expired access token is refreshed silently, and being offline keeps the session.
   Future<void> _restore() async {
     if (await _tokens.read() == null) {
       state = const SignedOut();
       return;
     }
+    TokenPair? fresh;
+    try {
+      fresh = await ref.read(apiClientProvider).auth.ensureFresh();
+    } on DioException {
+      fresh = await _tokens.read();
+      // Offline or server trouble: keep the session and try again on the next request.
+    }
+    if (fresh == null) return _signedOutLocally();
     try {
       state = SignedIn(await _loadMe());
     } on ApiException catch (e) {
-      if (e.isAuth) return _signedOutLocally();
-      // Offline at start-up: stay signed in with the last known profile.
+      if (e.isAuth && await _tokens.read() == null) return _signedOutLocally();
+      // Offline at start-up (or a passing server error): stay signed in with the last known profile.
       final cached = ref.read(prefsProvider)?.getString(_kMe);
       state = SignedIn(cached != null ? Me.fromJson(jsonDecode(cached) as Map<String, dynamic>) : const Me(id: '', role: 'user'));
     }
@@ -71,12 +80,26 @@ class AuthController extends Notifier<AuthState> {
     return Me.fromJson(j);
   }
 
-  /// Send a 6-digit code. [destination] is an email or an E.164 phone number.
-  Future<void> requestOtp(OtpChannel channel, String destination) =>
-      ref.read(apiClientProvider).postPublic<Object?>('/auth/otp/request', body: {'channel': channel.name, 'destination': destination});
+  /// Back in the foreground: renew an expired access token before the screens ask for data.
+  Future<void> resume() async {
+    if (state is! SignedIn) return;
+    final TokenPair? fresh;
+    try {
+      fresh = await ref.read(apiClientProvider).auth.ensureFresh();
+    } on DioException {
+      return; // offline: try again later
+    }
+    if (fresh == null) return _signedOutLocally(); // refresh token rejected
+    final now = state;
+    if (now is SignedIn && now.me.id.isEmpty) await reloadProfile();
+  }
 
-  Future<void> verifyOtp(OtpChannel channel, String destination, String code) => _complete(
-    ref.read(apiClientProvider).postPublic<Map<String, dynamic>>('/auth/otp/verify', body: {'channel': channel.name, 'destination': destination, 'code': code}),
+  /// Send a 6-digit code to an email address (the only channel offered: there is no SMS provider).
+  Future<void> requestOtp(String email) =>
+      ref.read(apiClientProvider).postPublic<Object?>('/auth/otp/request', body: {'channel': 'email', 'destination': email});
+
+  Future<void> verifyOtp(String email, String code) => _complete(
+    ref.read(apiClientProvider).postPublic<Map<String, dynamic>>('/auth/otp/verify', body: {'channel': 'email', 'destination': email, 'code': code}),
   );
 
   /// Returns false when the user cancelled.
@@ -184,14 +207,6 @@ final authProvider = NotifierProvider<AuthController, AuthState>(AuthController.
 abstract final class AuthInput {
   static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$');
   static bool isEmail(String v) => _email.hasMatch(v.trim());
-
-  /// Normalises a phone to E.164. Bangladeshi local numbers (01XXXXXXXXX) get +880.
-  static String? phone(String v) {
-    var d = v.replaceAll(RegExp(r'[\s\-()]'), '');
-    if (RegExp(r'^01\d{9}$').hasMatch(d)) d = '+88$d';
-    if (d.startsWith('00')) d = '+${d.substring(2)}';
-    return RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(d) ? d : null;
-  }
 
   static bool isCode(String v) => RegExp(r'^\d{6}$').hasMatch(v.trim());
 }

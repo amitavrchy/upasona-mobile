@@ -9,7 +9,7 @@ import '../../data/models/localized.dart';
 import '../../data/providers.dart';
 import '../settings/settings.dart';
 
-/// Which of the two apps this build is: the main Upasona app, or the organisation (tenant) app
+/// Which of the two apps this build is: the main Daily Vedic Life app, or the organisation (tenant) app
 /// whose name, look and features each organisation sets from the admin panel.
 enum AppKind { main, tenant }
 
@@ -233,7 +233,7 @@ String? featureOfLocation(String location) {
   };
 }
 
-/// The app's name as people see it: the organisation's app name, or Upasona's.
+/// The app's name as people see it: the organisation's app name, or Daily Vedic Life's.
 final appTitleProvider = Provider<String?>((ref) => ref.watch(tenantProvider)?.appName);
 
 /// Saved organisation of the shared tenant app (the one people join by code).

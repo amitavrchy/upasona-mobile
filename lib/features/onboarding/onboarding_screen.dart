@@ -7,13 +7,18 @@ import '../../core/permissions/notification_permission.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/error_text.dart';
+import '../../data/api_exception.dart';
 import '../../data/models/region.dart';
+import '../auth/auth_controller.dart';
 
 const languageNames = {'bn': 'বাংলা', 'en': 'English', 'hi': 'हिन्दी'};
 
-/// First run: language → region → notification permission, then sign-in (optional).
+/// After the first sign-in: region → notification permission (language is picked on the sign-in screen).
 class OnboardingScreen extends ConsumerStatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.redirect});
+
+  /// Where to go once set up.
+  final String? redirect;
 
   @override
   ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -24,8 +29,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   NotifPermission? _perm;
 
   Future<void> _finish() async {
+    // Region is picked after signing in now, so carry it into the profile too.
+    final s = ref.read(settingsProvider);
+    final auth = ref.read(authProvider);
+    if (auth is SignedIn && s.regionId != null && auth.me.regionId != s.regionId) {
+      try {
+        await ref.read(authProvider.notifier).updateProfile({'regionId': s.regionId, if (s.timezone != null) 'timezone': s.timezone});
+      } on ApiException {
+        // Non-fatal: the profile can be edited later.
+      }
+    }
     await ref.read(settingsProvider.notifier).completeOnboarding();
-    if (mounted) context.go('/sign-in');
+    if (mounted) context.go(widget.redirect ?? '/');
   }
 
   Future<void> _requestPermission() async {
@@ -38,7 +53,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final settings = ref.watch(settingsProvider);
-    final steps = [_language(settings), _region(settings), _notifications()];
+    final steps = [_region(settings), _notifications()];
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -97,9 +112,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     );
   }
 
-  Widget _language(AppSettings settings) {
+  Widget _region(AppSettings settings) {
     final l10n = context.l10n;
     final t = Theme.of(context).textTheme;
+    final regions = ref.watch(regionsProvider);
     return Column(
       crossAxisAlignment: .stretch,
       children: [
@@ -109,26 +125,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         const SizedBox(height: 8),
         Text(l10n.welcomeBody, style: t.bodyLarge, textAlign: TextAlign.center),
         const SizedBox(height: 32),
-        Text(l10n.chooseLanguage, style: t.titleMedium),
-        const SizedBox(height: 8),
-        RadioGroup<String>(
-          groupValue: settings.languageCode,
-          onChanged: (v) => v == null ? null : ref.read(settingsProvider.notifier).setLanguage(v),
-          child: Column(
-            children: [for (final e in languageNames.entries) RadioListTile<String>(value: e.key, title: Text(e.value))],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _region(AppSettings settings) {
-    final l10n = context.l10n;
-    final t = Theme.of(context).textTheme;
-    final regions = ref.watch(regionsProvider);
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
         Text(l10n.chooseRegion, style: t.headlineSmall),
         const SizedBox(height: 8),
         Text(l10n.regionHelp, style: t.bodyMedium),
@@ -146,7 +142,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           data: (list) {
             if (list.isEmpty) return Text(l10n.emptyList);
-            final selected = settings.regionId ?? list.where((r) => r.isDefault).firstOrNull?.id;
+            final auth = ref.read(authProvider);
+            final mine = auth is SignedIn && list.any((r) => r.id == auth.me.regionId) ? auth.me.regionId : null;
+            final selected = settings.regionId ?? mine ?? list.where((r) => r.isDefault).firstOrNull?.id;
             if (settings.regionId == null && selected != null) {
               final r = list.firstWhere((r) => r.id == selected);
               Future.microtask(() => ref.read(settingsProvider.notifier).setRegion(r.id, r.timezone));

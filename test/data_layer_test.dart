@@ -50,6 +50,56 @@ void main() {
     expect(await store.read(), isNull);
   });
 
+  test('concurrent 401s on a forbidden refresh end the session once', () async {
+    var ended = 0, refreshes = 0;
+    final adapter = FakeAdapter((o) async {
+      if (o.path == '/auth/refresh') {
+        refreshes++;
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        return (403, {'message': 'revoked'});
+      }
+      return (401, {'message': 'expired'});
+    });
+    final store = MemoryTokenStore(TokenPair.fromJson(pair('a1')));
+    final api = ApiClient(baseUrl: 'http://api', tokens: store, adapter: adapter, onSessionEnded: () => ended++);
+    final results = await Future.wait([api.get<Object?>('/one'), api.get<Object?>('/two')].map((f) => f.then<Object?>((v) => v, onError: (Object e) => e)));
+    expect(results, everyElement(isA<ApiException>().having((e) => e.isAuth, 'isAuth', true)));
+    expect(refreshes, 1);
+    expect(ended, 1);
+    expect(await store.read(), isNull);
+  });
+
+  test('no connection while refreshing after a 401 keeps the tokens', () async {
+    var ended = 0;
+    final adapter = FakeAdapter((o) async {
+      if (o.path == '/auth/refresh') throw DioException(requestOptions: o, type: DioExceptionType.connectionError);
+      return (401, {'message': 'expired'});
+    });
+    final store = MemoryTokenStore(TokenPair.fromJson(pair('a1')));
+    final api = ApiClient(baseUrl: 'http://api', tokens: store, adapter: adapter, onSessionEnded: () => ended++);
+    await expectLater(api.get<Object?>('/me'), throwsA(isA<ApiException>().having((e) => e.isNetwork, 'isNetwork', true)));
+    expect(ended, 0);
+    expect((await store.read())!.accessToken, 'a1');
+  });
+
+  test('a server error or timeout while refreshing is not a sign-out', () async {
+    var ended = 0, n = 0;
+    final adapter = FakeAdapter((o) async {
+      if (o.path == '/auth/refresh') {
+        if (n++ == 0) return (502, {'message': 'bad gateway'});
+        throw DioException(requestOptions: o, type: DioExceptionType.receiveTimeout);
+      }
+      return (200, {'auth': o.headers['Authorization']});
+    });
+    final store = MemoryTokenStore(TokenPair(accessToken: 'a1', refreshToken: 'r1', expiresAt: DateTime.now().subtract(const Duration(minutes: 1))));
+    final api = ApiClient(baseUrl: 'http://api', tokens: store, adapter: adapter, onSessionEnded: () => ended++);
+    // The request still goes out with the current token; the server decides.
+    expect((await api.get<Map<String, dynamic>>('/a'))['auth'], 'Bearer a1');
+    expect((await api.get<Map<String, dynamic>>('/b'))['auth'], 'Bearer a1');
+    expect(ended, 0);
+    expect(await store.read(), isNotNull);
+  });
+
   test('refreshes proactively before expiry', () async {
     final adapter = FakeAdapter((o) async => o.path == '/auth/refresh' ? (200, pair('a2')) : (200, {'auth': o.headers['Authorization']}));
     final store = MemoryTokenStore(TokenPair(accessToken: 'a1', refreshToken: 'r1', expiresAt: DateTime.now().add(const Duration(seconds: 5))));

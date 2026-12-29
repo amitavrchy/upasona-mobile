@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -222,7 +223,7 @@ class _Greeting extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final lang = ref.watch(settingsProvider).languageCode;
-    final now = DateTime.now();
+    final now = clock.now();
     final greet = greetingFor(l, now);
     final hasName = name != null && name!.trim().isNotEmpty;
     const ink = Color(0xFFFFF3DC);
