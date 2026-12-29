@@ -1,0 +1,89 @@
+name: Release APK
+
+# Builds the Daily Vedic Life release APK against the production domain on every push to main
+# (and on demand), uploads it as a workflow artifact, and publishes it as a GitHub Release
+# tagged build-<run_number>, so the newest APK is always downloadable from the Releases page.
+# Kept separate from ci.yml on purpose.
+#
+# Note: android/app/build.gradle.kts signs release builds with the debug key (no release
+# keystore is configured), so this APK is debug-signed and meant for sideloading.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  release-apk:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          sudo docker image prune -af > /dev/null || true
+          df -h /
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+      - name: Build release APK (dailyvediclife.site)
+        run: |
+          flutter build apk --release \
+            --dart-define=API_BASE_URL=https://api.dailyvediclife.site \
+            --dart-define=WEB_BASE_URL=https://dailyvediclife.site \
+            --dart-define=FLAVOR=prod
+          mkdir -p out
+          cp build/app/outputs/flutter-apk/app-release.apk "out/daily-vedic-life-build-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}.apk"
+          ls -la out
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: daily-vedic-life-release-apk
+          path: out/*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="build-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" out/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Daily Vedic Life APK build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})" \
+            --notes "Release APK built from \`${GITHUB_SHA}\` on main.
+
+          - API_BASE_URL=https://api.dailyvediclife.site
+          - WEB_BASE_URL=https://dailyvediclife.site
+          - FLAVOR=prod
+
+          Debug-signed (no release keystore configured); for sideloading. If an older build signed with a different key is installed, uninstall it first."
