@@ -15,13 +15,15 @@ class TokenPair {
     );
   }
 
-  /// True when the access token expires within [skew] (refresh proactively).
-  bool expiresSoon({Duration skew = const Duration(seconds: 30), DateTime? now}) => expiresAt != null && !(now ?? DateTime.now()).add(skew).isBefore(expiresAt!);
+  /// True when the access token is missing or expires within [skew] (refresh proactively).
+  bool expiresSoon({Duration skew = const Duration(seconds: 30), DateTime? now}) =>
+      accessToken.isEmpty || (expiresAt != null && !(now ?? DateTime.now()).add(skew).isBefore(expiresAt!));
 
   Map<String, dynamic> toJson() => {'accessToken': accessToken, 'refreshToken': refreshToken, if (expiresAt != null) 'expiresAt': expiresAt!.toIso8601String()};
 
   factory TokenPair.fromStored(Map<String, dynamic> j) => TokenPair(
-        accessToken: j['accessToken'] as String,
+        // A pair with only a refresh token is still a session: the access token is fetched on first use.
+        accessToken: j['accessToken'] as String? ?? '',
         refreshToken: j['refreshToken'] as String,
         expiresAt: j['expiresAt'] is String ? DateTime.tryParse(j['expiresAt'] as String) : null,
       );

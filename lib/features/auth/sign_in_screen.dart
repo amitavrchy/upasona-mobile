@@ -24,7 +24,6 @@ class SignInScreen extends ConsumerStatefulWidget {
 }
 
 class _SignInScreenState extends ConsumerState<SignInScreen> {
-  var _channel = OtpChannel.email;
   final _dest = TextEditingController();
   final _code = TextEditingController();
   String? _sentTo;
@@ -61,7 +60,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     });
   }
 
-  String? _normalized() => _channel == OtpChannel.email ? (AuthInput.isEmail(_dest.text) ? _dest.text.trim() : null) : AuthInput.phone(_dest.text);
+  String? _normalized() => AuthInput.isEmail(_dest.text) ? _dest.text.trim() : null;
 
   Future<void> _run(Future<void> Function() fn) async {
     setState(() {
@@ -80,11 +79,11 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
   Future<void> _send() async {
     final d = _normalized();
     if (d == null) {
-      setState(() => _error = _channel == OtpChannel.email ? context.l10n.invalidEmail : context.l10n.invalidPhone);
+      setState(() => _error = context.l10n.invalidEmail);
       return;
     }
     await _run(() async {
-      await ref.read(authProvider.notifier).requestOtp(_channel, d);
+      await ref.read(authProvider.notifier).requestOtp(d);
       setState(() => _sentTo = d);
       _startCooldown();
     });
@@ -96,7 +95,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       return;
     }
     await _run(() async {
-      await ref.read(authProvider.notifier).verifyOtp(_channel, _sentTo!, _code.text.trim());
+      await ref.read(authProvider.notifier).verifyOtp(_sentTo!, _code.text.trim());
       _done();
     });
   }
@@ -147,31 +146,19 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     _Hint(icon: Icons.person_add_alt_1_outlined, text: l10n.signInNewUser),
                     const SizedBox(height: 24),
                     if (_sentTo == null) ...[
-                      SegmentedButton<OtpChannel>(
-                        segments: [
-                          ButtonSegment(value: OtpChannel.email, label: Text(l10n.email), icon: const Icon(Icons.email_outlined)),
-                          ButtonSegment(value: OtpChannel.sms, label: Text(l10n.phone), icon: const Icon(Icons.phone_outlined)),
-                        ],
-                        selected: {_channel},
-                        onSelectionChanged: _busy
-                            ? null
-                            : (s) => setState(() {
-                                _channel = s.first;
-                                _error = null;
-                              }),
-                      ),
-                      const SizedBox(height: 16),
                       TextField(
                         key: const Key('destination'),
                         controller: _dest,
                         enabled: !_busy,
-                        keyboardType: _channel == OtpChannel.email ? TextInputType.emailAddress : TextInputType.phone,
-                        autofillHints: [_channel == OtpChannel.email ? AutofillHints.email : AutofillHints.telephoneNumber],
+                        keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [AutofillHints.email],
+                        autocorrect: false,
                         textInputAction: TextInputAction.send,
                         onSubmitted: (_) => _send(),
                         decoration: InputDecoration(
-                          labelText: _channel == OtpChannel.email ? l10n.email : l10n.phone,
-                          hintText: _channel == OtpChannel.email ? l10n.emailHint : l10n.phoneHint,
+                          labelText: l10n.email,
+                          hintText: l10n.emailHint,
+                          prefixIcon: const Icon(Icons.email_outlined),
                         ),
                       ),
                       const SizedBox(height: 16),

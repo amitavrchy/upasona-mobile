@@ -8,6 +8,7 @@ import '../core/tenant/tenant_screens.dart';
 import '../core/theme/app_theme.dart';
 import '../core/widgets/vedic.dart';
 import '../data/sync/sync_providers.dart';
+import '../features/auth/session_keeper.dart';
 import '../l10n/app_localizations.dart';
 import 'offline.dart';
 import 'router.dart';
@@ -49,7 +50,7 @@ class UpasonaApp extends ConsumerWidget {
       builder: (context, child) {
         // The user's text size multiplies the system's (accessibility settings still apply).
         final mq = MediaQuery.of(context);
-        final app = TenantGate(child: NotificationBinder(child: SyncScheduler(child: OfflineShell(child: child ?? const SizedBox.shrink()))));
+        final app = TenantGate(child: NotificationBinder(child: SessionKeeper(child: SyncScheduler(child: OfflineShell(child: child ?? const SizedBox.shrink())))));
         return MediaQuery(
           data: mq.copyWith(textScaler: _ScaledTextScaler(mq.textScaler, settings.textScale)),
           child: ref.watch(openingEnabledProvider)

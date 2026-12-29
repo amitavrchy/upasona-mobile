@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,11 +37,11 @@ Map<String, dynamic> signIn = {
   'isNewUser': true,
 };
 
-Future<(ProviderContainer, FakeAdapter, MemoryTokenStore)> setup({TokenPair? tokens, Map<String, Object> prefs = const {}}) async {
+Future<(ProviderContainer, FakeAdapter, MemoryTokenStore)> setup({TokenPair? tokens, Map<String, Object> prefs = const {}, Handler? handler}) async {
   SharedPreferences.setMockInitialValues(prefs);
   final p = await SharedPreferences.getInstance();
   final store = MemoryTokenStore(tokens);
-  final adapter = FakeAdapter((o) async => switch ('${o.method} ${o.path}') {
+  final adapter = FakeAdapter(handler ?? (o) async => switch ('${o.method} ${o.path}') {
         'POST /auth/otp/request' => (200, {'ok': true}),
         'POST /auth/otp/verify' => (200, signIn),
         'GET /me' => (200, {'id': 'u1', 'role': 'user', 'email': 'a@b.co', 'locale': 'en'}),
@@ -60,17 +61,14 @@ Future<(ProviderContainer, FakeAdapter, MemoryTokenStore)> setup({TokenPair? tok
 
 Future<AuthState> settled(ProviderContainer c) async {
   c.read(authProvider);
-  for (var i = 0; i < 20 && c.read(authProvider) is AuthUnknown; i++) {
+  for (var i = 0; i < 200 && c.read(authProvider) is AuthUnknown; i++) {
     await Future<void>.delayed(Duration.zero);
   }
   return c.read(authProvider);
 }
 
 void main() {
-  test('phone and email input', () {
-    expect(AuthInput.phone('01712-345678'), '+8801712345678');
-    expect(AuthInput.phone('00919876543210'), '+919876543210');
-    expect(AuthInput.phone('12345'), isNull);
+  test('email and code input', () {
     expect(AuthInput.isEmail(' a@b.co '), isTrue);
     expect(AuthInput.isEmail('a@b'), isFalse);
     expect(AuthInput.isCode('123456'), isTrue);
@@ -116,8 +114,8 @@ void main() {
     final (c, adapter, store) = await setup(prefs: {'settings.language': 'bn', 'settings.region': 'r-dhaka', 'settings.timezone': 'Asia/Dhaka'});
     expect(await settled(c), isA<SignedOut>());
     final auth = c.read(authProvider.notifier);
-    await auth.requestOtp(OtpChannel.email, 'a@b.co');
-    await auth.verifyOtp(OtpChannel.email, 'a@b.co', '123456');
+    await auth.requestOtp('a@b.co');
+    await auth.verifyOtp('a@b.co', '123456');
     final s = c.read(authProvider);
     expect(s, isA<SignedIn>());
     expect((s as SignedIn).isNewUser, isTrue);
@@ -137,6 +135,90 @@ void main() {
     final s = await settled(c);
     expect(s, isA<SignedIn>());
     expect((s as SignedIn).me.email, 'a@b.co');
+  });
+
+  group('long-lived session', () {
+    final expired = TokenPair(accessToken: 'old', refreshToken: 'r0', expiresAt: DateTime.now().subtract(const Duration(hours: 1)));
+    const me = {'id': 'u1', 'role': 'user', 'email': 'a@b.co'};
+    DioException offline(RequestOptions o) => DioException(requestOptions: o, type: DioExceptionType.connectionTimeout);
+
+    test('start-up refreshes an expired access token silently and stays signed in', () async {
+      var refreshes = 0;
+      final (c, adapter, store) = await setup(tokens: expired, handler: (o) async {
+        if (o.path == '/auth/refresh') return (refreshes++, (200, {'accessToken': 'new', 'refreshToken': 'r1', 'expiresIn': 900})).$2;
+        return o.headers['Authorization'] == 'Bearer new' ? (200, me) : (401, {'message': 'expired'});
+      });
+      expect(await settled(c), isA<SignedIn>());
+      expect(refreshes, 1);
+      expect((await store.read())!.refreshToken, 'r1');
+      expect(adapter.calls.firstWhere((o) => o.path == '/me').headers['Authorization'], 'Bearer new');
+    });
+
+    test('a stored refresh token without an access token is enough', () async {
+      final (c, _, store) = await setup(tokens: TokenPair.fromStored({'refreshToken': 'r0'}), handler: (o) async {
+        if (o.path == '/auth/refresh') return (200, {'accessToken': 'new', 'refreshToken': 'r1', 'expiresIn': 900});
+        return o.headers['Authorization'] == 'Bearer new' ? (200, me) : (401, {'message': 'expired'});
+      });
+      expect(await settled(c), isA<SignedIn>());
+      expect((await store.read())!.accessToken, 'new');
+    });
+
+    test('no connection during refresh keeps the user signed in', () async {
+      final (c, _, store) = await setup(
+        tokens: expired,
+        prefs: {'auth.me': '{"id":"u1","role":"user","email":"a@b.co"}'},
+        handler: (o) async => o.path == '/auth/refresh' ? throw offline(o) : (401, {'message': 'expired'}),
+      );
+      final s = await settled(c);
+      expect(s, isA<SignedIn>());
+      expect((s as SignedIn).me.email, 'a@b.co');
+      expect((await store.read())!.refreshToken, 'r0');
+      // Resuming while still offline changes nothing.
+      await c.read(authProvider.notifier).resume();
+      expect(c.read(authProvider), isA<SignedIn>());
+      expect(await store.read(), isNotNull);
+    });
+
+    test('a server error during refresh keeps the user signed in', () async {
+      final (c, _, store) = await setup(tokens: expired, handler: (o) async => o.path == '/auth/refresh' ? (503, {'message': 'down'}) : (401, {'message': 'expired'}));
+      expect(await settled(c), isA<SignedIn>());
+      expect(await store.read(), isNotNull);
+    });
+
+    test('a rejected refresh token signs out cleanly', () async {
+      final (c, adapter, store) = await setup(tokens: expired, handler: (o) async => o.path == '/auth/refresh' ? (401, {'message': 'revoked'}) : (401, {'message': 'expired'}));
+      expect(await settled(c), isA<SignedOut>());
+      expect(await store.read(), isNull);
+      expect(adapter.calls.where((o) => o.path == '/me'), isEmpty);
+    });
+
+    test('resume renews an access token that expired in the background', () async {
+      var refreshes = 0;
+      final (c, _, store) = await setup(tokens: TokenPair.fromJson({'accessToken': 'a', 'refreshToken': 'r0', 'expiresIn': 900}), handler: (o) async {
+        if (o.path == '/auth/refresh') return (refreshes++, (200, {'accessToken': 'new', 'refreshToken': 'r1', 'expiresIn': 900})).$2;
+        return (200, me);
+      });
+      expect(await settled(c), isA<SignedIn>());
+      await c.read(authProvider.notifier).resume();
+      expect(refreshes, 0); // still fresh
+      await store.write(expired);
+      await c.read(authProvider.notifier).resume();
+      expect(refreshes, 1);
+      expect((await store.read())!.refreshToken, 'r1');
+      expect(c.read(authProvider), isA<SignedIn>());
+    });
+
+    test('a rejected refresh on resume signs out', () async {
+      final (c, _, store) = await setup(tokens: TokenPair.fromJson({'accessToken': 'a', 'refreshToken': 'r0', 'expiresIn': 900}), handler: (o) async {
+        if (o.path == '/auth/refresh') return (403, {'message': 'revoked'});
+        return (200, me);
+      });
+      expect(await settled(c), isA<SignedIn>());
+      await store.write(expired);
+      await c.read(authProvider.notifier).resume();
+      expect(c.read(authProvider), isA<SignedOut>());
+      expect(await store.read(), isNull);
+    });
   });
 
   testWidgets('first run: sign-in first, language switch and validation', (tester) async {
@@ -172,6 +254,12 @@ void main() {
     await tester.tap(find.text('Send code'));
     await tester.pumpAndSettle();
     expect(find.text('Enter a valid email'), findsOneWidget);
+    // Email only: no phone/SMS choice, and no unconfigured Google/Apple buttons.
+    expect(find.byType(SegmentedButton<String>), findsOneWidget); // the language switch
+    expect(find.text('Phone'), findsNothing);
+    expect(find.byIcon(Icons.phone_outlined), findsNothing);
+    expect(find.text('Continue with Google'), findsNothing);
+    expect(find.text('Continue with Apple'), findsNothing);
 
     // One screen for both: returning people sign in, new people get an account.
     expect(find.text('Sign in or sign up'), findsOneWidget);
