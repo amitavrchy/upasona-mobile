@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
@@ -38,7 +39,7 @@ class PluginHomeWidget implements HomeWidgetBridge {
       }
       await HomeWidget.updateWidget(qualifiedAndroidName: _androidProvider, iOSName: _iosKind);
       if (defaultTargetPlatform == TargetPlatform.android) {
-        final now = DateTime.now();
+        final now = clock.now();
         await HomeWidget.scheduleWidgetUpdates([for (final t in refreshAt) if (t.isAfter(now)) t], qualifiedAndroidName: _androidProvider);
       }
     } catch (e) {
@@ -107,7 +108,7 @@ Map<String, Object?> homeWidgetData({
     'lbl_none': l.statusNoSchedule,
     'mantra': daily?.mantra?.sanskrit ?? '',
     'mantra_meaning': daily?.mantra?.meaning?.pick(lang) ?? daily?.motivation?.body.pick(lang) ?? '',
-    'updated': DateTime.now().millisecondsSinceEpoch,
+    'updated': clock.now().millisecondsSinceEpoch,
   };
 }
 

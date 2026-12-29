@@ -6,9 +6,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
+import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/brand.dart';
 import '../../core/widgets/error_text.dart';
+import '../onboarding/onboarding_screen.dart' show languageNames;
 import 'auth_controller.dart';
 
 class SignInScreen extends ConsumerStatefulWidget {
@@ -132,6 +134,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 child: Column(
                   crossAxisAlignment: .stretch,
                   children: [
+                    const _LanguageSwitch(),
+                    const SizedBox(height: 16),
                     const Center(child: BrandLogo(size: 88, label: true)),
                     const SizedBox(height: 16),
                     Semantics(header: true, child: Text(l10n.welcomeTitle, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center)),
@@ -238,6 +242,29 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// bn / en / hi, right on the sign-in screen so the first screen is already readable.
+class _LanguageSwitch extends ConsumerWidget {
+  const _LanguageSwitch();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final code = ref.watch(settingsProvider.select((s) => s.languageCode));
+    return Semantics(
+      label: context.l10n.language,
+      container: true,
+      child: Center(
+        child: SegmentedButton<String>(
+          key: const Key('language-switch'),
+          showSelectedIcon: false,
+          segments: [for (final e in languageNames.entries) ButtonSegment(value: e.key, label: Text(e.value))],
+          selected: {languageNames.containsKey(code) ? code : 'bn'},
+          onSelectionChanged: (s) => ref.read(settingsProvider.notifier).setLanguage(s.first),
         ),
       ),
     );

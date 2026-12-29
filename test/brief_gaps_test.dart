@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:upasona/core/audio/audio_handler.dart';
@@ -158,42 +159,43 @@ void main() {
   });
 
   testWidgets('Today shows the upasona status card with a live countdown and what is done', (tester) async {
-    final now = DateTime.now();
-    final morning = now.subtract(const Duration(hours: 3));
-    final evening = now.add(const Duration(hours: 2));
-    final app = await pumpApp(tester, handler: (k) async => switch (k.key) {
-          'GET /upasona/today' => (200, {
-              'date': _d(now),
-              'region': {'id': 'r1', 'name': {'en': 'Dhaka'}, 'timezone': 'Asia/Dhaka'},
-              'slots': [
-                _slot('morning', morning, log: 'm'),
-                _slot('evening', evening, sun: {'event': 'sunset', 'at': evening.subtract(const Duration(minutes: 15)).toUtc().toIso8601String(), 'offsetMinutes': 15}),
-              ],
-            }),
-          _ => null,
-        });
-    final card = find.byKey(const Key('upasona-status'));
-    expect(card, findsOneWidget);
-    // Above everything else on the page, the greeting included.
-    expect(tester.getTopLeft(card).dy, lessThan(tester.getTopLeft(find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith('Good '))).dy));
-    expect(find.descendant(of: card, matching: find.textContaining(RegExp(r'^Sunset .* · 15 min after$'))), findsOneWidget);
-    expect(find.descendant(of: card, matching: find.text('Evening upasona starts in')), findsOneWidget);
-    expect(find.descendant(of: card, matching: find.text('1/2 done')), findsOneWidget);
-    expect(find.descendant(of: card, matching: find.text('Morning upasona · Done')), findsOneWidget);
-    expect(find.descendant(of: card, matching: find.text('Evening upasona · Pending')), findsOneWidget);
-    String countdown() => (tester.widget(find.byKey(const Key('upasona-countdown'))) as Text).data!;
-    expect(countdown(), matches(RegExp(r'^(1:59:5\d|2:00:00)$')));
-    final before = countdown();
-    await tester.pump(const Duration(seconds: 2));
-    // The card ticks every second (wall clock), and the home-screen widget got the same data.
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1100)));
-    await tester.pump(const Duration(seconds: 1));
-    expect(countdown(), isNot(before));
-    final widget = app.container.read(homeWidgetProvider) as MemoryHomeWidget;
-    expect(widget.publishes, greaterThan(0));
-    expect(widget.last['m_done'], isTrue);
-    expect(widget.last['e_start'], '${evening.millisecondsSinceEpoch}');
-    expect(widget.refreshAt.map((t) => t.millisecondsSinceEpoch), contains(evening.millisecondsSinceEpoch));
+    // A fixed clock (mid-morning, same day for both slots) the test moves by hand: no wall clock, no flake.
+    var now = DateTime(2026, 12, 14, 10, 30);
+    await withClock(Clock(() => now), () async {
+      final morning = now.subtract(const Duration(hours: 3));
+      final evening = now.add(const Duration(hours: 2));
+      final app = await pumpApp(tester, handler: (k) async => switch (k.key) {
+            'GET /upasona/today' => (200, {
+                'date': _d(now),
+                'region': {'id': 'r1', 'name': {'en': 'Dhaka'}, 'timezone': 'Asia/Dhaka'},
+                'slots': [
+                  _slot('morning', morning, log: 'm'),
+                  _slot('evening', evening, sun: {'event': 'sunset', 'at': evening.subtract(const Duration(minutes: 15)).toUtc().toIso8601String(), 'offsetMinutes': 15}),
+                ],
+              }),
+            _ => null,
+          });
+      final card = find.byKey(const Key('upasona-status'));
+      expect(card, findsOneWidget);
+      // Above everything else on the page, the greeting included.
+      expect(tester.getTopLeft(card).dy, lessThan(tester.getTopLeft(find.byWidgetPredicate((w) => w is Text && (w.data ?? '').startsWith('Good '))).dy));
+      expect(find.descendant(of: card, matching: find.textContaining(RegExp(r'^Sunset .* · 15 min after$'))), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('Evening upasona starts in')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('1/2 done')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('Morning upasona · Done')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text('Evening upasona · Pending')), findsOneWidget);
+      String countdown() => (tester.widget(find.byKey(const Key('upasona-countdown'))) as Text).data!;
+      expect(countdown(), '2:00:00');
+      // The card ticks every second, and the home-screen widget got the same data.
+      now = now.add(const Duration(seconds: 3));
+      await tester.pump(const Duration(seconds: 1));
+      expect(countdown(), '1:59:57');
+      final widget = app.container.read(homeWidgetProvider) as MemoryHomeWidget;
+      expect(widget.publishes, greaterThan(0));
+      expect(widget.last['m_done'], isTrue);
+      expect(widget.last['e_start'], '${evening.millisecondsSinceEpoch}');
+      expect(widget.refreshAt.map((t) => t.millisecondsSinceEpoch), contains(evening.millisecondsSinceEpoch));
+    });
   });
 
   testWidgets('settings: text size, consent, notification prefs center and alarm help', (tester) async {

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:uuid/uuid.dart';
@@ -39,7 +40,7 @@ class UpasonaTodayNotifier extends AsyncNotifier<UpasonaToday> {
     if (!_signedIn(ref)) {
       ref.watch(settingsProvider.select((s) => s.regionId));
       final r = await fetchUpasonaSchedule(ref.read);
-      final now = DateTime.now();
+      final now = clock.now();
       return r.data.guestToday(now, date: r.savedAt == null ? null : _date(now));
     }
     // A pull that brought upasona logs from another device refreshes today.
@@ -57,7 +58,7 @@ class UpasonaTodayNotifier extends AsyncNotifier<UpasonaToday> {
 
   /// A saved copy is only today's on the day it was saved; later days come from the timetable.
   Future<UpasonaToday> _offlineToday(UpasonaToday saved) async {
-    final now = DateTime.now();
+    final now = clock.now();
     final date = _date(now);
     final logs = [
       for (final r in await ref.read(syncEngineProvider).records('upasona_logs'))
@@ -78,7 +79,7 @@ class UpasonaTodayNotifier extends AsyncNotifier<UpasonaToday> {
   Future<void> log(Slot slot, String status, {int durationSeconds = 0, String? sessionId}) async {
     final today = state.value;
     if (today == null) return;
-    final now = DateTime.now().toUtc();
+    final now = clock.now().toUtc();
     final record = {
       'id': const Uuid().v4(),
       'date': today.date,
@@ -129,7 +130,7 @@ class UpasonaPrefsNotifier extends AsyncNotifier<UpasonaPrefs> {
   }
 
   Future<void> save(UpasonaPrefs p) async {
-    final j = await ref.read(apiClientProvider).put<Map<String, dynamic>>('/upasona/settings', body: {...p.toJson(), 'clientUpdatedAt': DateTime.now().toUtc().toIso8601String()});
+    final j = await ref.read(apiClientProvider).put<Map<String, dynamic>>('/upasona/settings', body: {...p.toJson(), 'clientUpdatedAt': clock.now().toUtc().toIso8601String()});
     state = AsyncData(UpasonaPrefs.fromJson(j));
     ref.invalidate(upasonaTodayProvider);
   }
@@ -138,7 +139,7 @@ class UpasonaPrefsNotifier extends AsyncNotifier<UpasonaPrefs> {
 /// The last 20 weeks, oldest first, for the practice calendar on Today.
 final upasonaRecordProvider = FutureProvider<List<HistoryDay>>((ref) async {
   if (!_signedIn(ref)) return const [];
-  final now = DateTime.now();
+  final now = clock.now();
   final j = await ref.watch(apiClientProvider).get<Map<String, dynamic>>('/upasona/history', query: {'from': _date(now.subtract(const Duration(days: 139))), 'to': _date(now)}, savedAs: 'last-20-weeks');
   return [for (final x in j['days'] as List) HistoryDay.fromJson((x as Map).cast<String, dynamic>())];
 });

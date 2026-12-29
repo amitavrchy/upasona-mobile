@@ -88,15 +88,21 @@ String? redirectFor(
   bool Function(String? feature)? premiumLocked,
   Uri? uri,
 }) {
-  if (!onboarded) return location == Routes.onboarding ? null : Routes.onboarding;
-  // Signing in is required: until then only the sign-in screen (with its code step) is open.
+  // Signing in comes first: until then only the sign-in screen (with its code step and language switch) is open.
   final next = uri?.queryParameters['next'];
   if (auth is AuthUnknown) return location == Routes.splash ? null : _withNext(Routes.splash, location, uri);
   if (auth is SignedOut) {
     if (location == Routes.signIn) return null;
-    return location == Routes.splash ? _withNext(Routes.signIn, next, null) : _withNext(Routes.signIn, location, uri);
+    final gate = location == Routes.splash || location == Routes.onboarding;
+    return gate ? _withNext(Routes.signIn, _safeNext(next), null) : _withNext(Routes.signIn, location, uri);
   }
-  if (location == Routes.splash || location == Routes.signIn) return _safeNext(next) ?? Routes.today;
+  // Signed in: region and notifications are set up once, then on to where the person was going.
+  if (!onboarded) {
+    if (location == Routes.onboarding) return null;
+    final gate = location == Routes.splash || location == Routes.signIn;
+    return gate ? _withNext(Routes.onboarding, _safeNext(next), null) : _withNext(Routes.onboarding, location, uri);
+  }
+  if (location == Routes.splash || location == Routes.signIn || location == Routes.onboarding) return _safeNext(next) ?? Routes.today;
   // A feature the organisation turned off can't be reached by a link or a notification either.
   if (featureOn != null && !featureOn(featureOfLocation(location))) return Routes.today;
   // Premium-only features open the premium page instead (the server refuses them anyway).
@@ -104,14 +110,13 @@ String? redirectFor(
   if (premiumLocked != null && !kidMode && premiumLocked(feature)) return '${Routes.premium}?locked=$feature';
   // Kid mode keeps the device in the kids corner (the parents page inside it can leave).
   if (kidMode && !location.startsWith('/kids') && location != Routes.player) return '/kids';
-  if (location == Routes.onboarding) return Routes.today;
   // Listen became a section of Learn.
   if (location == Routes.listen) return Routes.learn;
   return null;
 }
 
 String? _safeNext(String? next) =>
-    next != null && next.startsWith('/') && !next.startsWith('//') && !next.startsWith(Routes.signIn) && !next.startsWith(Routes.splash) ? next : null;
+    next != null && next.startsWith('/') && !next.startsWith('//') && !next.startsWith(Routes.signIn) && !next.startsWith(Routes.splash) && !next.startsWith(Routes.onboarding) ? next : null;
 
 /// [target] remembering where the person was headed (not for the home screen or the gates).
 String _withNext(String target, String? location, Uri? uri) {
@@ -164,7 +169,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [tab(Routes.more, (c) => const _MoreScreen())]),
         ],
       ),
-      GoRoute(parentNavigatorKey: _rootKey, path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(parentNavigatorKey: _rootKey, path: Routes.onboarding, builder: (_, state) => OnboardingScreen(redirect: state.uri.queryParameters['next'])),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.splash, builder: (_, _) => const StartingScreen()),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.signIn, builder: (_, state) => SignInScreen(redirect: state.uri.queryParameters['next'])),
       GoRoute(parentNavigatorKey: _rootKey, path: Routes.inbox, builder: (_, _) => const InboxScreen()),

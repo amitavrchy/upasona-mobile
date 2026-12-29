@@ -78,8 +78,20 @@ void main() {
 
   test('redirect rules', () {
     const me = SignedIn(Me(id: 'u', role: 'user'));
-    expect(redirectFor('/', onboarded: false, auth: const SignedOut()), Routes.onboarding);
-    expect(redirectFor(Routes.onboarding, onboarded: false, auth: const SignedOut()), isNull);
+    // Sign-in comes first, even on the very first run.
+    expect(redirectFor('/', onboarded: false, auth: const SignedOut()), Routes.signIn);
+    expect(redirectFor(Routes.signIn, onboarded: false, auth: const SignedOut()), isNull);
+    expect(redirectFor(Routes.onboarding, onboarded: false, auth: const SignedOut()), Routes.signIn);
+    expect(redirectFor('/quiz', onboarded: false, auth: const SignedOut(), uri: Uri.parse('/quiz')), '/sign-in?next=%2Fquiz');
+    expect(redirectFor(Routes.splash, onboarded: false, auth: const AuthUnknown()), isNull);
+    // Then, once signed in, region/notification setup, remembering the way.
+    expect(redirectFor(Routes.signIn, onboarded: false, auth: me), Routes.onboarding);
+    expect(redirectFor('/', onboarded: false, auth: me), Routes.onboarding);
+    expect(redirectFor(Routes.onboarding, onboarded: false, auth: me), isNull);
+    expect(redirectFor(Routes.signIn, onboarded: false, auth: me, uri: Uri.parse('/sign-in?next=/quiz')), '/onboarding?next=%2Fquiz');
+    expect(redirectFor(Routes.splash, onboarded: false, auth: me, uri: Uri.parse('/starting?next=/quiz')), '/onboarding?next=%2Fquiz');
+    expect(redirectFor(Routes.settings, onboarded: false, auth: me), '/onboarding?next=%2Fsettings');
+    expect(redirectFor(Routes.onboarding, onboarded: true, auth: me, uri: Uri.parse('/onboarding?next=/quiz')), '/quiz');
     expect(redirectFor(Routes.onboarding, onboarded: true, auth: me), Routes.today);
     expect(redirectFor(Routes.signIn, onboarded: true, auth: me), Routes.today);
     expect(redirectFor(Routes.signIn, onboarded: true, auth: const SignedOut()), isNull);
@@ -91,6 +103,7 @@ void main() {
     expect(redirectFor('/kids', onboarded: true, auth: const SignedOut(), kidMode: true), '/sign-in?next=%2Fkids');
     expect(redirectFor(Routes.signIn, onboarded: true, auth: me, uri: Uri.parse('/sign-in?next=/quiz')), '/quiz');
     expect(redirectFor(Routes.signIn, onboarded: true, auth: me, uri: Uri.parse('/sign-in?next=//evil.example')), Routes.today);
+    expect(redirectFor(Routes.signIn, onboarded: true, auth: me, uri: Uri.parse('/sign-in?next=/onboarding')), Routes.today);
     // While the saved session is read, a short start screen; then on to where it was going.
     expect(redirectFor('/quiz', onboarded: true, auth: const AuthUnknown(), uri: Uri.parse('/quiz')), '/starting?next=%2Fquiz');
     expect(redirectFor(Routes.splash, onboarded: true, auth: const AuthUnknown()), isNull);
@@ -126,42 +139,34 @@ void main() {
     expect((s as SignedIn).me.email, 'a@b.co');
   });
 
-  testWidgets('first run: onboarding then sign-in with validation', (tester) async {
+  testWidgets('first run: sign-in first, language switch and validation', (tester) async {
     tester.view.physicalSize = const Size(400, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'settings.language': 'en'});
     final prefs = await SharedPreferences.getInstance();
-    final perms = FakePerms();
     await tester.pumpWidget(ProviderScope(
       overrides: [
         appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test', flavor: Flavor.dev)),
         prefsProvider.overrideWithValue(prefs),
-        notificationPermissionsProvider.overrideWithValue(perms),
-        regionsProvider.overrideWith((ref) async => [
-              Region(id: 'r1', code: 'dhaka', name: LocalizedText.fromJson({'bn': 'ঢাকা', 'en': 'Dhaka'}), country: 'BD', timezone: 'Asia/Dhaka', isDefault: true),
-              Region(id: 'r2', code: 'kolkata', name: LocalizedText.fromJson({'bn': 'কলকাতা', 'en': 'Kolkata'}), country: 'IN', timezone: 'Asia/Kolkata'),
-            ]),
       ],
       child: const UpasonaApp(),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to Daily Vedic Life'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Kolkata'));
-    await tester.pumpAndSettle();
-    expect(prefs.getString('settings.timezone'), 'Asia/Kolkata');
-    await tester.tap(find.text('Next'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Allow'));
-    await tester.pumpAndSettle();
-    expect(perms.requests, 1);
-    expect(find.text('Notifications are on'), findsOneWidget);
-    await tester.tap(find.text('Get started'));
-    await tester.pumpAndSettle();
-    expect(prefs.getBool('settings.onboarded'), isTrue);
+    // No language/region steps before signing in: the sign-in screen is first.
     expect(find.text('Send code'), findsOneWidget);
+    expect(find.text('Your region'), findsNothing);
+    // The language can be switched right here.
+    expect(find.byKey(const Key('language-switch')), findsOneWidget);
+    await tester.tap(find.text('हिन्दी'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('settings.language'), 'hi');
+    expect(find.text('Send code'), findsNothing);
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('settings.language'), 'en');
+    expect(find.text('Send code'), findsOneWidget);
+    expect(prefs.getBool('settings.onboarded'), isNull);
 
     await tester.enterText(find.byKey(const Key('destination')), 'not-an-email');
     await tester.tap(find.text('Send code'));
@@ -180,5 +185,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Send code'), findsOneWidget);
     expect(router.routeInformationProvider.value.uri.path, Routes.signIn);
+  });
+
+  testWidgets('after sign-in: region and notifications once, saved to the profile', (tester) async {
+    tester.view.physicalSize = const Size(400, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'settings.language': 'en'});
+    final prefs = await SharedPreferences.getInstance();
+    final perms = FakePerms();
+    final store = MemoryTokenStore(const TokenPair(accessToken: 'a', refreshToken: 'r'));
+    final adapter = FakeAdapter((o) async => switch ('${o.method} ${o.path}') {
+          'GET /me' => (200, {'id': 'u1', 'role': 'user', 'email': 'a@b.co', 'locale': 'en'}),
+          'PATCH /me' => (200, {'id': 'u1', 'role': 'user', 'email': 'a@b.co', 'locale': 'en', 'regionId': 'r2', 'timezone': 'Asia/Kolkata'}),
+          _ => (404, {'message': 'nope'}),
+        });
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test', flavor: Flavor.dev)),
+        prefsProvider.overrideWithValue(prefs),
+        tokenStoreProvider.overrideWithValue(store),
+        apiClientProvider.overrideWith((ref) => ApiClient(baseUrl: 'http://api', tokens: store, adapter: adapter, locale: () => 'en')),
+        notificationPermissionsProvider.overrideWithValue(perms),
+        regionsProvider.overrideWith((ref) async => [
+              Region(id: 'r1', code: 'dhaka', name: LocalizedText.fromJson({'bn': 'ঢাকা', 'en': 'Dhaka'}), country: 'BD', timezone: 'Asia/Dhaka', isDefault: true),
+              Region(id: 'r2', code: 'kolkata', name: LocalizedText.fromJson({'bn': 'কলকাতা', 'en': 'Kolkata'}), country: 'IN', timezone: 'Asia/Kolkata'),
+            ]),
+      ],
+      child: const UpasonaApp(),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome to Daily Vedic Life'), findsOneWidget);
+    expect(find.text('Your region'), findsOneWidget);
+    await tester.tap(find.text('Kolkata'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('settings.timezone'), 'Asia/Kolkata');
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Allow'));
+    await tester.pumpAndSettle();
+    expect(perms.requests, 1);
+    expect(find.text('Notifications are on'), findsOneWidget);
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(prefs.getBool('settings.onboarded'), isTrue);
+    expect(adapter.calls.firstWhere((o) => o.method == 'PATCH').data, {'regionId': 'r2', 'timezone': 'Asia/Kolkata'});
+    final router = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(routerProvider);
+    expect(router.routeInformationProvider.value.uri.path, Routes.today);
   });
 }

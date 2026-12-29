@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -101,10 +102,10 @@ String sunLine(AppLocalizations l, String lang, SunTime s) => [
 
 /// Top of Today: the next or open upasona with a live countdown, and whether each slot is done.
 class UpasonaStatusCard extends ConsumerStatefulWidget {
-  const UpasonaStatusCard({super.key, this.clock = DateTime.now});
+  const UpasonaStatusCard({super.key, this.now});
 
-  /// Injectable for tests.
-  final DateTime Function() clock;
+  /// Injectable for tests; defaults to [clock] (fakeable with `withClock`).
+  final DateTime Function()? now;
 
   @override
   ConsumerState<UpasonaStatusCard> createState() => _UpasonaStatusCardState();
@@ -135,7 +136,7 @@ class _UpasonaStatusCardState extends ConsumerState<UpasonaStatusCard> {
     final lang = ref.watch(settingsProvider).languageCode;
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
-    final now = widget.clock();
+    final now = (widget.now ?? clock.now)();
     final first = upasonaPhase(today, now);
     // Only ask for later days once today has nothing left.
     final next = first is PhaseDayOver || first is PhaseNoSchedule ? ref.watch(upasonaNextDayProvider(today.date)).value : null;
