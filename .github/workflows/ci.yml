@@ -8,8 +8,8 @@ on:
 env:
   FLUTTER_VERSION: "3.50.1"
   PROD_DEFINES: >-
-    --dart-define=API_BASE_URL=https://d266win9ttgdfx.cloudfront.net
-    --dart-define=WEB_BASE_URL=https://main.d38gdtdq346tsi.amplifyapp.com
+    --dart-define=API_BASE_URL=https://api.dailyvediclife.site
+    --dart-define=WEB_BASE_URL=https://dailyvediclife.site
     --dart-define=FLAVOR=prod
 
 jobs:
@@ -97,7 +97,7 @@ jobs:
           mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/upasona-tenant-release.apk
         env:
           UPASONA_APP_ID: com.softvence.org_management_app.org
-          UPASONA_APP_NAME: Upasona Org
+          UPASONA_APP_NAME: Daily Vedic Life Org
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: app-tenant-release-apk
