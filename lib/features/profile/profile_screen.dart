@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app/app.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/brand.dart';
 import '../../core/widgets/error_text.dart';
 import '../../data/models/region.dart';
 import '../../data/providers.dart';
@@ -134,6 +135,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
                     child: Text(l10n.deleteAccount),
                   ),
+                  const SizedBox(height: 24),
+                  const OrgMark(),
                 ]),
               ),
             ]);

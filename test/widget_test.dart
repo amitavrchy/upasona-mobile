@@ -9,6 +9,7 @@ import 'package:upasona/core/config/providers.dart';
 import 'package:upasona/core/settings/settings.dart';
 import 'package:upasona/core/theme/app_theme.dart';
 import 'package:upasona/data/providers.dart';
+import 'package:upasona/data/token_store.dart';
 
 Future<ProviderContainer> boot(WidgetTester tester, {Map<String, Object> prefs = const {}}) async {
   SharedPreferences.setMockInitialValues(prefs);
@@ -16,6 +17,7 @@ Future<ProviderContainer> boot(WidgetTester tester, {Map<String, Object> prefs =
   final container = ProviderContainer(overrides: [
     appConfigProvider.overrideWithValue(const AppConfig(apiBaseUrl: 'http://test:3000', flavor: Flavor.dev)),
     prefsProvider.overrideWithValue(p),
+    tokenStoreProvider.overrideWithValue(MemoryTokenStore(const TokenPair(accessToken: 'a', refreshToken: 'r'))),
   ]);
   addTearDown(container.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const UpasonaApp()));
@@ -26,7 +28,8 @@ Future<ProviderContainer> boot(WidgetTester tester, {Map<String, Object> prefs =
 void main() {
   testWidgets('boots in the saved language and switches language + theme', (tester) async {
     final c = await boot(tester, prefs: {'settings.language': 'bn', 'settings.onboarded': true});
-    expect(find.text('উপাসনা'), findsWidgets);
+    expect(find.text('Daily Vedic Life'), findsWidgets);
+    expect(find.text('আজ'), findsWidgets);
     expect(find.text('http://test:3000'), findsOneWidget);
     expect(c.read(apiLocaleProvider), 'bn');
 
@@ -34,7 +37,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
-    expect(find.text('Upasona'), findsWidgets);
+    expect(find.text('Settings'), findsWidgets);
     expect(c.read(apiLocaleProvider), 'en');
 
     await tester.tap(find.text('Dark'));
@@ -51,7 +54,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await boot(tester, prefs: {'settings.language': 'hi', 'settings.onboarded': true});
-    expect(find.text('उपासना'), findsWidgets);
+    expect(find.text('आज'), findsWidgets);
     final ctx = tester.element(find.byType(Scaffold).first);
     expect(ctx.windowSize, WindowSize.compact);
     tester.view.physicalSize = const Size(1200, 900);

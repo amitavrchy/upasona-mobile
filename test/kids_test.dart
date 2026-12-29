@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:upasona/app/router.dart';
+import 'package:upasona/data/models/user.dart';
 import 'package:upasona/features/auth/auth_controller.dart';
 import 'package:upasona/features/kids/kids_data.dart';
 
@@ -17,8 +18,9 @@ void main() {
     final now = DateTime(2026, 1, 1, 12);
     expect(passValid((token: 't', expiresAt: now.add(const Duration(minutes: 1))), now), isTrue);
     expect(passValid((token: 't', expiresAt: now.add(const Duration(seconds: 5))), now), isFalse);
-    expect(redirectFor('/', onboarded: true, auth: const SignedOut(), kidMode: true), '/kids');
-    expect(redirectFor('/kids/parents', onboarded: true, auth: const SignedOut(), kidMode: true), isNull);
+    const me = SignedIn(Me(id: 'u', role: 'user'));
+    expect(redirectFor('/', onboarded: true, auth: me, kidMode: true), '/kids');
+    expect(redirectFor('/kids/parents', onboarded: true, auth: me, kidMode: true), isNull);
   });
 
   testWidgets('stories → read pages → lesson + quiz; parents gate → kid mode on/off', (tester) async {

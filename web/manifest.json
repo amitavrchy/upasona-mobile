@@ -1,11 +1,11 @@
 {
-    "name": "Upasona",
-    "short_name": "Upasona",
+    "name": "Daily Vedic Life",
+    "short_name": "Daily Vedic Life",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#8C2A16",
     "theme_color": "#C2561A",
-    "description": "Upasona - daily Hindu spiritual companion.",
+    "description": "Daily Vedic Life by Bangladesh Agniveer - your daily Vedic spiritual companion.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

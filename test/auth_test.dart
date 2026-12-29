@@ -80,9 +80,23 @@ void main() {
     const me = SignedIn(Me(id: 'u', role: 'user'));
     expect(redirectFor('/', onboarded: false, auth: const SignedOut()), Routes.onboarding);
     expect(redirectFor(Routes.onboarding, onboarded: false, auth: const SignedOut()), isNull);
-    expect(redirectFor(Routes.onboarding, onboarded: true, auth: const SignedOut()), Routes.today);
+    expect(redirectFor(Routes.onboarding, onboarded: true, auth: me), Routes.today);
     expect(redirectFor(Routes.signIn, onboarded: true, auth: me), Routes.today);
     expect(redirectFor(Routes.signIn, onboarded: true, auth: const SignedOut()), isNull);
+    // Signed out, everything else leads to sign-in, remembering the way.
+    expect(redirectFor(Routes.onboarding, onboarded: true, auth: const SignedOut()), Routes.signIn);
+    expect(redirectFor('/', onboarded: true, auth: const SignedOut()), Routes.signIn);
+    expect(redirectFor(Routes.settings, onboarded: true, auth: const SignedOut()), '/sign-in?next=%2Fsettings');
+    expect(redirectFor('/quiz', onboarded: true, auth: const SignedOut(), uri: Uri.parse('/quiz?x=1')), '/sign-in?next=%2Fquiz%3Fx%3D1');
+    expect(redirectFor('/kids', onboarded: true, auth: const SignedOut(), kidMode: true), '/sign-in?next=%2Fkids');
+    expect(redirectFor(Routes.signIn, onboarded: true, auth: me, uri: Uri.parse('/sign-in?next=/quiz')), '/quiz');
+    expect(redirectFor(Routes.signIn, onboarded: true, auth: me, uri: Uri.parse('/sign-in?next=//evil.example')), Routes.today);
+    // While the saved session is read, a short start screen; then on to where it was going.
+    expect(redirectFor('/quiz', onboarded: true, auth: const AuthUnknown(), uri: Uri.parse('/quiz')), '/starting?next=%2Fquiz');
+    expect(redirectFor(Routes.splash, onboarded: true, auth: const AuthUnknown()), isNull);
+    expect(redirectFor(Routes.splash, onboarded: true, auth: me, uri: Uri.parse('/starting?next=/quiz')), '/quiz');
+    expect(redirectFor(Routes.splash, onboarded: true, auth: const SignedOut(), uri: Uri.parse('/starting?next=/quiz')), '/sign-in?next=%2Fquiz');
+    expect(redirectFor(Routes.splash, onboarded: true, auth: const SignedOut()), Routes.signIn);
   });
 
   test('OTP sign-in stores tokens, carries device settings into the profile, sign-out revokes', () async {
@@ -132,7 +146,7 @@ void main() {
       child: const UpasonaApp(),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome to Upasona'), findsOneWidget);
+    expect(find.text('Welcome to Daily Vedic Life'), findsOneWidget);
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Kolkata'));
@@ -154,8 +168,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Enter a valid email'), findsOneWidget);
 
-    await tester.tap(find.text('Continue without signing in'));
+    // One screen for both: returning people sign in, new people get an account.
+    expect(find.text('Sign in or sign up'), findsOneWidget);
+    expect(find.text('New here? The same code creates your free account.'), findsOneWidget);
+    expect(find.text('Daily Vedic Life by Bangladesh Agniveer'), findsOneWidget);
+    expect(find.text('Fearless Knights of Truth'), findsOneWidget);
+    expect(find.text('Continue without signing in'), findsNothing);
+    // Nothing else opens without signing in.
+    final router = ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(routerProvider);
+    router.go('/settings');
     await tester.pumpAndSettle();
-    expect(find.text('Today'), findsWidgets);
+    expect(find.text('Send code'), findsOneWidget);
+    expect(router.routeInformationProvider.value.uri.path, Routes.signIn);
   });
 }

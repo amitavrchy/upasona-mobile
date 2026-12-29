@@ -65,7 +65,7 @@ void main() {
   });
 
   testWidgets('Mantras tab: the search icon finds in Banglish and Bangla, offline', (tester) async {
-    final app = await pumpApp(tester, signedIn: false, size: const Size(360, 1600), handler: (_) async => (503, {'message': 'down'}));
+    final app = await pumpApp(tester, size: const Size(360, 1600), handler: (_) async => (503, {'message': 'down'}));
     await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Mantras')));
     await tester.pumpAndSettle();
     expect(find.text('১. ${nityakarmaRites.first.title}'), findsOneWidget);
@@ -101,7 +101,7 @@ void main() {
   });
 
   testWidgets('upasona goes through the twelve steps, even offline', (tester) async {
-    final app = await pumpApp(tester, signedIn: false, size: const Size(360, 1600), handler: (_) async => (503, {'message': 'down'}));
+    final app = await pumpApp(tester, size: const Size(360, 1600), handler: (_) async => (503, {'message': 'down'}));
     await app.go(tester, '/upasona');
     await tester.tap(find.text('Vedic sandhya'));
     await tester.pumpAndSettle();
@@ -155,7 +155,7 @@ void main() {
   });
 
   testWidgets('without the upasona feature there is no Mantras tab, and the others still work', (tester) async {
-    await pumpApp(tester, signedIn: false, handler: (_) async => null, overrides: [featureOnProvider.overrideWithValue((f) => f != 'upasona')]);
+    await pumpApp(tester, handler: (_) async => null, overrides: [featureOnProvider.overrideWithValue((f) => f != 'upasona')]);
     expect(find.text('Mantras'), findsNothing);
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_bn.dart';
@@ -79,8 +79,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -88,9 +87,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -103,7 +100,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In bn, this message translates to:
-  /// **'উপাসনা'**
+  /// **'Daily Vedic Life'**
   String get appName;
 
   /// No description provided for @navToday.
@@ -253,13 +250,13 @@ abstract class AppLocalizations {
   /// No description provided for @signInTitle.
   ///
   /// In bn, this message translates to:
-  /// **'সাইন ইন'**
+  /// **'সাইন ইন বা সাইন আপ'**
   String get signInTitle;
 
   /// No description provided for @signInSubtitle.
   ///
   /// In bn, this message translates to:
-  /// **'আপনার সাধনা সব ডিভাইসে সংরক্ষিত রাখতে সাইন ইন করুন'**
+  /// **'আপনার ইমেইল দিন, আমরা একটি ৬ অঙ্কের কোড পাঠাব।'**
   String get signInSubtitle;
 
   /// No description provided for @email.
@@ -364,12 +361,6 @@ abstract class AppLocalizations {
   /// **'অথবা'**
   String get or;
 
-  /// No description provided for @continueAsGuest.
-  ///
-  /// In bn, this message translates to:
-  /// **'সাইন ইন ছাড়া চালিয়ে যান'**
-  String get continueAsGuest;
-
   /// No description provided for @signOut.
   ///
   /// In bn, this message translates to:
@@ -379,7 +370,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In bn, this message translates to:
-  /// **'উপাসনায় স্বাগতম'**
+  /// **'Daily Vedic Life-এ স্বাগতম'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeBody.
@@ -4549,7 +4540,7 @@ abstract class AppLocalizations {
   /// No description provided for @batteryExempt.
   ///
   /// In bn, this message translates to:
-  /// **'উপাসনা ব্যাটারি সীমার বাইরে আছে'**
+  /// **'Daily Vedic Life ব্যাটারি সীমার বাইরে আছে'**
   String get batteryExempt;
 
   /// No description provided for @batteryRestricted.
@@ -4567,13 +4558,13 @@ abstract class AppLocalizations {
   /// No description provided for @batteryStepGeneric.
   ///
   /// In bn, this message translates to:
-  /// **'সেটিংস → অ্যাপস → উপাসনা → ব্যাটারি → \"Unrestricted\" বা \"Don\'t optimize\"'**
+  /// **'সেটিংস → অ্যাপস → Daily Vedic Life → ব্যাটারি → \"Unrestricted\" বা \"Don\'t optimize\"'**
   String get batteryStepGeneric;
 
   /// No description provided for @batteryStepSamsung.
   ///
   /// In bn, this message translates to:
-  /// **'Samsung: ব্যাটারি → \"Never sleeping apps\"-এ উপাসনা যোগ করুন'**
+  /// **'Samsung: ব্যাটারি → \"Never sleeping apps\"-এ Daily Vedic Life যোগ করুন'**
   String get batteryStepSamsung;
 
   /// No description provided for @batteryStepXiaomi.
@@ -4591,7 +4582,7 @@ abstract class AppLocalizations {
   /// No description provided for @batteryStepHuawei.
   ///
   /// In bn, this message translates to:
-  /// **'Huawei/Honor: App launch → উপাসনা → \"Manage manually\", সব চালু রাখুন'**
+  /// **'Huawei/Honor: App launch → Daily Vedic Life → \"Manage manually\", সব চালু রাখুন'**
   String get batteryStepHuawei;
 
   /// No description provided for @alarmLimitsTitle.
@@ -6603,6 +6594,42 @@ abstract class AppLocalizations {
   /// In bn, this message translates to:
   /// **'শাস্ত্র পড়ুন'**
   String get homeReadScripture;
+
+  /// No description provided for @signInReturning.
+  ///
+  /// In bn, this message translates to:
+  /// **'আগে থেকেই অ্যাকাউন্ট আছে? কোড দিয়েই সাইন ইন হবে।'**
+  String get signInReturning;
+
+  /// No description provided for @signInNewUser.
+  ///
+  /// In bn, this message translates to:
+  /// **'নতুন? একই কোডে আপনার বিনামূল্যের অ্যাকাউন্ট তৈরি হবে।'**
+  String get signInNewUser;
+
+  /// No description provided for @brandByOrg.
+  ///
+  /// In bn, this message translates to:
+  /// **'Daily Vedic Life · নিবেদনে বাংলাদেশ অগ্নিবীর'**
+  String get brandByOrg;
+
+  /// No description provided for @orgName.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাংলাদেশ অগ্নিবীর'**
+  String get orgName;
+
+  /// No description provided for @appLogoLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'Daily Vedic Life লোগো'**
+  String get appLogoLabel;
+
+  /// No description provided for @orgLogoLabel.
+  ///
+  /// In bn, this message translates to:
+  /// **'বাংলাদেশ অগ্নিবীরের লোগো'**
+  String get orgLogoLabel;
 }
 
 class _AppLocalizationsDelegate

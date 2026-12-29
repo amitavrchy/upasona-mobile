@@ -83,7 +83,7 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'settings.language': 'en', 'settings.onboarded': true});
     final prefs = await SharedPreferences.getInstance();
-    final tokens = MemoryTokenStore();
+    final tokens = MemoryTokenStore(const TokenPair(accessToken: 'a', refreshToken: 'r'));
     final adapter = FakeAdapter((o) async => switch (o.path) {
           '/pranayam/types' => (200, types),
           _ => (404, {'message': 'nope'}),
@@ -130,7 +130,6 @@ void main() {
     await tester.tap(find.text('Finish'));
     await tester.pumpAndSettle();
     expect(find.text('Practice complete'), findsOneWidget);
-    expect(find.text('Sign in to save your practice'), findsOneWidget);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
 

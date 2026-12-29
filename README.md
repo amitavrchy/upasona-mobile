@@ -1,6 +1,9 @@
-# Upasona mobile
+# Daily Vedic Life mobile
 
+Daily Vedic Life by Bangladesh Agniveer (repo and Dart package keep the internal name `upasona`).
 Flutter 3.50 / Dart 3.14 app for Android and iOS (web build for verification).
+Signing in (email OTP; a new address gets an account on its first code) is required before anything else opens.
+Brand assets: `assets/images/dvl_logo.png` (from upasona-admin `public/logo.svg`) and `assets/images/agniveer_logo.jpg`.
 
 ## Structure
 - `lib/main.dart` boots a Riverpod `ProviderScope` and `UpasonaApp` (`lib/app`): the main app.

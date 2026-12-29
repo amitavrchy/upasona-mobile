@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import '../../core/settings/settings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/sync/sync_providers.dart';
+import '../../core/widgets/brand.dart';
 import '../../core/widgets/error_text.dart';
 import '../auth/auth_controller.dart';
 import '../onboarding/onboarding_screen.dart' show languageNames;
@@ -165,7 +166,8 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
             header(l10n.about),
-            ListTile(contentPadding: EdgeInsets.zero, title: Text(l10n.appName), subtitle: const Text('1.0.0')),
+            ListTile(contentPadding: EdgeInsets.zero, leading: const BrandLogo(size: 40), title: Text(l10n.appName), subtitle: const Text('1.0.0')),
+            const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: OrgMark(center: false)),
           ]),
         ),
       ]),

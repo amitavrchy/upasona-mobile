@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Opening screen: Om on the dawn glow, shown until Flutter draws its first frame. -->
+<!-- Opening screen: Daily Vedic Life mark on the dawn glow, shown until Flutter draws its first frame. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/splash_gradient" />
     <item>
