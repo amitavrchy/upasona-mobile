@@ -15,7 +15,7 @@ import 'package:upasona/data/token_store.dart';
 import 'auth_test.dart' show FakePerms;
 import 'support/fake_adapter.dart';
 
-Future<(ProviderContainer, FakeAdapter)> boot(WidgetTester tester, {bool signedIn = false, Size size = const Size(400, 900)}) async {
+Future<(ProviderContainer, FakeAdapter)> boot(WidgetTester tester, {bool signedIn = true, Size size = const Size(400, 900)}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -75,11 +75,13 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
   });
 
-  testWidgets('inbox asks to sign in when signed out', (tester) async {
-    final (c, _) = await boot(tester);
-    c.read(routerProvider).push('/inbox');
+  testWidgets('signed out, the inbox (like everything else) opens sign-in', (tester) async {
+    final (c, _) = await boot(tester, signedIn: false);
+    expect(find.text('Send code'), findsOneWidget);
+    c.read(routerProvider).go('/inbox');
     await tester.pumpAndSettle();
-    expect(find.text('Sign in to see this'), findsOneWidget);
+    expect(find.text('Send code'), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 
   testWidgets('signed in: unread badge, mark opened, edit profile', (tester) async {

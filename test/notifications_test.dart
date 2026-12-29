@@ -96,7 +96,10 @@ void main() {
     push.opened.add(const PushMessage(route: '/panjika'));
     local.tapController.add('/learn');
     push.refresh.add('fcm-token-new-0123456789');
-    await Future<void>.delayed(const Duration(milliseconds: 20));
+    // The re-registration is async; wait for it rather than a fixed time (slow under a loaded run).
+    for (var i = 0; i < 100 && adapter.calls.length < 2; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
     expect(local.shown.single.$2, 'Ekadashi');
     expect(routes, ['/practice', '/inbox', '/panjika', '/learn']);
     expect(adapter.calls.length, 2);

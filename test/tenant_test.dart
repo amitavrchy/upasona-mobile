@@ -10,6 +10,7 @@ import 'package:upasona/data/api_client.dart';
 import 'package:upasona/data/local/local_store.dart';
 import 'package:upasona/data/providers.dart';
 import 'package:upasona/data/token_store.dart';
+import 'package:upasona/data/models/user.dart';
 import 'package:upasona/features/auth/auth_controller.dart';
 import 'package:upasona/features/community/common.dart';
 import 'package:upasona/features/manage/messaging.dart';
@@ -90,7 +91,7 @@ void main() {
       expect(featureOfLocation('/donate/mine?x=1'), 'donations');
       expect(featureOfLocation('/manage/messages/log'), 'messaging');
       expect(featureOfLocation('/settings'), isNull);
-      const auth = SignedOut();
+      const auth = SignedIn(Me(id: 'u', role: 'user'));
       bool on(String? f) => f != 'quiz';
       expect(redirectFor('/quiz/history', onboarded: true, auth: auth, featureOn: on), Routes.today);
       expect(redirectFor('/panjika', onboarded: true, auth: auth, featureOn: on), isNull);
@@ -251,7 +252,7 @@ void main() {
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'settings.language': 'en', 'settings.onboarded': true});
     final prefs = await SharedPreferences.getInstance();
-    final tokens = MemoryTokenStore();
+    final tokens = MemoryTokenStore(const TokenPair(accessToken: 'a', refreshToken: 'r'));
     final adapter = FakeAdapter((o) async => switch ('${o.method} ${o.path}') {
           'GET /tenants/discover' => (200, [
               {'code': 'dhaka-mandir', 'name': 'Dhaka Mandir Committee', 'appName': 'Dhaka Mandir', 'tagline': null, 'logoUrl': null},
