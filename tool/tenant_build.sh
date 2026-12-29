@@ -4,7 +4,7 @@
 #   tool/tenant_build.sh <code> [apk|appbundle|ipa] [extra flutter args…]
 #       An app made for one organisation: its name and Android package come from the admin
 #       panel (Organisations → the organisation → Own app build), it opens straight into that
-#       organisation and installs next to the main Upasona app.
+#       organisation and installs next to the main Daily Vedic Life app.
 #
 #   tool/tenant_build.sh --shared [apk|appbundle|ipa] [extra flutter args…]
 #       The shared organisation app: people enter their organisation's code once.
@@ -34,7 +34,7 @@ api="${api%/}"
 
 if [[ "$code" == "--shared" ]]; then
   app_id="${UPASONA_APP_ID:-com.softvence.org_management_app.org}"
-  app_name="${UPASONA_APP_NAME:-Upasona Org}"
+  app_name="${UPASONA_APP_NAME:-Daily Vedic Life Org}"
 else
   # Values set in the admin panel; anything missing gets a default made from the code.
   json="$(curl -fsS "$api/tenants/$code/build")" || { echo "No organisation '$code' at $api" >&2; exit 1; }
