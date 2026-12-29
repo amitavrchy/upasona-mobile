@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
+import 'brand.dart';
 
 /// The golden Om (drawn from Noto Sans Devanagari).
 class OmMark extends StatelessWidget {
@@ -228,11 +229,14 @@ class _PracticeHeatmapState extends State<PracticeHeatmap> {
 /// Whether to open with the Om (the apps' main() turn it on; tests leave it off).
 final openingEnabledProvider = Provider<bool>((ref) => false);
 
-/// The opening: the Om rises in the dawn glow with a line of blessing, then the app appears.
+/// The opening: the Daily Vedic Life mark rises in the dawn glow with a line of blessing, then the app appears.
 /// Tap to go straight in.
 class OmOpening extends StatefulWidget {
-  const OmOpening({super.key, required this.child, required this.blessing, required this.title});
+  const OmOpening({super.key, required this.child, required this.blessing, required this.title, this.org = false});
   final Widget child;
+
+  /// Show "Daily Vedic Life by Bangladesh Agniveer" (not in an organisation's own app).
+  final bool org;
   final String blessing;
   final String title;
 
@@ -284,8 +288,8 @@ class _OmOpeningState extends State<OmOpening> with SingleTickerProviderStateMix
                         child: Opacity(
                           opacity: appear,
                           child: DecoratedBox(
-                            decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: Vedic.goldLight.withValues(alpha: 0.25 + 0.2 * glow), blurRadius: 60, spreadRadius: 8)]),
-                            child: const OmMark(size: 150),
+                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(33), boxShadow: [BoxShadow(color: Vedic.goldLight.withValues(alpha: 0.25 + 0.2 * glow), blurRadius: 60, spreadRadius: 8)]),
+                            child: const BrandLogo(size: 150),
                           ),
                         ),
                       ),
@@ -298,6 +302,7 @@ class _OmOpeningState extends State<OmOpening> with SingleTickerProviderStateMix
                             Text(widget.title, style: const TextStyle(color: Vedic.goldLight, fontSize: 26, fontWeight: FontWeight.w600, letterSpacing: 1.2, decoration: TextDecoration.none)),
                             const SizedBox(height: 10),
                             Text(widget.blessing, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFFFCE9C8), fontSize: 16, height: 1.5, decoration: TextDecoration.none)),
+                            if (widget.org) ...[const SizedBox(height: 32), const OrgMark(color: Color(0xFFFCE9C8))],
                           ]),
                         ),
                       ),

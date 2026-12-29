@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../core/audio/player_widgets.dart';
 import '../core/tenant/tenant.dart';
 import '../core/theme/app_theme.dart';
+import '../core/widgets/brand.dart';
 import '../core/widgets/vedic.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/inbox/inbox.dart';
@@ -67,7 +68,7 @@ class AppShell extends ConsumerWidget {
             selectedIndex: selected,
             onDestinationSelected: go,
             labelType: NavigationRailLabelType.all,
-            leading: const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: OmMark(size: 36)),
+            leading: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: ref.watch(tenantProvider) == null ? const BrandLogo(size: 36) : const OmMark(size: 36)),
             destinations: [for (final (_, o, s, l) in items) NavigationRailDestination(icon: Icon(o), selectedIcon: Icon(s), label: Text(l))],
           ),
         ),

@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Upasona';
+  String get appName => 'Daily Vedic Life';
 
   @override
   String get navToday => 'Today';
@@ -96,11 +96,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close => 'Close';
 
   @override
-  String get signInTitle => 'Sign in';
+  String get signInTitle => 'Sign in or sign up';
 
   @override
   String get signInSubtitle =>
-      'Sign in to keep your practice in sync across devices';
+      'Enter your email and we\'ll send you a 6-digit code.';
 
   @override
   String get email => 'Email';
@@ -158,13 +158,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get or => 'or';
 
   @override
-  String get continueAsGuest => 'Continue without signing in';
-
-  @override
   String get signOut => 'Sign out';
 
   @override
-  String get welcomeTitle => 'Welcome to Upasona';
+  String get welcomeTitle => 'Welcome to Daily Vedic Life';
 
   @override
   String get welcomeBody =>
@@ -316,7 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featKids => 'Kids';
 
   @override
-  String get featChatbot => 'Ask Upasona';
+  String get featChatbot => 'Ask Daily Vedic Life';
 
   @override
   String get featBhajan => 'Bhajan & kirtan';
@@ -2441,7 +2438,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batteryTitle => 'Battery optimization';
 
   @override
-  String get batteryExempt => 'Upasona is not restricted';
+  String get batteryExempt => 'Daily Vedic Life is not restricted';
 
   @override
   String get batteryRestricted =>
@@ -2452,11 +2449,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batteryStepGeneric =>
-      'Settings → Apps → Upasona → Battery → \"Unrestricted\" or \"Don\'t optimize\"';
+      'Settings → Apps → Daily Vedic Life → Battery → \"Unrestricted\" or \"Don\'t optimize\"';
 
   @override
   String get batteryStepSamsung =>
-      'Samsung: Battery → add Upasona to \"Never sleeping apps\"';
+      'Samsung: Battery → add Daily Vedic Life to \"Never sleeping apps\"';
 
   @override
   String get batteryStepXiaomi =>
@@ -2468,7 +2465,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get batteryStepHuawei =>
-      'Huawei/Honor: App launch → Upasona → \"Manage manually\", keep all on';
+      'Huawei/Honor: App launch → Daily Vedic Life → \"Manage manually\", keep all on';
 
   @override
   String get alarmLimitsTitle => 'What this platform cannot do';
@@ -3614,4 +3611,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeReadScripture => 'Read scripture';
+
+  @override
+  String get signInReturning =>
+      'Already have an account? The code signs you in.';
+
+  @override
+  String get signInNewUser =>
+      'New here? The same code creates your free account.';
+
+  @override
+  String get brandByOrg => 'Daily Vedic Life by Bangladesh Agniveer';
+
+  @override
+  String get orgName => 'Bangladesh Agniveer';
+
+  @override
+  String get appLogoLabel => 'Daily Vedic Life logo';
+
+  @override
+  String get orgLogoLabel => 'Bangladesh Agniveer logo';
 }

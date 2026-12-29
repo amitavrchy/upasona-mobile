@@ -53,7 +53,7 @@ class UpasonaApp extends ConsumerWidget {
         return MediaQuery(
           data: mq.copyWith(textScaler: _ScaledTextScaler(mq.textScaler, settings.textScale)),
           child: ref.watch(openingEnabledProvider)
-              ? OmOpening(title: tenant?.appName ?? AppLocalizations.of(context).appName, blessing: AppLocalizations.of(context).openingBlessing, child: app)
+              ? OmOpening(title: tenant?.appName ?? AppLocalizations.of(context).appName, blessing: AppLocalizations.of(context).openingBlessing, org: tenant == null, child: app)
               : app,
         );
       },
@@ -85,5 +85,5 @@ extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
 
-/// The app's name as shown in app bars: the organisation's in the tenant app, else Upasona.
+/// The app's name as shown in app bars: the organisation's in the tenant app, else Daily Vedic Life.
 String appTitle(BuildContext context, WidgetRef ref) => ref.watch(appTitleProvider) ?? context.l10n.appName;

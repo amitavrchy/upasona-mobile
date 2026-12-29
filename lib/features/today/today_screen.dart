@@ -12,6 +12,7 @@ import '../../core/site/site_settings.dart';
 import '../../core/tenant/tenant.dart';
 import '../../core/tenant/tenant_screens.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/brand.dart';
 import '../../core/widgets/vedic.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
@@ -62,7 +63,7 @@ class TodayScreen extends ConsumerWidget {
     ref.watch(homeWidgetSyncProvider);
     return Scaffold(
       appBar: AppBar(
-        title: Row(children: [const OmMark(size: 26), const SizedBox(width: 10), Flexible(child: Text(appTitle(context, ref), overflow: TextOverflow.ellipsis))]),
+        title: Row(children: [if (tenant == null) const BrandLogo(size: 28) else const OmMark(size: 26), const SizedBox(width: 10), Flexible(child: Text(appTitle(context, ref), overflow: TextOverflow.ellipsis))]),
         actions: const [ShellActions()],
       ),
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [

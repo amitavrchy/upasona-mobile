@@ -10,7 +10,7 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get appName => 'উপাসনা';
+  String get appName => 'Daily Vedic Life';
 
   @override
   String get navToday => 'আজ';
@@ -95,11 +95,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get close => 'বন্ধ';
 
   @override
-  String get signInTitle => 'সাইন ইন';
+  String get signInTitle => 'সাইন ইন বা সাইন আপ';
 
   @override
-  String get signInSubtitle =>
-      'আপনার সাধনা সব ডিভাইসে সংরক্ষিত রাখতে সাইন ইন করুন';
+  String get signInSubtitle => 'আপনার ইমেইল দিন, আমরা একটি ৬ অঙ্কের কোড পাঠাব।';
 
   @override
   String get email => 'ইমেইল';
@@ -157,13 +156,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get or => 'অথবা';
 
   @override
-  String get continueAsGuest => 'সাইন ইন ছাড়া চালিয়ে যান';
-
-  @override
   String get signOut => 'সাইন আউট';
 
   @override
-  String get welcomeTitle => 'উপাসনায় স্বাগতম';
+  String get welcomeTitle => 'Daily Vedic Life-এ স্বাগতম';
 
   @override
   String get welcomeBody =>
@@ -2435,7 +2431,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get batteryTitle => 'ব্যাটারি অপ্টিমাইজেশন';
 
   @override
-  String get batteryExempt => 'উপাসনা ব্যাটারি সীমার বাইরে আছে';
+  String get batteryExempt => 'Daily Vedic Life ব্যাটারি সীমার বাইরে আছে';
 
   @override
   String get batteryRestricted =>
@@ -2446,11 +2442,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get batteryStepGeneric =>
-      'সেটিংস → অ্যাপস → উপাসনা → ব্যাটারি → \"Unrestricted\" বা \"Don\'t optimize\"';
+      'সেটিংস → অ্যাপস → Daily Vedic Life → ব্যাটারি → \"Unrestricted\" বা \"Don\'t optimize\"';
 
   @override
   String get batteryStepSamsung =>
-      'Samsung: ব্যাটারি → \"Never sleeping apps\"-এ উপাসনা যোগ করুন';
+      'Samsung: ব্যাটারি → \"Never sleeping apps\"-এ Daily Vedic Life যোগ করুন';
 
   @override
   String get batteryStepXiaomi =>
@@ -2462,7 +2458,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get batteryStepHuawei =>
-      'Huawei/Honor: App launch → উপাসনা → \"Manage manually\", সব চালু রাখুন';
+      'Huawei/Honor: App launch → Daily Vedic Life → \"Manage manually\", সব চালু রাখুন';
 
   @override
   String get alarmLimitsTitle => 'এই প্ল্যাটফর্মের সীমাবদ্ধতা';
@@ -3596,4 +3592,24 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get homeReadScripture => 'শাস্ত্র পড়ুন';
+
+  @override
+  String get signInReturning =>
+      'আগে থেকেই অ্যাকাউন্ট আছে? কোড দিয়েই সাইন ইন হবে।';
+
+  @override
+  String get signInNewUser =>
+      'নতুন? একই কোডে আপনার বিনামূল্যের অ্যাকাউন্ট তৈরি হবে।';
+
+  @override
+  String get brandByOrg => 'Daily Vedic Life · নিবেদনে বাংলাদেশ অগ্নিবীর';
+
+  @override
+  String get orgName => 'বাংলাদেশ অগ্নিবীর';
+
+  @override
+  String get appLogoLabel => 'Daily Vedic Life লোগো';
+
+  @override
+  String get orgLogoLabel => 'বাংলাদেশ অগ্নিবীরের লোগো';
 }

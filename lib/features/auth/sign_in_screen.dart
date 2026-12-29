@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/app.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/brand.dart';
 import '../../core/widgets/error_text.dart';
 import 'auth_controller.dart';
 
@@ -131,7 +132,15 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 child: Column(
                   crossAxisAlignment: .stretch,
                   children: [
-                    Text(l10n.signInSubtitle, style: theme.textTheme.bodyLarge),
+                    const Center(child: BrandLogo(size: 88, label: true)),
+                    const SizedBox(height: 16),
+                    Semantics(header: true, child: Text(l10n.welcomeTitle, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center)),
+                    const SizedBox(height: 8),
+                    Text(l10n.signInSubtitle, style: theme.textTheme.bodyLarge, textAlign: TextAlign.center),
+                    const SizedBox(height: 16),
+                    _Hint(icon: Icons.login, text: l10n.signInReturning),
+                    const SizedBox(height: 8),
+                    _Hint(icon: Icons.person_add_alt_1_outlined, text: l10n.signInNewUser),
                     const SizedBox(height: 24),
                     if (_sentTo == null) ...[
                       SegmentedButton<OtpChannel>(
@@ -222,8 +231,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                         label: Text(l10n.continueWithApple),
                       ),
                     ],
-                    const SizedBox(height: 24),
-                    TextButton(onPressed: () => context.go('/'), child: Text(l10n.continueAsGuest)),
+                    const SizedBox(height: 32),
+                    const OrgMark(),
                   ],
                 ),
               ),
@@ -232,5 +241,21 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
         ),
       ),
     );
+  }
+}
+
+class _Hint extends StatelessWidget {
+  const _Hint({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Row(children: [
+      Icon(icon, size: 20, color: cs.primary),
+      const SizedBox(width: 10),
+      Expanded(child: Text(text, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+    ]);
   }
 }
